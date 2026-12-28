@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <script>
       // El dominio heredado de Pages puede recibir visitas iniciales por HTTP.
-      if (location.protocol === "http:" && location.hostname === "controldomenico.me") {
+      if (location.protocol === "http:" && location.hostname === new URL("%SITE_URL%").hostname) {
         const secure = new URL(location.href);
         secure.protocol = "https:";
         location.replace(secure.href);
@@ -16,13 +16,13 @@
       content="Explora el alquiler en España con tu presupuesto. Compara municipios, salarios y ofertas de trabajo con datos de pisos de 2024."
     />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://controldomenico.me/me-puedo-independizar/" />
+    <link rel="canonical" href="%SITE_URL%" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content="¿Me puedo independizar? · Mapa de alquiler en España" />
     <meta property="og:description" content="Calcula tu sueldo neto, compara 8.132 municipios y planifica tu mudanza con referencias de alquiler de 2024." />
-    <meta property="og:url" content="https://controldomenico.me/me-puedo-independizar/" />
-    <meta property="og:image" content="https://controldomenico.me/me-puedo-independizar/compartir.png" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%compartir.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Mapa de España con alquileres de referencia por provincia" />

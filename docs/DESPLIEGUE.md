@@ -1,10 +1,26 @@
-# Publicación en GitHub Pages
+# Publicación de la web
 
 [Aplicación](https://controldomenico.me/me-puedo-independizar/) · [Ejecuciones](https://github.com/uldrens0v/me-puedo-independizar/actions) · [Flujo de trabajo](../.github/workflows/pages.yml)
 
 Este proyecto sirve una web estática. Vite compila con `--base=./` para resolver el JavaScript, las fuentes y `map.json` desde la carpeta que contiene `index.html`. La aplicación funciona bajo el prefijo `/me-puedo-independizar/`. No necesita claves de API, base de datos ni cuentas de usuario.
 
-## Configuración
+## Cloudflare Pages con GitHub
+
+1. Abre [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) y elige **Create application → Continue to Pages** (o **Get started**) → **Import an existing Git repository**.
+2. En GitHub, autoriza únicamente el repositorio `uldrens0v/me-puedo-independizar`.
+3. Usa el nombre `mepuedoindependizar` si está disponible, rama `main`, preset **None**, comando `npm run build` y salida `dist`. Deja la raíz del proyecto por defecto y pulsa **Save and Deploy**.
+4. Comprueba el enlace de producción que muestre Cloudflare. Al conectar GitHub, cada envío a `main` inicia una compilación en Cloudflare independiente de GitHub Actions.
+
+Cloudflare proporciona `CF_PAGES_URL` en la compilación. Vite obtiene el dominio público del proyecto y elimina el prefijo temporal de los despliegues de prueba para generar la URL canónica y los enlaces de Open Graph. Para comprobar una publicación, sustituye el dominio de ejemplo por el asignado.
+
+```sh
+CF_PAGES_URL=https://mepuedoindependizar.pages.dev npm run build
+python3 scripts/check-site.py https://mepuedoindependizar.pages.dev/
+```
+
+[Documentación de la integración con Git](https://developers.cloudflare.com/pages/get-started/git-integration/)
+
+## GitHub Pages
 
 - En **Settings → Pages → Build and deployment**, la fuente es **GitHub Actions**.
 - La rama de desarrollo y publicación es `main`. Los cambios propuestos mediante una pull request ejecutan las pruebas sin desplegar.
@@ -39,4 +55,4 @@ Para volver a una versión anterior, crea una reversión del cambio problemátic
 
 ## Cambiar de propietario o de ruta
 
-Actualiza los enlaces absolutos en la documentación y los campos `canonical`, `og:url` y `og:image` en [index.html](../index.html). Antes de reutilizar el proyecto, revisa [las fuentes y sus condiciones](../INVESTIGACION.md).
+Actualiza los enlaces absolutos en la documentación y la URL predeterminada de GitHub Pages en [vite.config.ts](../vite.config.ts). Antes de reutilizar el proyecto, revisa [las fuentes y sus condiciones](../INVESTIGACION.md).

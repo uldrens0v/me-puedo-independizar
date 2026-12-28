@@ -17,7 +17,7 @@ def package(filename, files):
 
 if __name__=="__main__":
     package("MePuedoIndependizar-local-1.6.zip",portable)
-    project=set(portable+['.gitignore','.gitattributes','package.json','package-lock.json','index.html','tsconfig.json',
+    project=set(portable+['.gitignore','.gitattributes','package.json','package-lock.json','index.html','tsconfig.json','vite.config.ts','.node-version',
         'Salarios.csv','Mudanza.mp4','MePuedoIndependizar.mp4','preview.png','Ofertas.png'])
     project.update(p.name for p in root.glob('*.md'))
     for folder in ('src','scripts','public','docs','dist','.github/workflows'):
