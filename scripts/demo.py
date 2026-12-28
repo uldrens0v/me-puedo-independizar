@@ -22,6 +22,7 @@ with sync_playwright() as s:
     browser = s.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     ui = browser.new_page(viewport=dict(width=1440, height=960),device_scale_factor=2.1 if MOVING else 1.35)
     ui.set_content(Path("MePuedoIndependizar.html").read_text())
+    ui.get_by_role("button", name="Ir al mapa",exact=True).click()
     ui.get_by_role("heading",name="Tu presupuesto").wait_for()
     ui.evaluate("document.fonts.ready")
     ui.add_style_tag(content="*{transition:none!important}")

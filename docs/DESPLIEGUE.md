@@ -1,21 +1,21 @@
 # Publicación de la web
 
-[Aplicación](https://controldomenico.me/me-puedo-independizar/) · [Ejecuciones](https://github.com/uldrens0v/me-puedo-independizar/actions) · [Flujo de trabajo](../.github/workflows/pages.yml)
+[Aplicación](https://me-puedo-independizar.pages.dev/) · [Ejecuciones](https://github.com/uldrens0v/me-puedo-independizar/actions) · [Flujo de trabajo](../.github/workflows/pages.yml)
 
-Este proyecto sirve una web estática. Vite compila con `--base=./` para resolver el JavaScript, las fuentes y `map.json` desde la carpeta que contiene `index.html`. La aplicación funciona bajo el prefijo `/me-puedo-independizar/`. No necesita claves de API, base de datos ni cuentas de usuario.
+Este proyecto sirve una web estática. Vite compila con `--base=./` para resolver el JavaScript, las fuentes y `map.json` desde la carpeta que contiene `index.html`. La aplicación funciona en la raíz de Cloudflare Pages y también bajo el prefijo `/me-puedo-independizar/`. No necesita claves de API, base de datos ni cuentas de usuario.
 
 ## Cloudflare Pages con GitHub
 
 1. Abre [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) y elige **Create application → Continue to Pages** (o **Get started**) → **Import an existing Git repository**.
 2. En GitHub, autoriza únicamente el repositorio `uldrens0v/me-puedo-independizar`.
-3. Usa el nombre `mepuedoindependizar` si está disponible, rama `main`, preset **None**, comando `npm run build` y salida `dist`. Deja la raíz del proyecto por defecto y pulsa **Save and Deploy**.
+3. El proyecto usa el nombre `me-puedo-independizar`, rama `main`, preset **None**, comando `npm run build` y salida `dist`. Deja la raíz del proyecto por defecto y pulsa **Save and Deploy**.
 4. Comprueba el enlace de producción que muestre Cloudflare. Al conectar GitHub, cada envío a `main` inicia una compilación en Cloudflare independiente de GitHub Actions.
 
 Cloudflare proporciona `CF_PAGES_URL` en la compilación. Vite obtiene el dominio público del proyecto y elimina el prefijo temporal de los despliegues de prueba para generar la URL canónica y los enlaces de Open Graph. Para comprobar una publicación, sustituye el dominio de ejemplo por el asignado.
 
 ```sh
-CF_PAGES_URL=https://mepuedoindependizar.pages.dev npm run build
-python3 scripts/check-site.py https://mepuedoindependizar.pages.dev/
+CF_PAGES_URL=https://me-puedo-independizar.pages.dev npm run build
+python3 scripts/check-site.py https://me-puedo-independizar.pages.dev/
 ```
 
 [Documentación de la integración con Git](https://developers.cloudflare.com/pages/get-started/git-integration/)
@@ -43,10 +43,10 @@ Tras cada envío a `main`, la automatización compila, prueba y publica los arch
 
 ## Verificar la publicación
 
-Para comprobar el acceso público utiliza una ventana privada, busca `50297` y abre **Planificar mudanza**. Comprueba el mapa, el selector de profesión y la carga del precio de referencia. El script de verificación descarga los archivos sin credenciales y los compara byte a byte con `dist/`. Usa la URL HTTPS final con la barra de cierre y el mismo commit que se desplegó.
+Para comprobar el acceso público utiliza una ventana privada, pulsa **Ir al mapa**, busca `50297` y abre **Planificar mudanza**. Comprueba el mapa, el selector de profesión y la carga del precio de referencia. El script de verificación descarga los archivos sin credenciales y los compara byte a byte con `dist/`. Usa la URL HTTPS final con la barra de cierre y el mismo commit que se desplegó.
 
 ```sh
-python3 scripts/check-site.py https://controldomenico.me/me-puedo-independizar/
+python3 scripts/check-site.py https://me-puedo-independizar.pages.dev/
 ```
 
 Si hay una redirección, utiliza la URL HTTPS de destino. Si aparece un 404, comprueba la fuente elegida en Pages, la última ejecución correcta y la ubicación del archivo `index.html`. Si se carga el documento pero falta el mapa, comprueba que `map.json` se sirva junto a él. Una caché desactualizada puede devolver un HTML anterior durante unos minutos.
@@ -55,4 +55,4 @@ Para volver a una versión anterior, crea una reversión del cambio problemátic
 
 ## Cambiar de propietario o de ruta
 
-Actualiza los enlaces absolutos en la documentación y la URL predeterminada de GitHub Pages en [vite.config.ts](../vite.config.ts). Antes de reutilizar el proyecto, revisa [las fuentes y sus condiciones](../INVESTIGACION.md).
+Actualiza los enlaces absolutos en la documentación y la URL predeterminada de Cloudflare Pages en [vite.config.ts](../vite.config.ts). Antes de reutilizar el proyecto, revisa [las fuentes y sus condiciones](../INVESTIGACION.md).

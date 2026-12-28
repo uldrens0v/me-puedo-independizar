@@ -60,6 +60,7 @@ with sync_playwright() as s:
     page = start(browser.new_page(viewport=dict(width=1440, height=900)))
     page.route("**/*", local)
     page.goto(URL)
+    click("Ir al mapa")
     page.get_by_role("heading",name="Tu presupuesto").wait_for()
     expect(page.locator("text[data-id='28'] tspan")).to_have_text("582 €")
     expect(page.locator(".coverage")).to_contain_text("1.256 de 2.636")
@@ -192,6 +193,7 @@ with sync_playwright() as s:
     assert "Zaragoza" in table and '"28079"' not in table and "Ingresos" not in table
     click("Cerrar")
     page.reload()
+    click("Ir al mapa")
     page.get_by_role("heading",name="Tu presupuesto").wait_for()
     expect(page.get_by_label("Ingresos netos mensuales")).to_have_value("1350")
     page.locator("nav button").last.click()
@@ -220,6 +222,7 @@ with sync_playwright() as s:
     page = start(browser.new_page(viewport=dict(width=390, height=844),has_touch=True))
     page.route("**/*",lambda route: ERRORS.append(route.request.url) or route.abort())
     page.set_content(Path("MePuedoIndependizar.html").read_text())
+    page.get_by_role("button", name="Ir al mapa",exact=True).click()
     page.get_by_role("button",name="Provincias",exact=True).wait_for()
     shot("movil")
     click("Calcular sueldo neto")

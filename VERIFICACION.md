@@ -1,9 +1,10 @@
-# Verificación local de ¿Me puedo independizar? 1.6
+# Verificación local de ¿Me puedo independizar? 1.7
 
 ## Resultado
 
 - Compilación con TypeScript en modo estricto y Vite. El ZIP incluye el archivo de bloqueo de dependencias.
-- 37 pruebas de Vitest superadas. Cobertura de V8 del 100 % de líneas, ramas y funciones de **src/finance.ts**, **src/payroll.ts**, **src/moving.ts** y **src/planFile.ts**. La métrica solo se refiere a esos archivos y no certifica el cumplimiento fiscal.
+- 39 pruebas de Vitest superadas. Cobertura de V8 del 100 % de líneas, ramas y funciones de **src/finance.ts**, **src/payroll.ts**, **src/moving.ts** y **src/planFile.ts**. La métrica solo se refiere a esos archivos y no certifica el cumplimiento fiscal.
+- La prueba `scripts/check-guide.py` recorre la guía sin conexión, los 52 territorios, el selector de Gran Canaria, las profesiones, las ayudas, la navegación con teclado y la transferencia del presupuesto al mapa. axe-core comprueba siete estados de la guía, incluido el tema oscuro.
 - La prueba adicional scripts/check-moving.py ejecuta el HTML con la red deshabilitada. Comprueba el reparto de la renta, gastos anuales, reserva, cambio de plazo, lista de pisos, importación de un archivo incompatible, restauración, reinicio, radio, precio y orden de la exportación CSV. También comprueba la nómina ordinaria con 14 pagas. El informe de Zaragoza se imprimió en una página A4.
 - El padrón de 2024 y GISCO coinciden en los 8.132 códigos municipales. Se comprobó la búsqueda por código de cada municipio y de los 52 territorios, además de las sumas de población por territorio.
 - En el modo mensual hay 5.496 municipios sin importe y en las 25 superficies hay 5.577. Se comprobó que estos municipios usan la mediana correspondiente al activar la opción y vuelven a quedar sin precio al desactivarla.

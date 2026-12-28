@@ -50,7 +50,11 @@ export function simulate(p: Plan, h: Home, rent: number | null, shock?: Shock) {
   const ownRent =
     (shock === "rent" ? Math.round((share * 110) / 100) : share) / 100;
   const income = money(
-    shock === "income" ? sum(p) * 0.9 : shock === "other" ? p.salary : sum(p),
+    shock === "income"
+      ? sum(p) * 0.9
+      : shock === "other"
+        ? sum({ ...p, pair: false })
+        : sum(p),
   );
   const costs = money(
     p.expenses + (p.familyCosts ?? 0) + h.extra + (shock === "bills" ? 100 : 0),

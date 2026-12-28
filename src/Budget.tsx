@@ -40,16 +40,18 @@ type Props = {
 };
 function Money({
   label,
+  caption,
   n,
   set,
 }: {
   label: string;
+  caption?: string;
   n: number;
   set: (n: number) => void;
 }) {
   return (
     <label>
-      {label}
+      {caption ?? label}
       <div className="input">
         <input
           aria-label={label}
@@ -123,11 +125,19 @@ export function BudgetPanel({
         {profession ? profession + " · Ver nómina" : "Profesión y sueldo neto"}
         <ChevronRight />
       </button>
-      <Money
-        label="Ingresos netos mensuales"
-        n={p.salary}
-        set={(salary) => change({ salary })}
-      />
+      <div className="two incomeFields">
+        <Money
+          label="Ingresos netos mensuales"
+          caption="Ingresos netos"
+          n={p.salary}
+          set={(salary) => change({ salary })}
+        />
+        <Money
+          label="Ayudas mensuales"
+          n={p.benefits ?? 0}
+          set={(benefits) => change({ benefits })}
+        />
+      </div>
       {ordinary && (
         <small className="salaryBasis">
           Nómina ordinaria · sin pagas extra

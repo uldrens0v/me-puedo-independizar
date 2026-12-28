@@ -4,9 +4,11 @@
 
 Calcula cuánto puedes pagar de alquiler en España, compara municipios y estima cuánto tardarías en reunir el dinero para mudarte. La aplicación funciona en el navegador, sin cuentas, base de datos ni claves de API.
 
-**[Abrir la aplicación](https://controldomenico.me/me-puedo-independizar/)** · [Guía de uso](GUIA.md) · [Vídeo de 34 segundos](Mudanza.mp4) · [Datos y metodología](INVESTIGACION.md) · [Despliegue](docs/DESPLIEGUE.md)
+**[Abrir la aplicación](https://me-puedo-independizar.pages.dev/)** · [Guía de uso](GUIA.md) · [Vídeo de 34 segundos](Mudanza.mp4) · [Datos y metodología](INVESTIGACION.md) · [Despliegue](docs/DESPLIEGUE.md)
 
-![Mapa de alquiler en España con presupuesto mensual y alquileres por provincia](preview.png)
+![Tablero ilustrado para elegir dónde vivir](docs/inicio.png)
+
+La guía te permite elegir un municipio o una provincia, consultar [las profesiones y sus sueldos](docs/trabajo-movil.png) y ajustar gastos, ayudas e ingresos antes de ver el resultado. Con **Ir al mapa** puedes abrir directamente el [explorador de alquileres](preview.png).
 
 ## Prueba una mudanza en Zaragoza
 
@@ -19,7 +21,7 @@ Con **1.350 € netos** y un límite del 30 %, el alquiler máximo es de **405 �
 | Entrada y tres meses de reserva | 3.850 € | 4.175 € |
 | Coste del primer año sin fianza | 11.150 € | 11.930 € |
 
-El segundo piso deja saldo positivo, pero supera el límite de alquiler en 60 € mensuales. El cálculo incluye una fianza de un mes y 350 € de mudanza. Para reproducirlo, descarga [el plan de ejemplo](Ejemplo-Zaragoza.json), entra en **Plan de mudanza → Abrir plan** y selecciona el archivo. [Consulta el informe del primer piso](docs/Plan-Zaragoza.pdf).
+El segundo piso deja saldo positivo, pero supera el límite de alquiler en 60 € mensuales. El cálculo incluye una fianza de un mes y 350 € de mudanza. Para reproducirlo, descarga [el plan de ejemplo](Ejemplo-Zaragoza.json), entra en **Ir al mapa → Plan de mudanza → Abrir plan** y selecciona el archivo. [Consulta el informe del primer piso](docs/Plan-Zaragoza.pdf).
 
 ## Qué puedes comparar
 
@@ -105,6 +107,7 @@ flowchart LR
 
 | Código | Responsabilidad |
 | --- | --- |
+| [Guide.tsx](src/Guide.tsx), [Postcards.tsx](src/Postcards.tsx) y [JobIcon.tsx](src/JobIcon.tsx) | Guía inicial, ilustraciones de destinos e iconos de profesiones |
 | [finance.ts](src/finance.ts) y [payroll.ts](src/payroll.ts) | Límites en céntimos, esfuerzo, ingresos mínimos y retención estimada |
 | [territory.ts](src/territory.ts) y [Atlas.tsx](src/Atlas.tsx) | Búsqueda por alias, cobertura y representación de polígonos |
 | [moving.ts](src/moving.ts) y [planFile.ts](src/planFile.ts) | Entrada, gastos, ahorro, escenarios y validación de planes |
@@ -113,6 +116,6 @@ flowchart LR
 
 ## Privacidad y reutilización
 
-Los cálculos se realizan en el dispositivo. GitHub Pages recibe las solicitudes de archivos estáticos. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. Solo se intenta guardar el tema y los códigos favoritos en el navegador. El JSON del plan incluye importes y ubicaciones sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
+Los cálculos se realizan en el dispositivo. Cloudflare Pages y la copia de GitHub Pages reciben las solicitudes de archivos estáticos al visitar la dirección correspondiente. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. Solo se intenta guardar el tema y los códigos favoritos en el navegador. El JSON del plan incluye importes y ubicaciones sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
 
 Proyecto de demostración sin uso comercial. Los cálculos son orientativos. Los datos y las dependencias mantienen sus propias condiciones de uso. La cartografía administrativa requiere atribución a © EuroGeographics. La extracción secundaria de alquileres no declara una licencia propia. El repositorio no concede una licencia general sobre datos de terceros.

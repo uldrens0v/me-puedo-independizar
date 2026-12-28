@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <script>
       // El dominio heredado de Pages puede recibir visitas iniciales por HTTP.
-      if (location.protocol === "http:" && location.hostname === new URL("%SITE_URL%").hostname) {
+      if (location.protocol === "http:" && (location.hostname === "controldomenico.me" || location.hostname === new URL("%SITE_URL%").hostname)) {
         const secure = new URL(location.href);
         secure.protocol = "https:";
         location.replace(secure.href);

@@ -1,0 +1,871 @@
+.guide {
+  --canvas: #f8f9fc;
+  --ink: #14233d;
+  --mute: #53647f;
+  --blue: #174ecc;
+  --frame: #dde3ed;
+  --control: #7a899d;
+  background: var(--canvas);
+  color: var(--ink);
+  height: auto;
+  min-height: 100dvh;
+}
+.guide.dark {
+  --canvas: #111c2c;
+  --ink: #f4f8ff;
+  --mute: #c2cfe3;
+  --blue: #9abfff;
+  --frame: #35465f;
+  --control: #8095b3;
+}
+.guide header {
+  background: var(--bg);
+  height: 74px;
+  padding: 0 clamp(20px, 4vw, 82px);
+  border-color: var(--frame);
+}
+.guide .brand {
+  font-size: 23px;
+  letter-spacing: -1.15px;
+  gap: 10px;
+}
+.guide .brand svg {
+  display: block;
+  width: 35px;
+  height: 32px;
+}
+.gActions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.gActions button {
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+}
+.gActions button:hover,
+.guide .gBack:hover,
+.gMore:hover {
+  background: var(--paper);
+}
+.gActions .gExit {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 690;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+}
+.guide main {
+  display: block;
+  height: auto;
+  max-width: 1120px;
+  padding: 0 30px;
+  margin: 0 auto;
+  text-align: center;
+}
+.guide :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.guide h1:focus {
+  outline: none;
+}
+.guide button {
+  line-height: 1.3;
+}
+.gProgress {
+  position: relative;
+  margin: clamp(22px, 3.8vh, 46px) auto clamp(18px, 2.7vh, 32px);
+}
+.gProgress ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  gap: 16px;
+}
+.gProgress li,
+.gProgress li > span,
+.gProgress button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  letter-spacing: 0.05px;
+  color: var(--mute);
+  font-weight: 600;
+  min-height: 40px;
+}
+.gProgress li:not(:last-child)::after {
+  content: "";
+  width: clamp(30px, 4vw, 63px);
+  height: 2px;
+  background: var(--frame);
+  margin-left: 7px;
+}
+.gProgress li:has(+ .reached)::after {
+  background: var(--blue);
+}
+.gProgress i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  font:
+    700 14px DM,
+    sans-serif;
+  display: grid;
+  place-items: center;
+}
+.gProgress .reached > * {
+  color: var(--blue);
+  font-weight: 730;
+}
+.gProgress .reached i {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--bg);
+}
+.gProgress button:hover {
+  text-decoration: underline;
+}
+.gProgress button svg {
+  stroke-width: 2.5;
+  width: 15px;
+}
+.gProgress .gBack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.guide h1 {
+  font-size: clamp(36px, 4vw, 55px);
+  letter-spacing: -0.054em;
+  line-height: 1.13;
+  font-weight: 780;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.guide h1 span {
+  position: relative;
+}
+.guide h1 svg {
+  color: #ffb741;
+  position: absolute;
+  bottom: 0.01em;
+  height: 0.18em;
+  width: 105%;
+  left: 0;
+  pointer-events: none;
+}
+.gLead {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--mute);
+  margin: 14px auto 23px;
+  text-wrap: balance;
+  max-width: 710px;
+}
+.gFind {
+  margin: 0 auto clamp(26px, 3.8vh, 42px);
+  width: 100%;
+  max-width: 568px;
+  border-radius: 16px;
+  border: 1px solid var(--control);
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  box-shadow: 0 3px 8px #1a33600a;
+  height: 56px;
+  padding: 0 17px;
+  gap: 12px;
+}
+.gFind > svg {
+  flex: none;
+  color: var(--blue);
+  width: 22px;
+  height: 22px;
+}
+.gFind input {
+  height: 100%;
+  font-size: 16px;
+  outline: none !important;
+}
+.gFind input::placeholder,
+.guide input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+.gFind:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.gFind input::-webkit-search-cancel-button {
+  display: none;
+}
+.gFind button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+}
+.gGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+.gGrid button {
+  border: 1px solid var(--frame);
+  border-radius: 17px;
+  display: block;
+  text-align: left;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow:
+    0 2px 3px #16264508,
+    0 6px 15px #1e345107;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  font-weight: 740;
+  transition:
+    box-shadow 0.16s,
+    transform 0.16s,
+    border-color 0.16s;
+}
+.gGrid button:hover,
+.gGrid button:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 6px 20px #254a991a;
+  transform: translateY(-3px);
+}
+.gGrid .postcard {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320/140;
+  stroke-width: 1;
+}
+.gCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 17px 15px;
+  overflow-wrap: anywhere;
+}
+.gCaption svg {
+  width: 20px;
+  height: 20px;
+  color: var(--mute);
+  stroke-width: 2;
+}
+.guide small {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 480;
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+.gGrid small {
+  font-size: 13px;
+}
+.guide .gMore,
+.gProvince,
+.gManual,
+.gPrimary {
+  min-height: 46px;
+  color: var(--blue);
+  padding: 10px 20px;
+  border-radius: 24px;
+  margin: 26px auto 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.guide .gMore {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+.guide .gMore:hover {
+  border-color: var(--blue);
+  background: var(--paper);
+}
+.gGrid.compact {
+  gap: 14px;
+}
+.compact button {
+  font-size: 17px;
+  border-radius: 13px;
+}
+.gStatus:not(:empty) {
+  font-size: 15px;
+  color: var(--mute);
+  margin: 0 auto 15px;
+}
+.gProvince {
+  background: var(--paper);
+  margin: 0 auto 16px;
+}
+.gProvince:hover,
+.gManual:hover,
+.gJob button:hover {
+  text-decoration: underline;
+}
+.guide footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px auto 0;
+  gap: 7px;
+  color: var(--mute);
+  font-size: 13px;
+  padding: 4px 0 28px;
+}
+.guide footer svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.gFilter {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.gFilter .gFind {
+  margin: 0;
+  max-width: 415px;
+}
+.gFilter select,
+.gForm select,
+.gForm input:not([type="checkbox"]) {
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: 11px;
+  width: 100%;
+  font:
+    500 16px DM,
+    sans-serif;
+  min-height: 47px;
+  padding: 9px 12px;
+  color: var(--ink);
+}
+.gFilter select {
+  max-width: 235px;
+  border-radius: 16px;
+}
+.gManual {
+  margin: 8px auto 14px;
+}
+.gJobs {
+  gap: 14px;
+}
+.gJobs button {
+  padding: 17px 13px;
+  font-size: 17px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  letter-spacing: -0.35px;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.trade {
+  display: grid;
+  place-items: center;
+  color: #164eae;
+  background: #e4eeff;
+  flex: none;
+  border-radius: 16px;
+  width: 54px;
+  height: 54px;
+}
+.trade svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.6;
+}
+.tone1 {
+  color: #a24521;
+  background: #ffead8;
+}
+.tone2 {
+  color: #0a715a;
+  background: #d6f5eb;
+}
+.tone3 {
+  color: #7854ab;
+  background: #f0e7ff;
+}
+.tone4 {
+  color: #944428;
+  background: #fff0c8;
+}
+.gJobs strong {
+  display: block;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.25px;
+  margin-top: 6px;
+}
+.gForm {
+  max-width: 650px;
+  margin: auto;
+  text-align: left;
+}
+.gForm p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 10px 0 0;
+}
+.gBlock,
+.gAnswer {
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--frame);
+  margin-top: 16px;
+  box-shadow: 0 3px 14px #25375907;
+}
+.gBlock h2,
+.gAnswer h2 {
+  font-size: 22px;
+  font-weight: 725;
+  letter-spacing: -0.7px;
+  line-height: 1.25;
+}
+.gBlock h2 svg {
+  color: var(--blue);
+  width: 23px;
+  height: 23px;
+}
+.gForm label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 640;
+  margin: 17px 0 6px;
+  text-align: left;
+  min-width: 0;
+}
+.gForm .payFields,
+.gAmounts,
+.gSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.gForm .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+}
+.gForm .check input {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--blue);
+}
+.gJob {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gJob button {
+  color: var(--blue);
+  margin-left: auto;
+  min-height: 44px;
+}
+.gSwitch {
+  padding: 5px;
+  border-radius: 13px;
+  background: var(--tint);
+  margin: 20px 0;
+  gap: 4px;
+}
+.gSwitch button {
+  font-size: 15px;
+  min-height: 43px;
+  border-radius: 9px;
+}
+.gSwitch button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-weight: 720;
+}
+.gNext {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.gNext span {
+  font-size: 15px;
+  color: var(--mute);
+}
+.gNext b {
+  color: var(--ink);
+  font-size: 18px;
+  display: block;
+}
+.guide .gNext button {
+  margin: 0;
+}
+.guide .gPrimary {
+  background: var(--blue);
+  color: var(--bg);
+  border-radius: 25px;
+  padding: 14px 25px;
+  font-size: 16px;
+}
+.guide .gPrimary:not(:disabled):hover {
+  background: var(--ink);
+}
+.gAnswer {
+  background: var(--paper);
+}
+.gAmounts {
+  margin: 18px 0;
+  color: var(--mute);
+}
+.gAmounts strong {
+  display: block;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--ink);
+  letter-spacing: -1.3px;
+  overflow-wrap: anywhere;
+}
+.gAmounts > div:first-child strong {
+  color: var(--blue);
+}
+.gAnswer small {
+  margin-top: 12px;
+}
+.gForm dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.gForm dd {
+  margin: 0;
+  font-weight: 650;
+}
+.gForm dl > div:last-child {
+  border-top: 1px solid var(--rule);
+  margin-top: 6px;
+  padding-top: 12px;
+  font-weight: 700;
+}
+@media (max-width: 980px) {
+  .gGrid {
+    gap: 14px;
+  }
+  .gJobs,
+  .gGrid.compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gCaption {
+    padding: 12px;
+  }
+  .gGrid button {
+    font-size: 17px;
+  }
+  .gProgress .gBack span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .guide header {
+    height: 64px;
+    padding: 0 16px;
+  }
+  .guide .brand {
+    font-size: clamp(16px, 4.7vw, 21px);
+    letter-spacing: -0.85px;
+    gap: 5px;
+  }
+  .guide .brand svg {
+    width: 27px;
+  }
+  .gActions {
+    gap: 1px;
+  }
+  .gActions .gExit {
+    min-width: 44px;
+    padding: 0 10px;
+    height: 40px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .guide main {
+    padding: 0 17px;
+    max-width: 580px;
+  }
+  .gGrid,
+  .gGrid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .gProgress {
+    margin: 16px 0 22px;
+  }
+  .gProgress ol {
+    gap: 0;
+    justify-content: space-between;
+    margin: auto;
+    max-width: 410px;
+  }
+  .gProgress li {
+    position: relative;
+    display: block;
+    flex: 1;
+  }
+  .gProgress li:not(:last-child)::after {
+    position: absolute;
+    left: calc(50% + 20px);
+    top: 12px;
+    width: calc(100% - 40px);
+    margin: 0;
+  }
+  .gProgress li > span,
+  .gProgress li button {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    margin: auto;
+  }
+  .gProgress i {
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+  }
+  .gProgress:has(.gBack) ol {
+    margin-left: 32px;
+  }
+  .gProgress .gBack {
+    padding: 0;
+    z-index: 1;
+    left: -9px;
+    width: 42px;
+  }
+  .guide h1 {
+    font-size: clamp(28px, 7vw, 38px);
+  }
+  .gLead {
+    font-size: 16px;
+    margin: 12px auto 18px;
+  }
+  .gFind {
+    padding: 0 11px;
+    height: 50px;
+    gap: 9px;
+    margin-bottom: 22px;
+    border-radius: 13px;
+  }
+  .gFind > svg {
+    width: 19px;
+  }
+  .gGrid button {
+    border-radius: 13px;
+  }
+  .gGrid .postcard {
+    aspect-ratio: 2;
+  }
+  .gCaption {
+    padding: 11px;
+    gap: 2px;
+  }
+  .gCaption svg {
+    width: 16px;
+  }
+  .gGrid small {
+    font-size: 12px;
+  }
+  .gFilter {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gFilter .gFind,
+  .gFilter select {
+    max-width: 100%;
+    border-radius: 13px;
+  }
+  .gJobs button {
+    display: block;
+    text-align: center;
+    padding: 13px 8px;
+    font-size: 16px;
+  }
+  .trade {
+    margin: 0 auto 8px;
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+  }
+  .trade svg {
+    width: 28px;
+    height: 28px;
+  }
+  .gJobs strong {
+    font-size: 15px;
+  }
+  .guide .gManual {
+    font-size: 14px;
+    margin: 5px auto;
+    padding: 10px;
+  }
+  .gBlock,
+  .gAnswer {
+    padding: 19px 16px;
+    border-radius: 16px;
+  }
+  .gBlock h2,
+  .gAnswer h2 {
+    font-size: 20px;
+  }
+  .gForm .payFields,
+  .gAmounts {
+    gap: 9px;
+  }
+  .gForm .payFields label {
+    font-size: 14px;
+  }
+  .gForm :is(select, input:not([type="checkbox"])) {
+    padding: 9px 7px;
+  }
+  .gForm small {
+    font-size: 13px;
+  }
+  .gNext {
+    gap: 12px;
+    justify-content: center;
+  }
+  .gNext span {
+    text-align: center;
+    width: 100%;
+  }
+  .gNext .gPrimary {
+    width: 100%;
+  }
+  .gJob {
+    flex-wrap: wrap;
+  }
+  .gJob .trade,
+  .gJob button {
+    margin: 0;
+  }
+  .gAmounts {
+    font-size: 14px;
+  }
+  .guide footer {
+    font-size: 12px;
+    max-width: 330px;
+  }
+}
+@media (max-width: 480px) {
+  .gActions .gExit span {
+    display: none;
+  }
+  .gGrid button {
+    font-size: 16px;
+    letter-spacing: -0.35px;
+  }
+  .gCaption {
+    padding: 10px;
+  }
+  .gFind input {
+    font-size: 16px;
+    letter-spacing: -0.35px;
+  }
+}
+@media (max-width: 380px) {
+  .guide header,
+  .guide main {
+    padding-inline: 10px;
+  }
+  .guide .brand svg,
+  .gCaption svg {
+    display: none;
+  }
+  .gGrid,
+  .gGrid.compact {
+    gap: 10px;
+  }
+  .gGrid button {
+    font-size: 15px;
+  }
+  .gProgress li > span,
+  .gProgress li button {
+    font-size: 11px;
+  }
+  .gForm .payFields,
+  .gAmounts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .gAmounts {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gGrid button,
+  .gGrid button:hover,
+  .gGrid button:focus-visible {
+    transition: none;
+    transform: none;
+  }
+}
+
+.gAid {
+  margin-top: 12px;
+}
+.gAid summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--blue);
+  font-weight: 680;
+}
+.gAid .gMore {
+  margin-top: 12px;
+}
+@media (min-width: 981px) and (max-height: 810px) {
+  .guide header {
+    height: 64px;
+  }
+  .gProgress {
+    margin: 18px auto 15px;
+  }
+  .guide h1 {
+    font-size: 44px;
+  }
+  .gLead {
+    margin: 10px auto 16px;
+  }
+  .guide main > .gFind {
+    margin-bottom: 24px;
+    height: 50px;
+  }
+  .gCaption {
+    padding: 10px 16px;
+  }
+  .guide .gMore {
+    margin-top: 18px;
+  }
+}

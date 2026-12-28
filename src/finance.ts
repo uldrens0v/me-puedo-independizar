@@ -21,6 +21,7 @@ export type Plan = {
   other: number;
   pair: boolean;
   familyCosts?: number;
+  benefits?: number;
   expenses: number;
   save: number;
   limit: number;
@@ -28,12 +29,14 @@ export type Plan = {
 export const initial: Plan = {
   salary: 1350,
   other: 0,
+  benefits: 0,
   pair: false,
   expenses: 450,
   save: 150,
   limit: 30,
 };
-export const sum = (p: Plan) => p.salary + (p.pair ? p.other : 0);
+export const sum = (p: Plan) =>
+  money(p.salary + (p.pair ? p.other : 0) + (p.benefits ?? 0));
 export const cents = (n: number) => Math.round(n * 100);
 export const money = (n: number) => cents(n) / 100;
 export const fmt = (n: number) =>

@@ -3,7 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 def check_site(base):
@@ -20,7 +20,8 @@ def check_site(base):
     def verify(path):
         name = path.relative_to(root).as_posix()
         target = urljoin(base, name) if name != "index.html" else base
-        with urlopen(target, timeout=30) as response:
+        request = Request(target, headers={"User-Agent": "MePuedoIndependizar/1.7 (release verification)"})
+        with urlopen(request, timeout=30) as response:
             if response.geturl() != target or response.status != 200 or response.read() != path.read_bytes():
                 raise RuntimeError(f"El sitio no sirve la versión esperada de {name}")
             return f"OK {target}"

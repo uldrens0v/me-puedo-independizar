@@ -14,8 +14,8 @@ import { payroll, type PayProfile } from "./payroll";
 import { SearchBox, type Finder } from "./ui";
 import { origin, territory } from "./territory";
 
-const sectors = [...new Set(catalog.jobs.map((j) => j.sector))].sort((a, b) =>
-  a.localeCompare(b, "es"),
+export const sectors = [...new Set(catalog.jobs.map((j) => j.sector))].sort(
+  (a, b) => a.localeCompare(b, "es"),
 );
 export const jobsList = catalog.jobs
   .map((j) => {
@@ -60,12 +60,7 @@ export function Salary({ profile, plan, find, apply }: Props) {
         .split(/\s+/)
         .every((w) => j.key.includes(w)),
   );
-  const pay = p.mode === "gross" ? payroll(p) : null;
-  const ordinary = !!pay && p.payCount === 14 && p.ordinaryOnly;
-  const net =
-    (ordinary ? pay.ordinary : pay?.monthly) ??
-    (p.mode === "net" ? money(Number(p.net)) : 0);
-  const valid = net > 0 && net <= 999999;
+  const { pay, ordinary, net, valid } = salaryEstimate(p);
   const budget = calculate({
     ...plan,
     salary: valid ? net : 0,
@@ -222,101 +217,7 @@ export function Salary({ profile, plan, find, apply }: Props) {
             <p role="alert">Revisa el importe y la base de cotización.</p>
           )}
           <h3>Situación familiar</h3>
-          <div className="payFields">
-            <label>
-              Hijos a cargo
-              <select
-                value={p.children}
-                onChange={(e) => {
-                  const children = +e.target.value;
-                  patch({
-                    children,
-                    toddlers: Math.min(children, p.toddlers),
-                    family:
-                      !children && p.family === "single" ? "general" : p.family,
-                  });
-                }}
-              >
-                {Array.from({ length: 17 }, (_, i) => (
-                  <option key={i} value={i}>
-                    {i || "Sin hijos"}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Menores de 3 años
-              <select
-                disabled={!p.children}
-                value={p.toddlers}
-                onChange={(e) => patch({ toddlers: +e.target.value })}
-              >
-                {Array.from({ length: p.children + 1 }, (_, i) => (
-                  <option key={i}>{i}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {gross && (
-            <>
-              {p.children > 0 && (
-                <small>
-                  Cuenta solo descendientes con derecho al mínimo fiscal. Indica
-                  cuántos tienen menos de 3 años a 31 de diciembre.
-                </small>
-              )}
-              <label>
-                Situación para el IRPF
-                <select
-                  value={p.family}
-                  onChange={(e) => patch({ family: e.target.value })}
-                >
-                  <option value="general">General · situación 3</option>
-                  {p.children > 0 && (
-                    <option value="single">Monoparental · situación 1</option>
-                  )}
-                  <option value="spouse">
-                    Cónyuge con rentas ≤ 1.500 € · situación 2
-                  </option>
-                </select>
-              </label>
-              {p.family === "single" && (
-                <small>
-                  Para personas solteras, viudas, divorciadas o separadas
-                  legalmente con hijos que cumplan la situación 1 del modelo
-                  145. Se computan por entero.
-                </small>
-              )}
-              {p.children > 0 && p.family !== "single" && (
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={p.full}
-                    onChange={(e) => patch({ full: e.target.checked })}
-                  />
-                  Mínimo por hijos íntegro en lugar de compartido
-                </label>
-              )}
-              <label>
-                Discapacidad reconocida del trabajador
-                <select
-                  value={p.disability}
-                  onChange={(e) => patch({ disability: e.target.value })}
-                >
-                  <option value="none">
-                    Sin discapacidad o inferior al 33 %
-                  </option>
-                  <option value="medium">
-                    Desde el 33 % hasta menos del 65 %
-                  </option>
-                  <option value="assisted">
-                    33–64 % con movilidad reducida o ayuda
-                  </option>
-                  <option value="high">65 % o superior</option>
-                </select>
-              </label>
-            </>
-          )}
+          <FamilyFields p={p} patch={patch} />
           <label>
             Gastos familiares adicionales al mes (€)
             <input
@@ -572,4 +473,120 @@ export function Salary({ profile, plan, find, apply }: Props) {
       </div>
     </section>
   );
+}
+
+export function FamilyFields({
+  p,
+  patch,
+}: {
+  p: PayProfile;
+  patch: (value: Partial<PayProfile>) => void;
+}) {
+  const gross = p.mode === "gross";
+  return (
+    <>
+      <div className="payFields">
+        <label>
+          Hijos a cargo
+          <select
+            value={p.children}
+            onChange={(e) => {
+              const children = +e.target.value;
+              patch({
+                children,
+                toddlers: Math.min(children, p.toddlers),
+                full: children > 0 && p.full,
+                family:
+                  !children && p.family === "single" ? "general" : p.family,
+              });
+            }}
+          >
+            {Array.from({ length: 17 }, (_, i) => (
+              <option key={i} value={i}>
+                {i || "Sin hijos"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Menores de 3 años
+          <select
+            disabled={!p.children}
+            value={p.toddlers}
+            onChange={(e) => patch({ toddlers: +e.target.value })}
+          >
+            {Array.from({ length: p.children + 1 }, (_, i) => (
+              <option key={i}>{i}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {gross && (
+        <>
+          {p.children > 0 && (
+            <small>
+              Cuenta solo descendientes con derecho al mínimo fiscal. Indica
+              cuántos tienen menos de 3 años a 31 de diciembre.
+            </small>
+          )}
+          <label>
+            Situación para el IRPF
+            <select
+              value={p.family}
+              onChange={(e) => patch({ family: e.target.value })}
+            >
+              <option value="general">General · situación 3</option>
+              {p.children > 0 && (
+                <option value="single">Monoparental · situación 1</option>
+              )}
+              <option value="spouse">
+                Cónyuge con rentas ≤ 1.500 € · situación 2
+              </option>
+            </select>
+          </label>
+          {p.family === "single" && (
+            <small>
+              Para personas solteras, viudas, divorciadas o separadas legalmente
+              con hijos que cumplan la situación 1 del modelo 145. Se computan
+              por entero.
+            </small>
+          )}
+          {p.children > 0 && p.family !== "single" && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={p.full}
+                onChange={(e) => patch({ full: e.target.checked })}
+              />
+              Mínimo por hijos íntegro en lugar de compartido
+            </label>
+          )}
+          <label>
+            Discapacidad reconocida del trabajador
+            <select
+              value={p.disability}
+              onChange={(e) => patch({ disability: e.target.value })}
+            >
+              <option value="none">Sin discapacidad o inferior al 33 %</option>
+              <option value="medium">Desde el 33 % hasta menos del 65 %</option>
+              <option value="assisted">
+                33–64 % con movilidad reducida o ayuda
+              </option>
+              <option value="high">65 % o superior</option>
+            </select>
+          </label>
+        </>
+      )}
+    </>
+  );
+}
+
+export function salaryEstimate(p: PayProfile) {
+  const pay = p.mode === "gross" ? payroll(p) : null;
+  const ordinary = !!pay && p.payCount === 14 && p.ordinaryOnly;
+  const net =
+    (ordinary ? pay.ordinary : pay?.monthly) ??
+    (p.mode === "net" ? money(Number(p.net)) : 0);
+  const valid = net > 0 && net <= 999999;
+  return { pay, ordinary, net, valid };
 }

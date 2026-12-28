@@ -25,6 +25,7 @@ import { MapMark } from "./Print";
 import "./style.css";
 import "./views.css";
 import "./salary.css";
+import { Guide } from "./Guide";
 import {
   type Data,
   type Place,
@@ -94,6 +95,7 @@ function readSaved() {
   }
 }
 function App({ raw }: { raw: Data }) {
+  const [guided, setGuided] = useState(true);
   const [move, setMove] = useState<MoveState>(emptyMove);
   const [spending, setSpending] = useState<Spending | null>(null);
   const [allAreas, setAllAreas] = useState(true);
@@ -217,6 +219,33 @@ function App({ raw }: { raw: Data }) {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [page]);
+  function toggleTheme() {
+    persist("theme", dark ? "light" : "dark");
+    setDark(!dark);
+  }
+  if (guided)
+    return (
+      <Guide
+        data={data}
+        find={find}
+        profile={profile}
+        plan={plan}
+        size={size}
+        dark={dark}
+        toggleTheme={toggleTheme}
+        leave={() => setGuided(false)}
+        apply={(p, budget, place, details) => {
+          setProfile(p);
+          if (budget.expenses !== plan.expenses) setSpending(null);
+          update(budget);
+          mark(place.id);
+          if (!move.home.code && !move.home.price)
+            setMove({ ...move, home: { ...emptyHome, code: place.id } });
+          setGuided(false);
+          if (details) select(place);
+        }}
+      />
+    );
   return (
     <div
       className={
@@ -227,10 +256,19 @@ function App({ raw }: { raw: Data }) {
       }
     >
       <header>
-        <b className="brand">
+        <button
+          className="brand"
+          title="Volver a la guía"
+          aria-label="Volver a la guía de ¿Me puedo independizar?"
+          onClick={() => {
+            go();
+            expand(false);
+            setGuided(true);
+          }}
+        >
           <MapMark />
           ¿Me puedo independizar?
-        </b>
+        </button>
         <nav aria-label="Navegación principal">
           {tabs.map(([title, Icon]) => (
             <button
@@ -270,10 +308,7 @@ function App({ raw }: { raw: Data }) {
           <button
             aria-label="Cambiar tema"
             className="theme"
-            onClick={() => {
-              persist("theme", dark ? "light" : "dark");
-              setDark(!dark);
-            }}
+            onClick={toggleTheme}
           >
             {dark ? <Sun /> : <Moon />}
           </button>

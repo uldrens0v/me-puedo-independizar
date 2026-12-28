@@ -35,6 +35,7 @@ export function encodePlan({
         save,
         limit,
         familyCosts,
+        benefits: plan.benefits ?? 0,
       },
       move,
       spending,
@@ -85,6 +86,7 @@ export function decodePlan(
     save: amount(p.save),
     limit: integer(p.limit, 10, 60),
     familyCosts: amount(p.familyCosts),
+    benefits: p.benefits === undefined ? 0 : amount(p.benefits),
   };
   let spending: Spending | null = null;
   if (x.spending !== null) {

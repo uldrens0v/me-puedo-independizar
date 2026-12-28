@@ -2,6 +2,15 @@
 
 Abre **MePuedoIndependizar.html** en el navegador. Si has descargado el ZIP, extráelo primero. El archivo funciona sin conexión. Puedes ignorar las carpetas de desarrollo para usar la aplicación.
 
+## Primera visita
+
+1. **Destino**. Selecciona una provincia para ver sus municipios o usar la referencia provincial. Gran Canaria abre los 21 municipios de la isla. El buscador admite nombres y códigos INE. Si hay varias coincidencias, elige la tarjeta que corresponda.
+2. **Trabajo**. Filtra por sector o profesión. Revisa si la referencia es del puesto o del grupo salarial. Cambia la cifra por tu bruto anual o tu neto mensual. Si solo recibes prestaciones, indica 0 como sueldo neto.
+3. **Hogar**. Los datos de hijos y discapacidad son opcionales y solo afectan a la estimación desde el bruto. Revisa los gastos de ejemplo y tu objetivo de ahorro. Introduce el total de ayudas ya concedidas o pulsa **Sumar varias ayudas** y luego **Usar suma** para sustituir ese importe. Introduce el complemento de infancia por separado únicamente si no lo has incluido en el ingreso mínimo vital. La guía no determina si tienes derecho a prestaciones.
+4. **Resultado**. Compara el alquiler de referencia con tu límite y revisa el saldo después del ahorro. Una referencia provincial puede diferir del precio real del municipio. Pulsa **Aplicar al mapa** para explorar con tu presupuesto o **Ver ficha** para estudiar el destino.
+
+Puedes volver a pasos anteriores con **Atrás** o con los pasos completados. **Ir al mapa** permite omitir la guía. Antes del resultado, esta opción descarta los cambios de la guía. En la pantalla del resultado ya aplica los cambios. Desde el mapa pulsa el nombre de la aplicación para volver a la guía. Los datos personales no se conservan al recargar la página.
+
 ## Plan de mudanza
 
 Pulsa **Plan de mudanza** en el presupuesto o **Planificar mudanza** en la ficha de cualquier zona. En móvil, abre el presupuesto desde el botón que muestra el alquiler máximo. Para probar un caso ya preparado, ve al final del plan, pulsa **Abrir plan**, elige **Ejemplo-Zaragoza.json** y revisa los importes antes de pulsar **Restaurar plan**.
@@ -12,7 +21,7 @@ Pulsa **Plan de mudanza** en el presupuesto o **Planificar mudanza** en la ficha
 4. Ajusta la fianza, la mudanza y la reserva. El ejemplo empieza con un mes de fianza y tres de reserva. Son supuestos modificables. El total de entrada incluye el primer mes de alquiler, las garantías y la mudanza. La reserva cubre meses adicionales de alquiler y gastos. No incluye el ahorro que quieres conseguir después de mudarte.
 5. Introduce el dinero disponible y el ahorro mensual previo a la mudanza. Si ahorras cero, escribe 0. Si dejas el valor inicial se usa el objetivo de ahorro del presupuesto. **Quiero mudarme en** permite calcular el ahorro mensual mínimo para distintos plazos. La fecha solo indica cuándo reunirías el dinero. Comprueba también el saldo mensual y el límite de alquiler.
 6. **Comparar piso** añade las condiciones a la lista. Puedes cambiar el precio y añadir una segunda opción en la misma ciudad. El coste del primer año incluye doce mensualidades de alquiler y gastos más la mudanza. La fianza se trata como dinero inmovilizado, potencialmente recuperable. Los cambios de alquiler, sueldo y gastos se prueban de forma independiente.
-7. **Guardar plan** descarga un JSON sin cifrar con los importes y viviendas. Guarda el archivo en privado. No incluye hijos, discapacidad, profesión, sueldo bruto ni ofertas de trabajo. **Imprimir / PDF** genera un informe de la vivienda activa. El navegador permite elegir el destino. Al recargar se pierde el trabajo sin guardar.
+7. **Guardar plan** descarga un JSON sin cifrar con los importes y viviendas. Guarda el archivo en privado. Incluye el total de ayudas. No incluye su desglose, hijos, discapacidad, profesión, sueldo bruto ni ofertas de trabajo. **Imprimir / PDF** genera un informe de la vivienda activa. El navegador permite elegir el destino. Al recargar se pierde el trabajo sin guardar.
 
 ### Ejemplo de Zaragoza
 

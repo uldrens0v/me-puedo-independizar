@@ -83,3 +83,9 @@ it("calcula el ahorro mínimo hasta el último céntimo", () => {
   expect(amountByDeadline(1800, 12)).toBe(150);
   expect(amountByDeadline(0, 1)).toBe(0);
 });
+it("mantiene las ayudas cuando se pierde el segundo sueldo", () => {
+  const p = { ...initial, pair: true, other: 900, benefits: 140.5 };
+  expect(simulate(p, h, 800)?.income).toBe(2390.5);
+  expect(simulate(p, h, 800, "other")?.income).toBe(1490.5);
+  expect(simulate({ ...p, benefits: undefined }, h, 800)?.income).toBe(2250);
+});

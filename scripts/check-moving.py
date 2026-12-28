@@ -26,6 +26,7 @@ with sync_playwright() as s:
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.route("**/*",lambda r: errors.append(r.request.url) or r.abort())
     page.set_content(Path("MePuedoIndependizar.html").read_text())
+    page.get_by_role("button", name="Ir al mapa",exact=True).click()
     page.locator("aside").wait_for()
     shot("home16")
     click("Desglosar gastos")

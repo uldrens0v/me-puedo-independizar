@@ -81,3 +81,22 @@ it("acepta las reservas de 9 y 12 meses y rechaza valores sin opción en la inte
     else expect(decodePlan(file, places).move.fund.months).toBe(months);
   }
 });
+it("valida las ayudas y abre los planes anteriores sin ese dato", () => {
+  const x = { ...snapshot, plan: { ...snapshot.plan, benefits: 80.25 } };
+  const encoded = encodePlan(x);
+  expect(decodePlan(encoded, places)).toEqual(x);
+  const old = JSON.parse(encoded);
+  delete old.plan.benefits;
+  expect(decodePlan(JSON.stringify(old), places)).toEqual(snapshot);
+  old.plan.benefits = -1;
+  expect(() => decodePlan(JSON.stringify(old), places)).toThrow();
+  expect(
+    decodePlan(
+      encodePlan({
+        ...snapshot,
+        plan: { ...snapshot.plan, benefits: undefined },
+      }),
+      places,
+    ),
+  ).toEqual(snapshot);
+});
