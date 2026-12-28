@@ -1,8 +1,10 @@
 # ¿Me puedo independizar?
 
+[![Pruebas y publicación](https://github.com/uldrens0v/me-puedo-independizar/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/uldrens0v/me-puedo-independizar/actions/workflows/pages.yml)
+
 Calcula cuánto puedes pagar de alquiler en España, compara municipios y estima cuánto tardarías en reunir el dinero para mudarte. La aplicación funciona en el navegador, sin cuentas, base de datos ni claves de API.
 
-**[Abrir la aplicación](https://uldrens0v.github.io/me-puedo-independizar/)** · [Guía de uso](GUIA.md) · [Vídeo de 34 segundos](Mudanza.mp4) · [Datos y metodología](INVESTIGACION.md) · [Despliegue](docs/DESPLIEGUE.md)
+**[Abrir la aplicación](https://controldomenico.me/me-puedo-independizar/)** · [Guía de uso](GUIA.md) · [Vídeo de 34 segundos](Mudanza.mp4) · [Datos y metodología](INVESTIGACION.md) · [Despliegue](docs/DESPLIEGUE.md)
 
 ![Mapa de alquiler en España con presupuesto mensual y alquileres por provincia](preview.png)
 

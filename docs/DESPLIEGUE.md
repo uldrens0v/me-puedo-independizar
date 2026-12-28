@@ -1,6 +1,6 @@
 # Publicación en GitHub Pages
 
-[Aplicación](https://uldrens0v.github.io/me-puedo-independizar/) · [Ejecuciones](https://github.com/uldrens0v/me-puedo-independizar/actions) · [Flujo de trabajo](../.github/workflows/pages.yml)
+[Aplicación](https://controldomenico.me/me-puedo-independizar/) · [Ejecuciones](https://github.com/uldrens0v/me-puedo-independizar/actions) · [Flujo de trabajo](../.github/workflows/pages.yml)
 
 Este proyecto sirve una web estática. Vite compila con `--base=./` para resolver el JavaScript, las fuentes y `map.json` desde la carpeta que contiene `index.html`. La aplicación funciona bajo el prefijo `/me-puedo-independizar/`. No necesita claves de API, base de datos ni cuentas de usuario.
 
@@ -10,7 +10,7 @@ Este proyecto sirve una web estática. Vite compila con `--base=./` para resolve
 - La rama de desarrollo y publicación es `main`. Los cambios propuestos mediante una pull request ejecutan las pruebas sin desplegar.
 - El trabajo de compilación solo puede leer el contenido. El de publicación recibe permisos de escritura en Pages y de emisión de identidad de corta duración.
 - Se publica únicamente `dist/`. Los escenarios personales, las capturas de las pruebas, el repositorio y las dependencias de desarrollo quedan fuera.
-- El dominio de la página personal se administra en su propio repositorio. Este proyecto no añade un archivo `CNAME`. Si Pages hereda el dominio de la cuenta, comprueba el destino final de la redirección.
+- El dominio de la página personal se administra en su propio repositorio. Este proyecto no añade un archivo `CNAME`. La dirección [uldrens0v.github.io/me-puedo-independizar/](https://uldrens0v.github.io/me-puedo-independizar/) redirige al dominio de la cuenta. Comparte directamente el enlace HTTPS de arriba. Si el primer salto de Pages usa HTTP, la página cambia a HTTPS en el navegador. Esto no sustituye la protección de la primera petición.
 
 ## Publicar una actualización
 
@@ -30,7 +30,7 @@ Tras cada envío a `main`, la automatización compila, prueba y publica los arch
 Para comprobar el acceso público utiliza una ventana privada, busca `50297` y abre **Planificar mudanza**. Comprueba el mapa, el selector de profesión y la carga del precio de referencia. El script de verificación descarga los archivos sin credenciales y los compara byte a byte con `dist/`. Usa la URL HTTPS final con la barra de cierre y el mismo commit que se desplegó.
 
 ```sh
-python3 scripts/check-site.py https://uldrens0v.github.io/me-puedo-independizar/
+python3 scripts/check-site.py https://controldomenico.me/me-puedo-independizar/
 ```
 
 Si hay una redirección, utiliza la URL HTTPS de destino. Si aparece un 404, comprueba la fuente elegida en Pages, la última ejecución correcta y la ubicación del archivo `index.html`. Si se carga el documento pero falta el mapa, comprueba que `map.json` se sirva junto a él. Una caché desactualizada puede devolver un HTML anterior durante unos minutos.
