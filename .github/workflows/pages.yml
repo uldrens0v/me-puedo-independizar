@@ -13,7 +13,7 @@ permissions:
 jobs:
   test:
     name: Pruebas y compilación
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -29,10 +29,13 @@ jobs:
       - run: npm ci
       - run: npm run coverage
       - run: npm run offline
-      - run: python3 -m pip install playwright==1.51.0
-      - run: python3 -m playwright install --with-deps chromium
-      - run: npm run e2e
-      - uses: actions/upload-pages-artifact@v3
+      - run: python3 -m pip install playwright==1.62.0
+      - name: Probar la web y el HTML sin conexión
+        run: |
+          export CHROMIUM="$(command -v google-chrome)"
+          "$CHROMIUM" --version
+          npm run e2e
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
@@ -50,8 +53,8 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

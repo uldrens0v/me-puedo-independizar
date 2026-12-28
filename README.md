@@ -79,7 +79,7 @@ Para las pruebas de navegador en Linux o macOS
 ```sh
 python3 -m venv .cache/venv
 . .cache/venv/bin/activate
-python3 -m pip install playwright==1.51.0
+python3 -m pip install playwright==1.62.0
 python3 -m playwright install chromium
 npm run offline
 npm run e2e
