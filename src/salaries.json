@@ -1,0 +1,1861 @@
+{
+  "groups": {
+    "A": {
+      "label": "Directores y gerentes",
+      "pay": 63865.45,
+      "table": "28186"
+    },
+    "B": {
+      "label": "Técnicos y profesionales científicos e intelectuales de la salud y la enseñanza",
+      "pay": 40554.53,
+      "table": "28186"
+    },
+    "C": {
+      "label": "Otros técnicos y profesionales científicos e intelectuales",
+      "pay": 45513.91,
+      "table": "28186"
+    },
+    "D": {
+      "label": "Técnicos, profesionales de apoyo",
+      "pay": 34917.46,
+      "table": "28186"
+    },
+    "E": {
+      "label": "Empleados de oficina que no atienden al público",
+      "pay": 29918.88,
+      "table": "28186"
+    },
+    "F": {
+      "label": "Empleados de oficina que atienden al público",
+      "pay": 23138.15,
+      "table": "28186"
+    },
+    "G": {
+      "label": "Trabajadores de los servicios de restauración y comercio",
+      "pay": 18918.65,
+      "table": "28186"
+    },
+    "H": {
+      "label": "Trabajadores de los servicios de salud y el cuidado de personas",
+      "pay": 19479.94,
+      "table": "28186"
+    },
+    "I": {
+      "label": "Trabajadores de los servicios de protección y seguridad",
+      "pay": 35621.47,
+      "table": "28186"
+    },
+    "J": {
+      "label": "Trabajadores cualificados en el sector agrícola, ganadero, forestal y pesquero",
+      "pay": 26045.04,
+      "table": "28186"
+    },
+    "K": {
+      "label": "Trabajadores cualificados de la construcción, excepto operadores de máquinas",
+      "pay": 24445.11,
+      "table": "28186"
+    },
+    "L": {
+      "label": "Trabajadores cualificados de las industrias manufactureras, excepto operadores de instalaciones y máquinas",
+      "pay": 27531.44,
+      "table": "28186"
+    },
+    "M": {
+      "label": "Operadores de instalaciones y maquinaria fijas, y montadores",
+      "pay": 30835.88,
+      "table": "28186"
+    },
+    "N": {
+      "label": "Conductores y operadores de maquinaria móvil",
+      "pay": 24741.48,
+      "table": "28186"
+    },
+    "O": {
+      "label": "Trabajadores no cualificados en servicios (excepto transportes)",
+      "pay": 16062.57,
+      "table": "28186"
+    },
+    "P": {
+      "label": "Peones de la agricultura, pesca, construcción, industrias manufactureras y transportes",
+      "pay": 22030.03,
+      "table": "28186"
+    },
+    "PUB": {
+      "label": "Administración Pública y defensa, Seguridad Social obligatoria",
+      "pay": 37517.88,
+      "table": "28185"
+    }
+  },
+  "jobs": [
+    {
+      "id": "dependiente",
+      "sector": "Comercio",
+      "name": "Dependiente",
+      "group": "G",
+      "title": "Dependiente/a",
+      "annual": 19160,
+      "n": 655,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "cajero",
+      "sector": "Comercio",
+      "name": "Cajero",
+      "group": "G",
+      "title": "Cajero/a",
+      "annual": 24936,
+      "n": 57,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "reponedor",
+      "sector": "Comercio",
+      "name": "Reponedor",
+      "group": "G",
+      "title": "Reponedor/a",
+      "annual": 21337,
+      "n": 227,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "vendedor",
+      "sector": "Comercio",
+      "name": "Vendedor",
+      "group": "G",
+      "title": "Vendedor/a",
+      "annual": 22938,
+      "n": 321,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "pescadero",
+      "sector": "Comercio",
+      "name": "Pescadero",
+      "group": "L",
+      "title": "Pescadero/a",
+      "annual": 19561,
+      "n": 85,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "carnicero",
+      "sector": "Comercio",
+      "name": "Carnicero",
+      "group": "L",
+      "title": "Carnicero/a",
+      "annual": 22618,
+      "n": 230,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "frutero",
+      "sector": "Comercio",
+      "name": "Frutero",
+      "group": "G",
+      "title": "Frutero/a",
+      "annual": 19705,
+      "n": 36,
+      "date": "2026-10-21"
+    },
+    {
+      "id": "camisero",
+      "sector": "Industria y oficios",
+      "name": "Camisero",
+      "group": "L"
+    },
+    {
+      "id": "florista",
+      "sector": "Comercio",
+      "name": "Florista",
+      "group": "G",
+      "title": "Florista",
+      "annual": 20385,
+      "n": 12,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "encargado-de-tienda",
+      "sector": "Comercio",
+      "name": "Encargado de tienda",
+      "group": "G",
+      "title": "Encargado/a de tienda",
+      "annual": 22569,
+      "n": 79,
+      "date": "2026-12-18"
+    },
+    {
+      "id": "promotor-de-ventas",
+      "sector": "Comercio",
+      "name": "Promotor de ventas",
+      "group": "G",
+      "title": "Promotor/a de ventas",
+      "annual": 18532,
+      "n": 94,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "camarero",
+      "sector": "Hostelería",
+      "name": "Camarero",
+      "group": "G",
+      "title": "Camarero/a",
+      "annual": 28579,
+      "n": 1667,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "cocinero",
+      "sector": "Hostelería",
+      "name": "Cocinero",
+      "group": "G",
+      "title": "Cocinero/a",
+      "annual": 22099,
+      "n": 3804,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "ayudante-de-cocina",
+      "sector": "Hostelería",
+      "name": "Ayudante de cocina",
+      "group": "G",
+      "title": "Ayudante/a de cocina",
+      "annual": 21498,
+      "n": 1666,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "jefe-de-cocina",
+      "sector": "Hostelería",
+      "name": "Jefe de cocina",
+      "group": "D"
+    },
+    {
+      "id": "barista",
+      "sector": "Hostelería",
+      "name": "Barista",
+      "group": "G",
+      "title": "Barista",
+      "annual": 20626,
+      "n": 64,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "barman",
+      "sector": "Hostelería",
+      "name": "Barman",
+      "group": "G",
+      "title": "Bartender",
+      "annual": 24563,
+      "n": 67,
+      "date": "2026-11-28"
+    },
+    {
+      "id": "pastelero",
+      "sector": "Hostelería",
+      "name": "Pastelero",
+      "group": "L",
+      "title": "Repostero/a",
+      "annual": 28703,
+      "n": 281,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "panadero",
+      "sector": "Hostelería",
+      "name": "Panadero",
+      "group": "L",
+      "title": "Panadero/a",
+      "annual": 25171,
+      "n": 113,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "sumiller",
+      "sector": "Hostelería",
+      "name": "Sumiller",
+      "group": "G"
+    },
+    {
+      "id": "profesor",
+      "sector": "Educación",
+      "name": "Profesor",
+      "group": "B",
+      "title": "Profesor/a",
+      "annual": 31100,
+      "n": 759,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "profesor-de-secundaria",
+      "sector": "Educación",
+      "name": "Profesor de secundaria",
+      "group": "B"
+    },
+    {
+      "id": "profesor-de-ingles",
+      "sector": "Educación",
+      "name": "Profesor de inglés",
+      "group": "B",
+      "title": "English teacher",
+      "annual": 18393,
+      "n": 624,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "maestro-de-primaria",
+      "sector": "Educación",
+      "name": "Maestro de primaria",
+      "group": "B",
+      "title": "Maestro/a de primaria",
+      "annual": 21991,
+      "n": 61,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "educador-infantil",
+      "sector": "Educación",
+      "name": "Educador infantil",
+      "group": "B"
+    },
+    {
+      "id": "profesor-de-matematicas",
+      "sector": "Educación",
+      "name": "Profesor de matemáticas",
+      "group": "B",
+      "title": "Profesor/a de matemáticas",
+      "annual": 19687,
+      "n": 151,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "profesor-de-autoescuela",
+      "sector": "Educación",
+      "name": "Profesor de autoescuela",
+      "group": "D"
+    },
+    {
+      "id": "profesor-universitario",
+      "sector": "Educación",
+      "name": "Profesor universitario",
+      "group": "B"
+    },
+    {
+      "id": "maestro",
+      "sector": "Educación",
+      "name": "Maestro",
+      "group": "B"
+    },
+    {
+      "id": "monitor-de-comedor",
+      "sector": "Educación",
+      "name": "Monitor de comedor",
+      "group": "H"
+    },
+    {
+      "id": "monitor-de-tiempo-libre",
+      "sector": "Educación",
+      "name": "Monitor de tiempo libre",
+      "group": "D",
+      "title": "Monitores de educación y tiempo libre",
+      "annual": 26291,
+      "n": 69,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "medico",
+      "sector": "Sanidad",
+      "name": "Médico",
+      "group": "B",
+      "title": "Médico/a",
+      "annual": 41566,
+      "n": 158,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "medico-de-familia",
+      "sector": "Sanidad",
+      "name": "Médico de familia",
+      "group": "B"
+    },
+    {
+      "id": "pediatra",
+      "sector": "Sanidad",
+      "name": "Pediatra",
+      "group": "B",
+      "title": "Pediatra",
+      "annual": 42450,
+      "n": 10,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "enfermero",
+      "sector": "Sanidad",
+      "name": "Enfermero",
+      "group": "B",
+      "title": "Enfermera/o",
+      "annual": 29430,
+      "n": 1019,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "dentista",
+      "sector": "Sanidad",
+      "name": "Dentista",
+      "group": "B"
+    },
+    {
+      "id": "farmaceutico",
+      "sector": "Sanidad",
+      "name": "Farmacéutico",
+      "group": "B",
+      "title": "Farmaceutico/a",
+      "annual": 34759,
+      "n": 133,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "fisioterapeuta",
+      "sector": "Sanidad",
+      "name": "Fisioterapeuta",
+      "group": "B",
+      "title": "Fisioterapeuta",
+      "annual": 29675,
+      "n": 1084,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "psicologo",
+      "sector": "Sanidad",
+      "name": "Psicólogo",
+      "group": "B",
+      "title": "Psicólogo/a",
+      "annual": 24926,
+      "n": 621,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "veterinario",
+      "sector": "Sanidad",
+      "name": "Veterinario",
+      "group": "B",
+      "title": "Veterinario/a",
+      "annual": 30244,
+      "n": 286,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "logopeda",
+      "sector": "Sanidad",
+      "name": "Logopeda",
+      "group": "B",
+      "title": "Logopeda",
+      "annual": 21832,
+      "n": 152,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "nutricionista",
+      "sector": "Sanidad",
+      "name": "Nutricionista",
+      "group": "B",
+      "title": "Nutriologo/a",
+      "annual": 39738,
+      "n": 27,
+      "date": "2026-11-19"
+    },
+    {
+      "id": "podologo",
+      "sector": "Sanidad",
+      "name": "Podólogo",
+      "group": "B"
+    },
+    {
+      "id": "optico",
+      "sector": "Sanidad",
+      "name": "Óptico",
+      "group": "B"
+    },
+    {
+      "id": "auxiliar-de-enfermeria",
+      "sector": "Sanidad",
+      "name": "Auxiliar de enfermería",
+      "group": "H",
+      "title": "Auxiliar/a de enfermería",
+      "annual": 22715,
+      "n": 339,
+      "date": "2026-12-19"
+    },
+    {
+      "id": "cuidador",
+      "sector": "Sanidad",
+      "name": "Cuidador",
+      "group": "H",
+      "title": "Cuidador/a",
+      "annual": 20796,
+      "n": 2334,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "celador",
+      "sector": "Sanidad",
+      "name": "Celador",
+      "group": "H",
+      "title": "Celador/a",
+      "annual": 20273,
+      "n": 10,
+      "date": "2026-12-19"
+    },
+    {
+      "id": "gerocultor",
+      "sector": "Sanidad",
+      "name": "Gerocultor",
+      "group": "H",
+      "title": "Gerocultor/a",
+      "annual": 19295,
+      "n": 406,
+      "date": "2026-12-19"
+    },
+    {
+      "id": "auxiliar-de-ayuda-a-domicilio",
+      "sector": "Sanidad",
+      "name": "Auxiliar de ayuda a domicilio",
+      "group": "H",
+      "title": "Auxiliar/a de ayuda a domicilio",
+      "annual": 20541,
+      "n": 134,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "tecnico-de-farmacia",
+      "sector": "Sanidad",
+      "name": "Técnico de farmacia",
+      "group": "D",
+      "title": "Técnico/a de farmacia",
+      "annual": 21414,
+      "n": 42,
+      "date": "2026-12-19"
+    },
+    {
+      "id": "higienista-dental",
+      "sector": "Sanidad",
+      "name": "Higienista dental",
+      "group": "D",
+      "title": "Higienista dental",
+      "annual": 21149,
+      "n": 58,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "tecnico-de-laboratorio",
+      "sector": "Sanidad",
+      "name": "Técnico de laboratorio",
+      "group": "D",
+      "title": "Analista de laboratorio",
+      "annual": 24381,
+      "n": 272,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "auxiliar-de-veterinaria",
+      "sector": "Sanidad",
+      "name": "Auxiliar de veterinaria",
+      "group": "D"
+    },
+    {
+      "id": "tecnico-de-emergencias-sanitarias",
+      "sector": "Sanidad",
+      "name": "Técnico de emergencias sanitarias",
+      "group": "H",
+      "title": "Técnicos de emergencia",
+      "annual": 33612,
+      "n": 10,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "funcionario",
+      "sector": "Administración pública",
+      "name": "Funcionario",
+      "group": "PUB"
+    },
+    {
+      "id": "auxiliar-administrativo",
+      "sector": "Administración pública",
+      "name": "Auxiliar administrativo",
+      "group": "E",
+      "title": "Auxiliar administrativo/a",
+      "annual": 21641,
+      "n": 4124,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "administrativo",
+      "sector": "Administración pública",
+      "name": "Administrativo",
+      "group": "E"
+    },
+    {
+      "id": "policia-local",
+      "sector": "Administración pública",
+      "name": "Policía local",
+      "group": "I"
+    },
+    {
+      "id": "policia",
+      "sector": "Administración pública",
+      "name": "Policía",
+      "group": "I"
+    },
+    {
+      "id": "bombero",
+      "sector": "Administración pública",
+      "name": "Bombero",
+      "group": "I",
+      "title": "Bombero/a",
+      "annual": 29732,
+      "n": 15,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "guardia-civil",
+      "sector": "Administración pública",
+      "name": "Guardia civil",
+      "group": "I"
+    },
+    {
+      "id": "funcionario-de-prisiones",
+      "sector": "Administración pública",
+      "name": "Funcionario de prisiones",
+      "group": "I"
+    },
+    {
+      "id": "vigilante-de-seguridad",
+      "sector": "Seguridad",
+      "name": "Vigilante de seguridad",
+      "group": "I",
+      "title": "Vigilante de seguridad",
+      "annual": 21362,
+      "n": 479,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "socorrista",
+      "sector": "Seguridad",
+      "name": "Socorrista",
+      "group": "I",
+      "title": "Salvavidas",
+      "annual": 20046,
+      "n": 144,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "escolta",
+      "sector": "Seguridad",
+      "name": "Escolta",
+      "group": "I"
+    },
+    {
+      "id": "recepcionista",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Recepcionista",
+      "group": "F",
+      "title": "Recepcionista",
+      "annual": 21115,
+      "n": 580,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "teleoperador",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Teleoperador",
+      "group": "F",
+      "title": "Agente telefónico",
+      "annual": 21919,
+      "n": 628,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "agente-de-atencion-al-cliente",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Agente de atención al cliente",
+      "group": "F",
+      "title": "Agente de atencion al cliente",
+      "annual": 19036,
+      "n": 156,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "recepcionista-de-hotel",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Recepcionista de hotel",
+      "group": "F",
+      "title": "Recepcionista para hotel",
+      "annual": 23852,
+      "n": 235,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "agente-de-viajes",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Agente de viajes",
+      "group": "D",
+      "title": "Agente de viajes",
+      "annual": 23092,
+      "n": 119,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "contable",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Contable",
+      "group": "D",
+      "title": "Contable",
+      "annual": 28328,
+      "n": 1253,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "secretario",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Secretario",
+      "group": "E",
+      "title": "Secretario/a",
+      "annual": 26776,
+      "n": 158,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "auxiliar-contable",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Auxiliar contable",
+      "group": "E",
+      "title": "Auxiliar contable",
+      "annual": 26737,
+      "n": 459,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "grabador-de-datos",
+      "sector": "Oficinas y atención al cliente",
+      "name": "Grabador de datos",
+      "group": "E",
+      "title": "Grabador/a de datos",
+      "annual": 18825,
+      "n": 88,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "programador",
+      "sector": "Informática",
+      "name": "Programador",
+      "group": "C",
+      "title": "Desarrollador/a de software",
+      "annual": 34651,
+      "n": 1363,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "desarrollador-de-software",
+      "sector": "Informática",
+      "name": "Desarrollador de software",
+      "group": "C",
+      "title": "Desarrollador/a de software",
+      "annual": 34729,
+      "n": 1372,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "desarrollador-web",
+      "sector": "Informática",
+      "name": "Desarrollador web",
+      "group": "C"
+    },
+    {
+      "id": "desarrollador-front-end",
+      "sector": "Informática",
+      "name": "Desarrollador front end",
+      "group": "C",
+      "title": "Programador/a front end",
+      "annual": 35675,
+      "n": 122,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "desarrollador-back-end",
+      "sector": "Informática",
+      "name": "Desarrollador back end",
+      "group": "C",
+      "title": "Desarrollador/a back-end",
+      "annual": 38000,
+      "n": 16,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "ingeniero-de-software",
+      "sector": "Informática",
+      "name": "Ingeniero de software",
+      "group": "C",
+      "title": "Ingeniero/a de software",
+      "annual": 40401,
+      "n": 317,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "analista-de-datos",
+      "sector": "Informática",
+      "name": "Analista de datos",
+      "group": "C",
+      "title": "Analistas de datos",
+      "annual": 34791,
+      "n": 60,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "cientifico-de-datos",
+      "sector": "Informática",
+      "name": "Científico de datos",
+      "group": "C",
+      "title": "Data scientist",
+      "annual": 41529,
+      "n": 75,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "administrador-de-sistemas",
+      "sector": "Informática",
+      "name": "Administrador de sistemas",
+      "group": "C",
+      "title": "Administrador/a de sistemas",
+      "annual": 30715,
+      "n": 325,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "ingeniero-de-datos",
+      "sector": "Informática",
+      "name": "Ingeniero de datos",
+      "group": "C",
+      "title": "Data engineer/a",
+      "annual": 39123,
+      "n": 322,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "analista-programador",
+      "sector": "Informática",
+      "name": "Analista programador",
+      "group": "C",
+      "title": "Analista programador/a",
+      "annual": 33456,
+      "n": 91,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ingeniero-de-telecomunicaciones",
+      "sector": "Informática",
+      "name": "Ingeniero de telecomunicaciones",
+      "group": "C",
+      "title": "Ingeniero/a en telecomunicaciones",
+      "annual": 42837,
+      "n": 312,
+      "date": "2026-12-19"
+    },
+    {
+      "id": "tecnico-informatico",
+      "sector": "Informática",
+      "name": "Técnico informático",
+      "group": "D",
+      "title": "Técnico/a en informática",
+      "annual": 22506,
+      "n": 288,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "tecnico-de-soporte",
+      "sector": "Informática",
+      "name": "Técnico de soporte",
+      "group": "D",
+      "title": "Técnico/a de soporte",
+      "annual": 23136,
+      "n": 305,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "programador-junior",
+      "sector": "Informática",
+      "name": "Programador junior",
+      "group": "D",
+      "title": "Programador/a junior",
+      "annual": 27545,
+      "n": 11,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "tecnico-de-redes",
+      "sector": "Informática",
+      "name": "Técnico de redes",
+      "group": "D",
+      "title": "Técnico/a de redes",
+      "annual": 27402,
+      "n": 153,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "ingeniero-industrial",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero industrial",
+      "group": "C",
+      "title": "Ingeniero/a industrial",
+      "annual": 37548,
+      "n": 668,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "ingeniero-mecanico",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero mecánico",
+      "group": "C",
+      "title": "Ingeniero mecánico",
+      "annual": 34626,
+      "n": 243,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "ingeniero-electrico",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero eléctrico",
+      "group": "C",
+      "title": "Ingeniero/a eléctrico/a",
+      "annual": 35346,
+      "n": 315,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ingeniero-civil",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero civil",
+      "group": "C",
+      "title": "Ingeniero/a civil",
+      "annual": 37339,
+      "n": 219,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "ingeniero-quimico",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero químico",
+      "group": "C",
+      "title": "Ingeniero/a químico/a",
+      "annual": 33304,
+      "n": 30,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "arquitecto",
+      "sector": "Ingeniería y ciencia",
+      "name": "Arquitecto",
+      "group": "C",
+      "title": "Arquitecto/a",
+      "annual": 42955,
+      "n": 231,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "arquitecto-tecnico",
+      "sector": "Ingeniería y ciencia",
+      "name": "Arquitecto técnico",
+      "group": "C",
+      "title": "Arquitecto/a técnico/a",
+      "annual": 34327,
+      "n": 219,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "quimico",
+      "sector": "Ingeniería y ciencia",
+      "name": "Químico",
+      "group": "C",
+      "title": "Químico/a",
+      "annual": 25585,
+      "n": 121,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "biologo",
+      "sector": "Ingeniería y ciencia",
+      "name": "Biólogo",
+      "group": "C"
+    },
+    {
+      "id": "ingeniero-agronomo",
+      "sector": "Ingeniería y ciencia",
+      "name": "Ingeniero agrónomo",
+      "group": "C",
+      "title": "Ingeniero agrónomo",
+      "annual": 40615,
+      "n": 24,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "investigador",
+      "sector": "Ingeniería y ciencia",
+      "name": "Investigador",
+      "group": "C",
+      "title": "Investigador/a",
+      "annual": 29042,
+      "n": 65,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "albanil",
+      "sector": "Construcción",
+      "name": "Albañil",
+      "group": "K",
+      "title": "Albañil",
+      "annual": 27345,
+      "n": 599,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "fontanero",
+      "sector": "Construcción",
+      "name": "Fontanero",
+      "group": "K",
+      "title": "Fontanero/a",
+      "annual": 29647,
+      "n": 394,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "pintor",
+      "sector": "Construcción",
+      "name": "Pintor",
+      "group": "K",
+      "title": "Pintor/a",
+      "annual": 25067,
+      "n": 215,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "carpintero",
+      "sector": "Construcción",
+      "name": "Carpintero",
+      "group": "K",
+      "title": "Carpintero/a",
+      "annual": 26412,
+      "n": 260,
+      "date": "2026-12-18"
+    },
+    {
+      "id": "encofrador",
+      "sector": "Construcción",
+      "name": "Encofrador",
+      "group": "K",
+      "title": "Encofrador/a",
+      "annual": 22780,
+      "n": 60,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "escayolista",
+      "sector": "Construcción",
+      "name": "Escayolista",
+      "group": "K"
+    },
+    {
+      "id": "instalador-de-aire-acondicionado",
+      "sector": "Construcción",
+      "name": "Instalador de aire acondicionado",
+      "group": "K",
+      "title": "Técnico/a en aire acondicionado",
+      "annual": 26922,
+      "n": 229,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "cristalero",
+      "sector": "Construcción",
+      "name": "Cristalero",
+      "group": "K",
+      "title": "Cristalero/a",
+      "annual": 17138,
+      "n": 81,
+      "date": "2026-11-27"
+    },
+    {
+      "id": "yesero",
+      "sector": "Construcción",
+      "name": "Yesero",
+      "group": "K"
+    },
+    {
+      "id": "peon-de-construccion",
+      "sector": "Construcción",
+      "name": "Peón de construcción",
+      "group": "P"
+    },
+    {
+      "id": "electricista",
+      "sector": "Industria y oficios",
+      "name": "Electricista",
+      "group": "L",
+      "title": "Electricista",
+      "annual": 25152,
+      "n": 875,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "mecanico",
+      "sector": "Industria y oficios",
+      "name": "Mecánico",
+      "group": "L",
+      "title": "Mecánico/a automotriz",
+      "annual": 26064,
+      "n": 794,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "mecanico-de-automoviles",
+      "sector": "Industria y oficios",
+      "name": "Mecánico de automóviles",
+      "group": "L",
+      "title": "Mecánico/a automotriz",
+      "annual": 26064,
+      "n": 794,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "soldador",
+      "sector": "Industria y oficios",
+      "name": "Soldador",
+      "group": "L",
+      "title": "Soldador/a",
+      "annual": 25434,
+      "n": 1270,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "cerrajero",
+      "sector": "Industria y oficios",
+      "name": "Cerrajero",
+      "group": "L",
+      "title": "Cerrajero/a",
+      "annual": 27720,
+      "n": 40,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "montador",
+      "sector": "Industria y oficios",
+      "name": "Montador",
+      "group": "L",
+      "title": "Montador/a mecanico/a",
+      "annual": 23924,
+      "n": 420,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "chapista",
+      "sector": "Industria y oficios",
+      "name": "Chapista",
+      "group": "L"
+    },
+    {
+      "id": "tornero",
+      "sector": "Industria y oficios",
+      "name": "Tornero",
+      "group": "L",
+      "title": "Tornero/a",
+      "annual": 26212,
+      "n": 238,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "fresador",
+      "sector": "Industria y oficios",
+      "name": "Fresador",
+      "group": "L",
+      "title": "Fresador/a",
+      "annual": 30856,
+      "n": 83,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "electromecanico",
+      "sector": "Industria y oficios",
+      "name": "Electromecánico",
+      "group": "L",
+      "title": "Electromecánicos",
+      "annual": 27752,
+      "n": 1012,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "tapicero",
+      "sector": "Industria y oficios",
+      "name": "Tapicero",
+      "group": "L",
+      "title": "Tapicero/a",
+      "annual": 22665,
+      "n": 19,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "costurero",
+      "sector": "Industria y oficios",
+      "name": "Costurero",
+      "group": "L"
+    },
+    {
+      "id": "sastre",
+      "sector": "Industria y oficios",
+      "name": "Sastre",
+      "group": "L",
+      "title": "Sastre",
+      "annual": 23344,
+      "n": 31,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "modista",
+      "sector": "Industria y oficios",
+      "name": "Modista",
+      "group": "L",
+      "title": "Modista",
+      "annual": 27254,
+      "n": 20,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "operario-de-produccion",
+      "sector": "Industria y oficios",
+      "name": "Operario de producción",
+      "group": "M",
+      "title": "Operario/a de producción",
+      "annual": 26381,
+      "n": 8522,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "operario-de-fabrica",
+      "sector": "Industria y oficios",
+      "name": "Operario de fábrica",
+      "group": "M",
+      "title": "Operario/a a de fabrica",
+      "annual": 23831,
+      "n": 318,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "maquinista",
+      "sector": "Industria y oficios",
+      "name": "Maquinista",
+      "group": "M",
+      "title": "Operador/a de maquina",
+      "annual": 24203,
+      "n": 377,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "operador-de-maquinaria",
+      "sector": "Industria y oficios",
+      "name": "Operador de maquinaria",
+      "group": "M"
+    },
+    {
+      "id": "conductor",
+      "sector": "Transporte y logística",
+      "name": "Conductor",
+      "group": "N",
+      "title": "Conductor/a",
+      "annual": 29361,
+      "n": 1921,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "camionero",
+      "sector": "Transporte y logística",
+      "name": "Camionero",
+      "group": "N",
+      "title": "Chófer de camión",
+      "annual": 30625,
+      "n": 1098,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "conductor-de-autobus",
+      "sector": "Transporte y logística",
+      "name": "Conductor de autobús",
+      "group": "N",
+      "title": "Conductor/a de autobús",
+      "annual": 31572,
+      "n": 163,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "taxista",
+      "sector": "Transporte y logística",
+      "name": "Taxista",
+      "group": "N"
+    },
+    {
+      "id": "repartidor",
+      "sector": "Transporte y logística",
+      "name": "Repartidor",
+      "group": "N",
+      "title": "Repartidor/a",
+      "annual": 25972,
+      "n": 2674,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "carretillero",
+      "sector": "Transporte y logística",
+      "name": "Carretillero",
+      "group": "N",
+      "title": "Carretillero/a",
+      "annual": 25317,
+      "n": 6805,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "conductor-de-camion",
+      "sector": "Transporte y logística",
+      "name": "Conductor de camión",
+      "group": "N",
+      "title": "Chófer de camión",
+      "annual": 30679,
+      "n": 1097,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "conductor-de-trailer",
+      "sector": "Transporte y logística",
+      "name": "Conductor de tráiler",
+      "group": "N"
+    },
+    {
+      "id": "mozo-de-almacen",
+      "sector": "Transporte y logística",
+      "name": "Mozo de almacén",
+      "group": "P",
+      "title": "Mozo/a de almacén",
+      "annual": 27923,
+      "n": 7398,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "preparador-de-pedidos",
+      "sector": "Transporte y logística",
+      "name": "Preparador de pedidos",
+      "group": "P",
+      "title": "Preparador/a de pedidos",
+      "annual": 29146,
+      "n": 1939,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "peon",
+      "sector": "Transporte y logística",
+      "name": "Peón",
+      "group": "P",
+      "title": "Peón",
+      "annual": 22977,
+      "n": 498,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "manipulador",
+      "sector": "Transporte y logística",
+      "name": "Manipulador",
+      "group": "P"
+    },
+    {
+      "id": "administrativo-de-logistica",
+      "sector": "Transporte y logística",
+      "name": "Administrativo de logística",
+      "group": "E",
+      "title": "Administrativo/a de logística",
+      "annual": 22605,
+      "n": 710,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "gestor-de-trafico",
+      "sector": "Transporte y logística",
+      "name": "Gestor de tráfico",
+      "group": "E",
+      "title": "Gestor/a de tráfico",
+      "annual": 25704,
+      "n": 80,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "peluquero",
+      "sector": "Servicios personales",
+      "name": "Peluquero",
+      "group": "H",
+      "title": "Peluquero/a",
+      "annual": 37683,
+      "n": 1399,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "esteticista",
+      "sector": "Servicios personales",
+      "name": "Esteticista",
+      "group": "H",
+      "title": "Esteticista",
+      "annual": 17555,
+      "n": 127,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "barbero",
+      "sector": "Servicios personales",
+      "name": "Barbero",
+      "group": "H"
+    },
+    {
+      "id": "manicurista",
+      "sector": "Servicios personales",
+      "name": "Manicurista",
+      "group": "H"
+    },
+    {
+      "id": "auxiliar-de-guarderia",
+      "sector": "Servicios personales",
+      "name": "Auxiliar de guardería",
+      "group": "H"
+    },
+    {
+      "id": "ninera",
+      "sector": "Servicios personales",
+      "name": "Niñera",
+      "group": "H",
+      "title": "Niñero/a",
+      "annual": 29090,
+      "n": 259,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "limpiador",
+      "sector": "Servicios personales",
+      "name": "Limpiador",
+      "group": "O",
+      "title": "Operario/a de limpieza",
+      "annual": 23053,
+      "n": 1533,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "personal-de-limpieza",
+      "sector": "Servicios personales",
+      "name": "Personal de limpieza",
+      "group": "O",
+      "title": "Operario/a de limpieza",
+      "annual": 23009,
+      "n": 1561,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "camarera-de-pisos",
+      "sector": "Servicios personales",
+      "name": "Camarera de pisos",
+      "group": "O",
+      "title": "Camarero/a de piso",
+      "annual": 26699,
+      "n": 716,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "empleado-de-hogar",
+      "sector": "Servicios personales",
+      "name": "Empleado de hogar",
+      "group": "O",
+      "title": "Empleado/a doméstico/a",
+      "annual": 23460,
+      "n": 180,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "conserje",
+      "sector": "Servicios personales",
+      "name": "Conserje",
+      "group": "H",
+      "title": "Conserje",
+      "annual": 20906,
+      "n": 208,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "lavaplatos",
+      "sector": "Servicios personales",
+      "name": "Lavaplatos",
+      "group": "O",
+      "title": "Lavaplatos",
+      "annual": 23083,
+      "n": 123,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "pinche-de-cocina",
+      "sector": "Servicios personales",
+      "name": "Pinche de cocina",
+      "group": "O"
+    },
+    {
+      "id": "agricultor",
+      "sector": "Agricultura",
+      "name": "Agricultor",
+      "group": "J"
+    },
+    {
+      "id": "ganadero",
+      "sector": "Agricultura",
+      "name": "Ganadero",
+      "group": "J",
+      "title": "Ganadero/a",
+      "annual": 18322,
+      "n": 33,
+      "date": "2026-12-20"
+    },
+    {
+      "id": "jardinero",
+      "sector": "Agricultura",
+      "name": "Jardinero",
+      "group": "J",
+      "title": "Jardinero/a",
+      "annual": 20484,
+      "n": 262,
+      "date": "2026-12-10"
+    },
+    {
+      "id": "pescador",
+      "sector": "Agricultura",
+      "name": "Pescador",
+      "group": "J"
+    },
+    {
+      "id": "peon-agricola",
+      "sector": "Agricultura",
+      "name": "Peón agrícola",
+      "group": "P",
+      "title": "Peón agrícola",
+      "annual": 24120,
+      "n": 62,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "recolector",
+      "sector": "Agricultura",
+      "name": "Recolector",
+      "group": "P"
+    },
+    {
+      "id": "comercial",
+      "sector": "Ventas y empresa",
+      "name": "Comercial",
+      "group": "D",
+      "title": "Comercial",
+      "annual": 28824,
+      "n": 2252,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "agente-comercial",
+      "sector": "Ventas y empresa",
+      "name": "Agente comercial",
+      "group": "D"
+    },
+    {
+      "id": "agente-inmobiliario",
+      "sector": "Ventas y empresa",
+      "name": "Agente inmobiliario",
+      "group": "D",
+      "title": "Agente inmobiliario/a",
+      "annual": 29778,
+      "n": 583,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "agente-de-seguros",
+      "sector": "Ventas y empresa",
+      "name": "Agente de seguros",
+      "group": "D",
+      "title": "Asesor/a comercial de seguros",
+      "annual": 23804,
+      "n": 227,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "tecnico-de-recursos-humanos",
+      "sector": "Ventas y empresa",
+      "name": "Técnico de recursos humanos",
+      "group": "D",
+      "title": "Tecnico/a de recursos humanos",
+      "annual": 26034,
+      "n": 467,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "asesor-comercial",
+      "sector": "Ventas y empresa",
+      "name": "Asesor comercial",
+      "group": "D",
+      "title": "Gestor/a comercial",
+      "annual": 26712,
+      "n": 825,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "tecnico-de-prevencion-de-riesgos-laborales",
+      "sector": "Ventas y empresa",
+      "name": "Técnico de prevención de riesgos laborales",
+      "group": "D",
+      "title": "Técnico/a en prevención de riesgos laborales",
+      "annual": 30321,
+      "n": 249,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "entrenador-personal",
+      "sector": "Ventas y empresa",
+      "name": "Entrenador personal",
+      "group": "D",
+      "title": "Entrenador/a personal",
+      "annual": 35194,
+      "n": 52,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "abogado",
+      "sector": "Ventas y empresa",
+      "name": "Abogado",
+      "group": "C",
+      "title": "Abogado/a",
+      "annual": 29427,
+      "n": 251,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "economista",
+      "sector": "Ventas y empresa",
+      "name": "Economista",
+      "group": "C",
+      "title": "Economista",
+      "annual": 28663,
+      "n": 83,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "auditor",
+      "sector": "Ventas y empresa",
+      "name": "Auditor",
+      "group": "C"
+    },
+    {
+      "id": "asesor-fiscal",
+      "sector": "Ventas y empresa",
+      "name": "Asesor fiscal",
+      "group": "C"
+    },
+    {
+      "id": "trabajador-social",
+      "sector": "Ventas y empresa",
+      "name": "Trabajador social",
+      "group": "C",
+      "title": "Trabajador/a social",
+      "annual": 23631,
+      "n": 1337,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "consultor",
+      "sector": "Ventas y empresa",
+      "name": "Consultor",
+      "group": "C",
+      "title": "Consultor/a general",
+      "annual": 31337,
+      "n": 399,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "analista-financiero",
+      "sector": "Ventas y empresa",
+      "name": "Analista financiero",
+      "group": "C"
+    },
+    {
+      "id": "graduado-social",
+      "sector": "Ventas y empresa",
+      "name": "Graduado social",
+      "group": "C",
+      "title": "Graduado/a social",
+      "annual": 23328,
+      "n": 25,
+      "date": "2026-11-24"
+    },
+    {
+      "id": "periodista",
+      "sector": "Comunicación y diseño",
+      "name": "Periodista",
+      "group": "C",
+      "title": "Periodista",
+      "annual": 20589,
+      "n": 14,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "disenador-grafico",
+      "sector": "Comunicación y diseño",
+      "name": "Diseñador gráfico",
+      "group": "C",
+      "title": "Diseñador/a gráfico",
+      "annual": 24260,
+      "n": 165,
+      "date": "2026-12-21"
+    },
+    {
+      "id": "traductor",
+      "sector": "Comunicación y diseño",
+      "name": "Traductor",
+      "group": "C",
+      "title": "Traductor/a",
+      "annual": 20778,
+      "n": 33,
+      "date": "2026-11-27"
+    },
+    {
+      "id": "redactor",
+      "sector": "Comunicación y diseño",
+      "name": "Redactor",
+      "group": "C",
+      "title": "Redactor/a",
+      "annual": 27130,
+      "n": 31,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "community-manager",
+      "sector": "Comunicación y diseño",
+      "name": "Community manager",
+      "group": "C",
+      "title": "Community manager",
+      "annual": 27323,
+      "n": 83,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "disenador-web",
+      "sector": "Comunicación y diseño",
+      "name": "Diseñador web",
+      "group": "C"
+    },
+    {
+      "id": "especialista-en-marketing",
+      "sector": "Comunicación y diseño",
+      "name": "Especialista en marketing",
+      "group": "C",
+      "title": "Especialista en marketing",
+      "annual": 26515,
+      "n": 26,
+      "date": "2026-12-09"
+    },
+    {
+      "id": "fotografo",
+      "sector": "Comunicación y diseño",
+      "name": "Fotógrafo",
+      "group": "D",
+      "title": "Fotógrafo/a",
+      "annual": 22781,
+      "n": 28,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "editor-de-video",
+      "sector": "Comunicación y diseño",
+      "name": "Editor de vídeo",
+      "group": "D",
+      "title": "Editor/a de video",
+      "annual": 24717,
+      "n": 29,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "tecnico-de-sonido",
+      "sector": "Comunicación y diseño",
+      "name": "Técnico de sonido",
+      "group": "D",
+      "title": "Técnico/a de sonido",
+      "annual": 21111,
+      "n": 14,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "director-comercial",
+      "sector": "Dirección",
+      "name": "Director comercial",
+      "group": "A",
+      "title": "Director/a comercial",
+      "annual": 57818,
+      "n": 83,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "director-financiero",
+      "sector": "Dirección",
+      "name": "Director financiero",
+      "group": "A",
+      "title": "Director/a financiero/a",
+      "annual": 59565,
+      "n": 112,
+      "date": "2026-12-13"
+    },
+    {
+      "id": "director-de-hotel",
+      "sector": "Dirección",
+      "name": "Director de hotel",
+      "group": "A",
+      "title": "Director/a de hotel",
+      "annual": 46030,
+      "n": 25,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "director-de-marketing",
+      "sector": "Dirección",
+      "name": "Director de marketing",
+      "group": "A",
+      "title": "Director/a de marketing",
+      "annual": 50412,
+      "n": 38,
+      "date": "2026-12-06"
+    },
+    {
+      "id": "gerente",
+      "sector": "Dirección",
+      "name": "Gerente",
+      "group": "A"
+    },
+    {
+      "id": "director-de-recursos-humanos",
+      "sector": "Dirección",
+      "name": "Director de recursos humanos",
+      "group": "A",
+      "title": "Director/a de recursos humanos",
+      "annual": 47990,
+      "n": 36,
+      "date": "2026-11-25"
+    },
+    {
+      "id": "director-de-operaciones",
+      "sector": "Dirección",
+      "name": "Director de operaciones",
+      "group": "A",
+      "title": "Director/a de operaciones",
+      "annual": 55446,
+      "n": 45,
+      "date": "2026-12-10"
+    }
+  ]
+}

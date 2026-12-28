@@ -1,0 +1,78 @@
+{
+  "sources": {
+    "incasol": [
+      "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.csv?any=2024&periode=gener-desembre&$limit=2000&$order=codi_territorial",
+      "c0231e58f32c17db934881663d334a132cdb2fa063048772cf4ae9c44ca01b9c"
+    ],
+    "rent": [
+      "https://raw.githubusercontent.com/albaaa1998-ui/Mapa-alquiler-espana/1a8baff9da3dd518236e4e11349eef537ffeb55b/datos/serpavi_muni_2024.csv",
+      "33ffdb065d6912d3b0dc2c20899d35e359fdbf65cfefa71fcb8e7d2703f30c09"
+    ],
+    "padron": [
+      "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv",
+      "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"
+    ],
+    "geo24": [
+      "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_2024_4326.geojson",
+      "ae07901e0a11cb7891d1a6d6a31cfd833e25672ca318908856b0e34a1acca594"
+    ],
+    "world": [
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson",
+      "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb"
+    ]
+  },
+  "populationMatches": 8132,
+  "municipalities": 8132,
+  "sourceRows": 8099,
+  "matched": 8095,
+  "unmatched": [
+    "15026",
+    "15063",
+    "36011",
+    "36012"
+  ],
+  "noSource": [
+    "01019",
+    "31026",
+    "31035",
+    "31037",
+    "31043",
+    "31046",
+    "31061",
+    "31071",
+    "31075",
+    "31094",
+    "31096",
+    "31099",
+    "31103",
+    "31115",
+    "31119",
+    "31135",
+    "31141",
+    "31143",
+    "31146",
+    "31148",
+    "31151",
+    "31160",
+    "31162",
+    "31170",
+    "31190",
+    "31196",
+    "31197",
+    "31203",
+    "31211",
+    "31214",
+    "31219",
+    "31222",
+    "31230",
+    "31245",
+    "31252",
+    "48051",
+    "48916"
+  ],
+  "depositRecords": 854,
+  "depositPrices": 554,
+  "additionalPrices": 81,
+  "additionalBands": 276,
+  "priced": 2636
+}

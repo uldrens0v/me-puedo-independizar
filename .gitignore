@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cache/
+coverage/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.DS_Store
+/MePuedoIndependizar.html
+/ViveAqui.html
+/ViveAqui.mp4
+/Mi-plan-de-mudanza*.json

@@ -1,0 +1,604 @@
+.incomeActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.incomeActions .link {
+  margin: 0;
+  gap: 4px;
+  font-size: 12px;
+  min-height: 26px;
+}
+.incomeActions .link svg {
+  width: 14px;
+}
+aside .expenseLink {
+  margin: calc(-1 * var(--gap) + 6px) 0 12px;
+  font-size: 12px;
+}
+.moveFromPlace,
+.editPlace {
+  margin: 16px 0;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.moveFromPlace svg:last-child,
+.editPlace svg:last-child {
+  margin-left: auto;
+}
+.editPlace span {
+  overflow-wrap: anywhere;
+}
+.dialog.moveModal {
+  width: min(960px, 95vw);
+}
+.moving,
+.expenses {
+  font-size: 14px;
+}
+.moving small,
+.expenses small {
+  line-height: 1.45;
+}
+.moving h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.planStrip {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.planStrip button {
+  text-align: left;
+}
+.planStrip svg {
+  width: 14px;
+}
+.planStrip b {
+  font-size: 16px;
+}
+.planStrip button:last-child {
+  margin-left: auto;
+  color: var(--accent);
+}
+.moveGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(22px, 3vw, 46px);
+  align-items: start;
+}
+.moveGrid > div {
+  min-width: 0;
+}
+.moveGrid .search {
+  width: 100%;
+  box-shadow: none;
+  padding-inline: 12px;
+}
+.moveGrid .link {
+  margin: 8px 0;
+}
+.moveGrid label,
+.expenses label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.moveGrid .moveJump + h3,
+.moveGrid small + h3,
+.moveGrid section + section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.moveGrid .search + .moveFields,
+.moveGrid small + label {
+  margin-top: 14px;
+}
+.moveGrid > div > label {
+  margin-bottom: 7px;
+}
+.moveFields,
+.annual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  align-items: end;
+  margin: 12px 0;
+}
+.annual {
+  align-items: center;
+  background: var(--tint);
+  padding: 14px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.moveGrid select {
+  display: block;
+  width: 100%;
+  padding: 0 9px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-top: 7px;
+  background: var(--bg);
+  height: 42px;
+}
+.ledgerLine,
+.stressItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 5px 0;
+  color: var(--sub);
+}
+.ledgerLine b,
+.stressItem b {
+  font-weight: 650;
+  color: var(--text);
+  text-align: right;
+}
+.moveSummary .ledgerLine,
+.targetTotal .ledgerLine {
+  font-size: 16px;
+  color: var(--text);
+}
+.moveSummary .ledgerLine b,
+.targetTotal .ledgerLine b {
+  color: var(--accent);
+}
+.moveBalance,
+.moveEmpty {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 20px;
+}
+.moveEmpty > svg {
+  color: var(--accent);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+}
+.moveStatus {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 650;
+  gap: 7px;
+}
+.moveStatus svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.moveBalance strong {
+  display: block;
+  font: 720 clamp(30px, 3vw, 40px)/1.1 var(--display);
+  letter-spacing: -1.6px;
+  margin: 10px 0 3px;
+  overflow-wrap: anywhere;
+}
+.moving .negative {
+  color: #b43123;
+}
+.dark .moving .negative {
+  color: #ffafa7;
+}
+.stackBar,
+.fundTrack {
+  border-radius: 5px;
+  overflow: hidden;
+  height: 12px;
+  display: flex;
+  gap: 1px;
+  margin: 18px 0 12px;
+}
+.slice0 {
+  background: #2562d6;
+}
+.slice1 {
+  background: #86aff4;
+}
+.slice2 {
+  background: #248674;
+}
+.slice3 {
+  background: #f9ba57;
+}
+.moveCostKey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.moveCostKey div {
+  font-size: 12px;
+  color: var(--sub);
+}
+.moveCostKey i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.moveCostKey b {
+  display: block;
+  color: var(--text);
+  margin: 2px 0 0 15px;
+  font-size: 14px;
+}
+.moveBalance p,
+.target p {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.targetTotal {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 5px;
+  font-weight: 600;
+}
+.fundTrack {
+  height: 7px;
+  background: var(--line);
+  margin: 10px 0 6px;
+}
+.fundTrack i {
+  background: var(--accent);
+}
+.target .between b {
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.stress small {
+  margin-bottom: 8px;
+}
+.stressItem {
+  align-items: center;
+}
+.stressItem span:first-child {
+  width: 38%;
+}
+.stressItem b {
+  min-width: 76px;
+}
+.rangeTrack {
+  position: relative;
+  flex: 1;
+  background: var(--tint);
+  height: 8px;
+  border-radius: 2px;
+}
+.rangeTrack:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: var(--sub);
+  top: -2px;
+  bottom: -2px;
+}
+.rangeTrack i {
+  position: absolute;
+  background: #248674;
+  height: 100%;
+  left: 50%;
+}
+.rangeTrack .loss {
+  left: auto;
+  right: 50%;
+  background: #df6548;
+}
+.shortlist,
+.moveNote {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.savedHome {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.savedHome button:first-child {
+  display: grid;
+  flex: 1;
+  text-align: left;
+  gap: 12px;
+  grid-template-columns: 1.35fr 1fr 1.12fr 1fr 1.1fr;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.savedHome + small {
+  padding-top: 12px;
+}
+.movePrint {
+  display: none;
+}
+@media (max-width: 740px) {
+  .moveGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .planStrip {
+    gap: 9px 16px;
+  }
+  .planStrip b {
+    font-size: 14px;
+  }
+  .planStrip button:last-child {
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .moveBalance {
+    padding: 16px;
+  }
+  .savedHome button:first-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .savedHome button span:first-child {
+    grid-column: 1/-1;
+  }
+  .moveFields,
+  .annual {
+    gap: 10px;
+  }
+  .moveGrid .input,
+  .expenses .input {
+    padding-inline: 9px;
+  }
+  .moveGrid select {
+    font-size: 14px;
+  }
+  .moveResults .actions button {
+    flex-grow: 1;
+  }
+}
+@media (max-width: 365px) {
+  .incomeActions .link {
+    font-size: 11px;
+  }
+  .incomeActions .link svg {
+    display: none;
+  }
+  .annual {
+    grid-template-columns: 1fr;
+  }
+  .moveGrid .input input,
+  .expenses .input input {
+    font-size: 14px;
+  }
+}
+@media print {
+  .app:has(.movePrint) {
+    height: auto;
+    color: #13243b;
+    background: white;
+    --text: #13243b;
+    --sub: #405269;
+    --line: #cbd4e0;
+    --accent: #1654cf;
+    color-scheme: light;
+  }
+  .app:has(.movePrint) > :is(header, main),
+  .moveModal:has(.movePrint) > :not(.movePrint) {
+    display: none !important;
+  }
+  .dialog.moveModal:has(.movePrint) {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: white;
+    color: #13243b;
+  }
+  .moveModal::backdrop {
+    display: none;
+  }
+  .movePrint {
+    display: block;
+  }
+  .movePrint .brand {
+    color: var(--accent);
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+  .movePrint .ledgerLine,
+  .movePrint .stressItem {
+    padding: 3px 0;
+  }
+  .movePrint h3 {
+    margin: 15px 0 5px;
+  }
+  .movePrint p {
+    font-size: 12px;
+    margin: 6px 0;
+  }
+  .movePrint .fundTrack,
+  .movePrint .rangeTrack {
+    display: none;
+  }
+}
+.moveCostKey b,
+.ledgerLine b {
+  white-space: nowrap;
+}
+.moveCostKey div {
+  padding-left: 15px;
+  position: relative;
+}
+.moveCostKey b {
+  margin-left: 0;
+}
+.moveCostKey i {
+  position: absolute;
+  left: 0;
+  top: 4px;
+}
+.moveCostKey {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.moveJump {
+  display: none;
+}
+.moveResults,
+.shortlist {
+  scroll-margin-top: 85px;
+}
+.moveModal:has(.movePrint) .moveGrid > div:first-child {
+  position: relative;
+}
+@media (max-width: 740px) {
+  .moveModal .moveJump {
+    display: flex;
+    margin-top: 14px;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--paper);
+    padding: 12px;
+    border-radius: 6px;
+    color: var(--accent);
+  }
+  .moveCostKey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .moveCostKey b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.planFiles {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.planFiles .actions {
+  margin: 0 0 10px;
+}
+.planFiles .summary {
+  border: 1px solid var(--rule);
+}
+.moveNote {
+  border: 0;
+  margin-top: 3px;
+  padding: 0;
+}
+.moveGrid section.deadline {
+  padding: 12px 14px;
+  background: var(--tint);
+  border-radius: 8px;
+  margin-top: 12px;
+  border: 0;
+}
+.deadline select {
+  width: auto;
+  margin: 0;
+  height: 36px;
+  font-size: 14px;
+}
+.deadline p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.deadline .link {
+  text-align: left;
+  margin-bottom: 0;
+}
+.goCompare {
+  margin-top: 0;
+}
+.salaryBasis {
+  margin: 6px 0;
+}
+.yearDiff {
+  background: var(--paper);
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.yearDiff b {
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.entryTotal {
+  border-top: 1px dotted var(--rule);
+  margin-top: 5px;
+  font-weight: 650;
+}
+.projection {
+  margin: 14px 0;
+}
+.projection .between {
+  align-items: start;
+}
+.projection .between small:last-child {
+  text-align: right;
+}
+.projectBars {
+  display: flex;
+  position: relative;
+  align-items: end;
+  gap: 3px;
+  height: 65px;
+  margin: 9px 0 5px;
+  border-bottom: 1px solid var(--rule);
+}
+.projectBars i {
+  background: color-mix(in srgb, var(--accent) 42%, var(--bg));
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+.projectBars i:last-of-type {
+  background: var(--accent);
+}
+.projectBars span {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--text);
+}
+.projection > small:before {
+  display: inline-block;
+  width: 16px;
+  content: "";
+  border-top: 1px dashed var(--text);
+  margin: 0 6px 3px 0;
+}
+@media (max-width: 440px) {
+  .yearDiff {
+    align-items: start;
+    flex-direction: column;
+  }
+  .moveGrid .ledgerLine b {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

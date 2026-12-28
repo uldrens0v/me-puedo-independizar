@@ -1,0 +1,711 @@
+import { RentalEvidence } from "./RentalEvidence";
+import {
+  territorialSearch,
+  origin,
+  territory,
+  matchesPlace,
+} from "./territory";
+import { useState, useMemo } from "react";
+import {
+  MapPinned,
+  KeyRound,
+  Radar,
+  X,
+  Download,
+  ArrowLeftRight,
+  ChevronRight,
+  Bookmark,
+  ArrowUpRight,
+  Trash2,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
+  type Budget,
+  type Place,
+  euro,
+  fmt,
+  nearby,
+  distance,
+  colors,
+  norm,
+} from "./finance";
+import { Badge, Favorite, SearchBox } from "./ui";
+import { poster, downloadCSV } from "./export";
+export type Context = {
+  radius: (p: Place) => void;
+  openMoving: (p: Place, price?: number) => void;
+  provinces: Place[];
+  directory: (id: string) => void;
+  find: (s: string) => Place[];
+  towns: Place[];
+  b: Budget;
+  size: number;
+  select: (p: Place) => void;
+  locate: (p: Place) => void;
+  ids: string[];
+  toggle: (id: string) => void;
+  compared: Place[];
+  compare: (p: Place[]) => void;
+};
+export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
+  const { towns, b, size, select, locate, ids, toggle, compared, compare } =
+    ctx;
+  const province = p.id.length === 2;
+  const within = useMemo(
+    () => (province ? towns.filter((t) => t.id.startsWith(p.id)) : []),
+    [p, towns],
+  );
+  const priced = within.filter((t) => t.rent !== null && !t.proxy);
+  const options = useMemo(
+    () =>
+      province
+        ? priced
+            .sort((a, b) => b.pop - a.pop)
+            .slice(0, 4)
+            .map((t) => ({ t, km: null }))
+        : nearby(
+            p,
+            towns.filter((t) => !t.proxy),
+            b.max,
+          ),
+    [p, towns, b.max],
+  );
+  const rent = p.rent,
+    added = compared.includes(p);
+  const [quote, setQuote] = useState("");
+  const offer = Number(quote);
+  const validOffer =
+    Number.isFinite(offer) &&
+    offer >= 0.01 &&
+    offer <= 999999 &&
+    Math.abs(offer * 100 - Math.round(offer * 100)) < 1e-6;
+  return (
+    <>
+      <div className="placeHead">
+        <div>
+          <h3>{p.name}</h3>
+          <small>
+            {province
+              ? fmt(priced.length) +
+                " de " +
+                fmt(within.length) +
+                " municipios con precio local · " +
+                fmt(p.pop) +
+                " hab."
+              : p.province +
+                " · INE " +
+                p.id +
+                " · " +
+                fmt(p.pop) +
+                " habitantes"}
+          </small>
+        </div>
+        <Favorite p={p} ids={ids} toggle={toggle} />
+      </div>
+      {p.proxy && (
+        <p className="provenance">
+          <strong>Sin precio municipal para este cálculo.</strong> Usamos la
+          mediana de {p.province} como referencia orientativa. Puedes introducir
+          el importe de un anuncio.
+        </p>
+      )}
+      <div className="summary">
+        <div className="between">
+          <strong>
+            {rent ? euro(rent) : "Sin precio"}{" "}
+            <small>{rent ? "/ mes" : ""}</small>
+          </strong>
+          <Badge place={p} b={b} />
+        </div>
+        <small>
+          {province
+            ? "Mediana municipal sin ponderar · "
+            : p.proxy
+              ? "Referencia provincial · "
+              : ""}
+          {size
+            ? "Estimación para " + size + " m²"
+            : p.incasol
+              ? "Alquiler medio · INCASÒL"
+              : "Alquiler de referencia"}{" "}
+          · 2024
+        </small>
+        {rent !== null && (
+          <>
+            <div className="bar">
+              <span
+                style={{
+                  width:
+                    (b.income ? Math.min(100, (rent / b.income) * 100) : 100) +
+                    "%",
+                  background: colors[b.level(rent)],
+                }}
+              />
+              {b.income > 0 && (
+                <em style={{ left: (b.max / b.income) * 100 + "%" }} />
+              )}
+            </div>
+            <div className="between">
+              <small>Esfuerzo · {b.effort(rent)}</small>
+              <small>Tu límite · {euro(b.max)}</small>
+            </div>
+          </>
+        )}
+      </div>
+      {rent !== null ? (
+        <>
+          <div className="metrics">
+            <div>
+              <small>Tras alquiler, gastos y ahorro</small>
+              <b>{euro(b.balance(rent))}</b>
+            </div>
+            <div>
+              <small>Ingresos netos necesarios</small>
+              <b>{euro(b.needed(rent))}</b>
+            </div>
+          </div>
+          {!province && !p.proxy && p.m2 && (
+            <p className="sample">
+              {euro(p.m2!)} / m² · {fmt(p.contracts!)} contratos en la
+              referencia de 2024
+            </p>
+          )}
+        </>
+      ) : (
+        <p>
+          No hay precio para este cálculo. Puedes probar un anuncio real o
+          explorar otras localidades cercanas.
+        </p>
+      )}
+      <button className="moveFromPlace" onClick={() => ctx.openMoving(p)}>
+        <KeyRound /> Planificar mudanza <ChevronRight />
+      </button>
+      {!province && (
+        <RentalEvidence p={p} towns={towns} b={b} size={size} select={select} />
+      )}
+      <div className="actions">
+        <button
+          className="primary"
+          onClick={() =>
+            compare(added || compared.length >= 3 ? compared : [...compared, p])
+          }
+        >
+          <ArrowLeftRight />
+          {added || compared.length >= 3
+            ? "Ver comparación"
+            : "Añadir a comparación"}
+        </button>
+        <button className="outline" onClick={() => locate(p)}>
+          <MapPinned />
+          Ver en mapa
+        </button>
+        {rent !== null && (
+          <button className="outline" onClick={() => poster([p], size, b)}>
+            <Download />
+            Guardar PNG
+          </button>
+        )}
+      </div>
+      {province && (
+        <section className="provStats">
+          <strong>
+            {priced.filter((t) => b.level(t.rent) === 0).length} de{" "}
+            {priced.length} con dato local entran en tu presupuesto
+          </strong>
+          <small>
+            {within.length - priced.length} sin precio local · {fmt(p.pop)}{" "}
+            habitantes en total
+          </small>
+        </section>
+      )}
+      {province ? (
+        <button className="link" onClick={() => ctx.directory(p.id)}>
+          Ver todos los municipios ({within.length}) <ChevronRight />
+        </button>
+      ) : (
+        <button
+          className="link"
+          onClick={() =>
+            select(ctx.provinces.find((g) => g.id === p.id.slice(0, 2))!)
+          }
+        >
+          Ver territorio · {p.province}
+          <ChevronRight />
+        </button>
+      )}
+      {!province && (
+        <details className="offer">
+          <summary>Calcular con el alquiler de un anuncio</summary>
+          <label>
+            Alquiler mensual del anuncio (€)
+            <div className="input">
+              <input
+                aria-label="Precio del anuncio"
+                type="number"
+                step=".01"
+                min="0"
+                placeholder="Ej. 750"
+                value={quote}
+                onChange={(e) => setQuote(e.target.value)}
+              />
+            </div>
+          </label>
+          {validOffer ? (
+            <p aria-live="polite">
+              Saldo tras gastos y ahorro: {euro(b.balance(offer))}. Ingresos
+              necesarios: {euro(b.needed(offer))}. Esfuerzo de {b.effort(offer)}
+              .{" "}
+              {offer > b.max
+                ? "Supera tu presupuesto en " + euro(offer - b.max)
+                : "Dentro de tu presupuesto, con " +
+                  euro(b.max - offer) +
+                  " de margen"}
+              .{" "}
+              {rent &&
+                "El anuncio cuesta " +
+                  euro(Math.abs(offer - rent)) +
+                  (offer >= rent ? " más" : " menos") +
+                  " que la referencia seleccionada."}
+            </p>
+          ) : (
+            quote && (
+              <p>
+                Indica entre 0,01 € y 999.999 € con dos decimales como máximo.
+              </p>
+            )
+          )}
+          {validOffer && (
+            <button
+              className="primary"
+              onClick={() => ctx.openMoving(p, Math.round(offer * 100) / 100)}
+            >
+              Planificar con este anuncio <ChevronRight />
+            </button>
+          )}
+        </details>
+      )}
+      <h3>
+        {province
+          ? "Municipios más poblados con datos"
+          : "Alternativas dentro de tu presupuesto"}
+      </h3>
+      {!province && (
+        <small>
+          Hasta 100 km en línea recta entre centros municipales aproximados. No
+          representa una ruta.
+        </small>
+      )}
+      {!options.length && (
+        <p>
+          No hay otras localidades con precios dentro de ese radio y
+          presupuesto.
+        </p>
+      )}
+      {options.map(({ t, km }) => (
+        <button key={t.id} className="alternative" onClick={() => select(t)}>
+          <span>
+            {t.name}
+            <small>
+              {km === null
+                ? fmt(t.pop) + " hab."
+                : fmt(Math.round(km)) + " km · " + t.province}
+            </small>
+          </span>
+          <b>{euro(t.rent!)}</b>
+          <ChevronRight />
+        </button>
+      ))}
+      {!province && (
+        <button className="link" onClick={() => ctx.radius(p)}>
+          <Radar />
+          Buscar por distancia desde {p.name}
+          <ChevronRight />
+        </button>
+      )}
+    </>
+  );
+}
+export function Comparison({ ctx }: { ctx: Context }) {
+  const { towns, b, size, compared: places, compare, select } = ctx;
+  const find = ctx.find;
+  const prices = places.flatMap((t) => (t.rent === null ? [] : [t.rent]));
+  const max = Math.max(b.max, ...prices, 1);
+  return (
+    <>
+      <p>
+        Compara hasta tres municipios o provincias. Tu límite es de{" "}
+        <b>{euro(b.max)} al mes</b>.
+      </p>
+      {places.length < 3 && (
+        <SearchBox
+          find={find}
+          omit={places.map((t) => t.id)}
+          pick={(p) => compare([...places, p])}
+        />
+      )}
+      {!places.length ? (
+        <div className="empty">
+          <ArrowLeftRight />
+          <h3>Comparación de ejemplo</h3>
+          <button
+            className="primary"
+            onClick={() =>
+              compare(
+                ["28079", "46250", "50297"].map((id) =>
+                  towns.find((t) => t.id === id)!,
+                ),
+              )
+            }
+          >
+            Comparar Madrid, Valencia y Zaragoza
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="comparison">
+            {places.map((p) => (
+              <article key={p.id}>
+                <div className="between">
+                  <button onClick={() => select(p)}>
+                    {p.name} <ArrowUpRight />
+                  </button>
+                  <button
+                    className="icon"
+                    aria-label={"Quitar " + p.name}
+                    onClick={() => compare(places.filter((x) => x !== p))}
+                  >
+                    <Trash2 />
+                  </button>
+                </div>
+                <small>
+                  {p.id.length === 2
+                    ? territory(p) + " · Mediana"
+                    : p.province + " · " + origin(p)}
+                </small>
+                <div className="between">
+                  <strong>{p.rent ? euro(p.rent) : "Sin precio"}</strong>
+                  <Badge place={p} b={b} />
+                </div>
+                <div className="bar">
+                  <span
+                    style={{
+                      width: (100 * (p.rent || 0)) / max + "%",
+                      background: colors[b.level(p.rent)],
+                    }}
+                  />
+                  {b.max > 0 && (
+                    <em style={{ left: (100 * b.max) / max + "%" }} />
+                  )}
+                </div>
+                {p.rent !== null && (
+                  <div className="metrics">
+                    {[
+                      ["Esfuerzo", b.effort(p.rent)],
+                      ["Saldo mensual¹", euro(b.balance(p.rent))],
+                      ["Ingresos necesarios", euro(b.needed(p.rent))],
+                      ["Alquiler anual", euro(p.rent * 12)],
+                    ].map(([label, v]) => (
+                      <div key={label}>
+                        <small>{label}</small>
+                        <b>{v}</b>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+          <small>
+            ¹ Saldo tras alquiler, gastos y ahorro. La línea vertical representa
+            tu límite.
+          </small>
+          {prices.length >= 2 && (
+            <div className="summary">
+              Diferencia anual entre el alquiler más bajo y el más alto con
+              datos
+              <strong>
+                {euro(12 * (Math.max(...prices) - Math.min(...prices)))}
+              </strong>
+            </div>
+          )}
+          <div className="actions">
+            <button className="primary" onClick={() => poster(places, size, b)}>
+              <Download />
+              Guardar PNG
+            </button>
+            <button className="outline" onClick={() => compare([])}>
+              Vaciar comparación
+            </button>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+export const defaults = {
+  center: "",
+  radius: 30,
+  expanded: false,
+  ceiling: "",
+  term: "",
+  province: "",
+  minimum: 0,
+  affordable: false,
+  localOnly: false,
+  order: "popular",
+  n: 30,
+};
+export type Filters = typeof defaults;
+export function Ranking({
+  ctx,
+  saved,
+  f,
+  update,
+  provinces,
+}: {
+  ctx: Context;
+  saved: boolean;
+  f: Filters;
+  update: (f: Filters) => void;
+  provinces: Place[];
+}) {
+  const { towns, b, ids, toggle, size, select } = ctx;
+  const center = towns.find((t) => t.id === f.center);
+  const km = useMemo(
+    () =>
+      center ? new Map(towns.map((t) => [t.id, distance(center, t)])) : null,
+    [center, towns],
+  );
+  const findTown = useMemo(() => territorialSearch(towns), [towns]);
+  const rows = useMemo(() => {
+    const q = norm(f.term);
+    const filtered = (saved ? [...towns, ...provinces] : towns).filter(
+      (t) =>
+        (!saved || ids.includes(t.id)) &&
+        (!km || (km.get(t.id) ?? Infinity) <= f.radius) &&
+        (!f.ceiling || (t.rent !== null && t.rent <= Number(f.ceiling))) &&
+        (!f.localOnly || (t.id.length === 5 && t.rent !== null && !t.proxy)) &&
+        (!f.province || t.province === f.province) &&
+        t.pop >= f.minimum &&
+        (!f.affordable || b.level(t.rent) === 0) &&
+        matchesPlace(t, q),
+    );
+    const ascending = f.order === "low";
+    return filtered.sort((a, z) => {
+      if (f.order === "near" && km) return km.get(a.id)! - km.get(z.id)!;
+      if (f.order === "name") return a.name.localeCompare(z.name, "es");
+      if (f.order === "popular") return z.pop - a.pop;
+      if (a.rent === null || z.rent === null)
+        return Number(a.rent === null) - Number(z.rent === null);
+      return ascending ? a.rent - z.rent : z.rent - a.rent;
+    });
+  }, [f, saved, ids, towns, provinces, b, km]);
+  const patch = (v: Partial<Filters>) => update({ ...f, n: 30, ...v });
+  return (
+    <>
+      {saved && !ids.length ? (
+        <div className="empty">
+          <Bookmark />
+          <h3>Sin zonas guardadas</h3>
+          <p>
+            Usa el marcador de una ficha o del ranking para guardar zonas en
+            este dispositivo.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="filters">
+            <input
+              type="search"
+              aria-label="Filtrar por nombre"
+              placeholder="Municipio o código INE"
+              value={f.term}
+              onChange={(e) => patch({ term: e.target.value })}
+            />
+            <select
+              aria-label="Provincia"
+              value={f.province}
+              onChange={(e) => patch({ province: e.target.value })}
+            >
+              <option value="">Todas las provincias</option>
+              {provinces
+                .map((p) => p.name)
+                .sort((a, b) => a.localeCompare(b, "es"))
+                .map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+            </select>
+            <select
+              aria-label="Población mínima"
+              value={f.minimum}
+              onChange={(e) => patch({ minimum: +e.target.value })}
+            >
+              {[0, 10000, 50000, 100000, 500000].map((n) => (
+                <option value={n} key={n}>
+                  {n ? "Desde " + fmt(n) + " hab." : "Toda la población"}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Ordenar por"
+              value={f.order}
+              onChange={(e) => patch({ order: e.target.value })}
+            >
+              {center && <option value="near">Más cercanos</option>}
+              <option value="popular">Más poblados</option>
+              <option value="low">Más baratos</option>
+              <option value="high">Más caros</option>
+              <option value="name">Nombre (A–Z)</option>
+            </select>
+          </div>
+          {!saved && (
+            <section className="radiusFilters">
+              <button
+                className="link"
+                aria-expanded={f.expanded}
+                onClick={() => patch({ expanded: !f.expanded })}
+              >
+                <Radar />
+                {center
+                  ? center.name + " · " + f.radius + " km"
+                  : "Distancia y precio máximo"}
+                {f.ceiling ? " · hasta " + euro(+f.ceiling) : ""}
+              </button>
+              {f.expanded && (
+                <>
+                  {center ? (
+                    <button
+                      className="centerTown"
+                      title="Quitar municipio de origen"
+                      onClick={() =>
+                        patch({
+                          center: "",
+                          order: f.order === "near" ? "popular" : f.order,
+                        })
+                      }
+                    >
+                      {center.name} · {center.province}
+                      <X />
+                    </button>
+                  ) : (
+                    <SearchBox
+                      find={findTown}
+                      label="Municipio de origen"
+                      pick={(t) => patch({ center: t.id, order: "near" })}
+                    />
+                  )}
+                  <div className="filters">
+                    <label>
+                      Radio de búsqueda
+                      <select
+                        disabled={!center}
+                        value={f.radius}
+                        onChange={(e) => patch({ radius: +e.target.value })}
+                      >
+                        {[5, 10, 15, 20, 30, 50, 75, 100, 150].map((k) => (
+                          <option key={k} value={k}>
+                            Hasta {k} km
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Precio máximo (€)
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        step=".01"
+                        placeholder="Sin límite"
+                        value={f.ceiling}
+                        onChange={(e) =>
+                          patch({
+                            ceiling:
+                              e.target.value === ""
+                                ? ""
+                                : String(
+                                    Math.min(
+                                      999999,
+                                      Math.max(0, +e.target.value),
+                                    ),
+                                  ),
+                          })
+                        }
+                      />
+                    </label>
+                  </div>
+                  <small>
+                    Se incluye el municipio de origen. Distancias en línea recta
+                    entre centros aproximados, sin tener en cuenta el recorrido
+                    por carretera.
+                  </small>
+                </>
+              )}
+            </section>
+          )}
+          <div className="between toolbar">
+            <label>
+              <input
+                type="checkbox"
+                checked={f.affordable}
+                onChange={(e) => patch({ affordable: e.target.checked })}
+              />
+              Solo asequibles
+            </label>
+            <button onClick={() => update(defaults)}>
+              <SlidersHorizontal />
+              Limpiar filtros
+            </button>
+          </div>
+          <div className="toolbar">
+            <label>
+              <input
+                type="checkbox"
+                checked={f.localOnly}
+                onChange={(e) => patch({ localOnly: e.target.checked })}
+              />
+              Solo precios municipales publicados
+            </label>
+          </div>
+          <div className="between toolbar">
+            <b>
+              {fmt(rows.length)} {saved ? "zonas" : "municipios"}
+            </b>
+            <button
+              disabled={!rows.length}
+              onClick={() => downloadCSV(rows, size, center)}
+            >
+              <Download />
+              Exportar CSV
+            </button>
+          </div>
+          {!rows.length && <p>No hay resultados con estos filtros.</p>}
+          {rows.slice(0, f.n).map((p) => (
+            <div className="entry" key={p.id}>
+              <button className="row" onClick={() => select(p)}>
+                <span>
+                  {p.name}
+                  <small>
+                    {p.id.length === 2 ? territory(p) : p.province} ·{" "}
+                    {fmt(p.pop)} hab.
+                    {km &&
+                      " · " + fmt(Math.round(km.get(p.id)! * 10) / 10) + " km"}
+                    {p.proxy ? " · Ref. provincial" : ""}
+                  </small>
+                </span>
+                <Badge place={p} b={b} />
+                <b>{p.rent ? euro(p.rent) : "—"}</b>
+              </button>
+              <Favorite p={p} ids={ids} toggle={toggle} />
+            </div>
+          ))}
+          {rows.length > f.n && (
+            <button className="link" onClick={() => patch({ n: f.n + 30 })}>
+              Ver más
+            </button>
+          )}
+        </>
+      )}
+    </>
+  );
+}

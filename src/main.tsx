@@ -1,0 +1,699 @@
+import { PlanFiles } from "./PlanFiles";
+import type { MoveState } from "./planFile";
+import { Moving, Expenses } from "./Moving";
+import { defaultFund, emptyHome, spendingTotal, type Spending } from "./moving";
+import { Salary, jobsList } from "./Salary";
+import { defaultsPay, type PayProfile } from "./payroll";
+import { Directory, type DirectoryState } from "./Directory";
+import { territorialSearch, withCoverage, territory } from "./territory";
+import { useState, useMemo, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Calculator,
+  BriefcaseBusiness,
+  Map as MapIcon,
+  ChartNoAxesColumn,
+  ArrowLeftRight,
+  Bookmark,
+  Moon,
+  Sun,
+  CircleHelp,
+  House,
+  Ruler,
+} from "lucide-react";
+import { MapMark } from "./Print";
+import "./style.css";
+import "./views.css";
+import "./salary.css";
+import {
+  type Data,
+  type Place,
+  initial,
+  estimate,
+  calculate,
+  validData,
+  fmt,
+} from "./finance";
+import { Modal, SearchBox, Slider } from "./ui";
+import { Jobs, examples } from "./Jobs";
+import { Atlas } from "./Atlas";
+import { BudgetPanel, Scenario } from "./Budget";
+import {
+  Comparison,
+  Detail,
+  Ranking,
+  defaults,
+  type Context,
+} from "./Insights";
+
+const emptyMove: MoveState = { home: emptyHome, fund: defaultFund, list: [] };
+type Page =
+  | "Plan de mudanza"
+  | "Desglosar gastos"
+  | "Profesión y sueldo neto"
+  | "Ofertas"
+  | "Explorar"
+  | "Directorio"
+  | "Ranking"
+  | "Comparar"
+  | "Guardados"
+  | "Metodología"
+  | "Detalle"
+  | "Simular una subida salarial"
+  | "Tipo de alquiler";
+const tabs = [
+  ["Explorar", MapIcon],
+  ["Ranking", ChartNoAxesColumn],
+  ["Comparar", ArrowLeftRight],
+  ["Ofertas", BriefcaseBusiness],
+  ["Guardados", Bookmark],
+] as const;
+function stored(key: string) {
+  try {
+    return localStorage.getItem("viveaqui." + key);
+  } catch {
+    return null;
+  }
+}
+function persist(key: string, value: string) {
+  try {
+    localStorage.setItem("viveaqui." + key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function readSaved() {
+  try {
+    const values = JSON.parse(stored("favorites") || "[]");
+    return Array.isArray(values)
+      ? values.filter((id) => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+function App({ raw }: { raw: Data }) {
+  const [move, setMove] = useState<MoveState>(emptyMove);
+  const [spending, setSpending] = useState<Spending | null>(null);
+  const [allAreas, setAllAreas] = useState(true);
+  const [directories, setDirectories] = useState<DirectoryState[]>([]);
+  const [profile, setProfile] = useState<PayProfile>(defaultsPay);
+  const [jobs, setJobs] = useState(examples);
+  const [plan, update] = useState(initial),
+    [size, setSize] = useState(0),
+    [area, setArea] = useState(70);
+  const [dark, setDark] = useState(() => stored("theme") === "dark"),
+    [wide, expand] = useState(false),
+    [panel, showPanel] = useState(false);
+  const [history, navigate] = useState<Page[]>([]),
+    [detail, show] = useState<string[]>([]),
+    [marker, mark] = useState("");
+  const [ids, save] = useState<string[]>(() =>
+    readSaved().filter((id) =>
+      [...raw.towns, ...raw.provinces].some((t) => t.id === id),
+    ),
+  );
+  const [local, setLocal] = useState(true),
+    [compared, setCompared] = useState<string[]>([]);
+  const [filters, updateFilters] = useState(defaults);
+  const data = useMemo(
+    () => withCoverage(estimate(raw, size), allAreas),
+    [raw, size, allAreas],
+  );
+  const { towns, provinces } = data;
+  const get = useMemo(
+    () => Object.fromEntries([...towns, ...provinces].map((t) => [t.id, t])),
+    [data],
+  );
+  const priced = useMemo(
+    () => towns.filter((t) => t.rent !== null && !t.proxy),
+    [towns],
+  );
+  const find = useMemo(
+    () => territorialSearch([...towns, ...provinces]),
+    [data],
+  );
+  const b = useMemo(() => calculate(plan), [plan]);
+  const page = history.at(-1) ?? "Explorar",
+    chosen = get[detail.at(-1) ?? ""];
+  function go(p: Page = "Explorar") {
+    navigate(p === "Explorar" ? [] : [p]);
+    show([]);
+    setDirectories([]);
+    showPanel(false);
+  }
+  function select(t: Place) {
+    show([...detail, t.id]);
+    navigate([...history, "Detalle"]);
+  }
+  function back() {
+    if (page === "Detalle") show(detail.slice(0, -1));
+    if (page === "Directorio") setDirectories(directories.slice(0, -1));
+    navigate(history.slice(0, -1));
+  }
+  function toggle(id: string) {
+    const updated = ids.includes(id)
+      ? ids.filter((i) => i !== id)
+      : [...ids, id];
+    save(updated);
+    setLocal(persist("favorites", JSON.stringify(updated)));
+  }
+  function directory(id = "") {
+    setDirectories([...directories, { id, query: "", limit: 40 }]);
+    navigate([...history, "Directorio"]);
+  }
+  function locate(t: Place) {
+    mark(t.id);
+    go();
+  }
+  function openMoving(place?: Place, price?: number) {
+    if (place)
+      setMove({
+        ...move,
+        home: { ...emptyHome, code: place.id, price: price ?? null },
+      });
+    navigate([...history, "Plan de mudanza"]);
+    showPanel(false);
+  }
+  function expenses() {
+    navigate([...history, "Desglosar gastos"]);
+  }
+  const ctx: Context = {
+    openMoving,
+    radius: (p) => {
+      updateFilters({
+        ...defaults,
+        center: p.id,
+        order: "near",
+        localOnly: true,
+        expanded: true,
+      });
+      go("Ranking");
+    },
+    provinces,
+    directory,
+    find,
+    towns,
+    b,
+    size,
+    select,
+    locate,
+    ids,
+    toggle,
+    compared: compared.map((id) => get[id]),
+    compare: (places) => {
+      setCompared(places.map((t) => t.id));
+      go("Comparar");
+    },
+  };
+  useEffect(() => {
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape" && !e.defaultPrevented && page === "Explorar") {
+        showPanel(false);
+        expand(false);
+      }
+    }
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [page]);
+  return (
+    <div
+      className={
+        "app " +
+        (dark ? "dark " : "") +
+        (wide ? "wide " : "") +
+        (panel ? "open" : "")
+      }
+    >
+      <header>
+        <b className="brand">
+          <MapMark />
+          ¿Me puedo independizar?
+        </b>
+        <nav aria-label="Navegación principal">
+          {tabs.map(([title, Icon]) => (
+            <button
+              key={title}
+              className={title === page ? "active" : ""}
+              onClick={() => {
+                updateFilters(defaults);
+                go(title);
+              }}
+            >
+              <Icon />
+              {title}
+              {title === "Comparar" && !!compared.length && (
+                <sup>{compared.length}</sup>
+              )}
+              {title === "Guardados" && !!ids.length && <sup>{ids.length}</sup>}
+            </button>
+          ))}
+        </nav>
+        <div className="headActions">
+          <button
+            className="mobile payShortcut"
+            title="Calcular sueldo neto"
+            aria-label="Calcular sueldo neto"
+            onClick={() => go("Profesión y sueldo neto")}
+          >
+            <Calculator />
+          </button>
+          <button
+            aria-label="Metodología"
+            title="Metodología"
+            onClick={() => go("Metodología")}
+          >
+            <CircleHelp />
+            <span>Metodología</span>
+          </button>
+          <button
+            aria-label="Cambiar tema"
+            className="theme"
+            onClick={() => {
+              persist("theme", dark ? "light" : "dark");
+              setDark(!dark);
+            }}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </div>
+      </header>
+      <main>
+        <BudgetPanel
+          plan={plan}
+          update={(next) => {
+            if (next === initial) {
+              setProfile(defaultsPay);
+              setSpending(null);
+              setMove(emptyMove);
+            } else if (next.expenses !== plan.expenses) setSpending(null);
+            else if (next.salary !== plan.salary)
+              setProfile({
+                ...profile,
+                job: "",
+                mode: "net",
+                net: String(next.salary),
+                gross: "",
+              });
+            update(next);
+          }}
+          expenses={expenses}
+          itemized={!!spending}
+          ordinary={
+            profile.mode === "gross" &&
+            profile.payCount === 14 &&
+            profile.ordinaryOnly
+          }
+          moving={() => openMoving()}
+          profession={jobsList.find((j) => j.id === profile.job)?.name}
+          openSalary={() => go("Profesión y sueldo neto")}
+          b={b}
+          priced={priced}
+          size={size}
+          close={() => showPanel(false)}
+          methods={() => go("Metodología")}
+          ranking={() => {
+            updateFilters({ ...defaults, affordable: true, localOnly: true });
+            go("Ranking");
+          }}
+          simulate={() => go("Simular una subida salarial")}
+        />
+        <Atlas
+          allAreas={allAreas}
+          setAllAreas={setAllAreas}
+          data={data}
+          b={b}
+          wide={wide}
+          expand={() => expand(!wide)}
+          openPanel={() => showPanel(true)}
+          select={select}
+          focus={get[marker]}
+          clear={() => mark("")}
+          search={
+            page === "Explorar" ? (
+              <SearchBox
+                find={find}
+                pick={select}
+                directory={() => directory()}
+              />
+            ) : null
+          }
+          size={size}
+          openSize={() => go("Tipo de alquiler")}
+        />
+      </main>
+      {page !== "Explorar" && (
+        <Modal
+          key={page + history.length}
+          title={
+            page === "Ofertas"
+              ? "Comparar ofertas de trabajo"
+              : page === "Detalle"
+                ? territory(chosen)
+                : page
+          }
+          close={() => go()}
+          back={history.length > 1 ? back : undefined}
+          variant={
+            page === "Plan de mudanza"
+              ? "moveModal"
+              : page === "Comparar" ||
+                  page === "Ofertas" ||
+                  page === "Profesión y sueldo neto"
+                ? "compareModal"
+                : page === "Detalle"
+                  ? "detailModal"
+                  : ""
+          }
+        >
+          {!local && (
+            <p role="status">
+              No se puede guardar en este navegador. La lista solo durará esta
+              sesión.
+            </p>
+          )}
+          {page === "Plan de mudanza" && (
+            <Moving
+              files={
+                <PlanFiles
+                  current={{ move, plan, spending, allAreas, size }}
+                  places={get}
+                  restore={(snapshot) => {
+                    setSpending(snapshot.spending);
+                    update(snapshot.plan);
+                    setProfile({
+                      ...defaultsPay,
+                      mode: "net",
+                      net: String(snapshot.plan.salary),
+                      extra: snapshot.plan.familyCosts ?? 0,
+                    });
+                    setSize(snapshot.size);
+                    setArea(snapshot.size || 70);
+                    setAllAreas(snapshot.allAreas);
+                    setMove(snapshot.move);
+                    navigate(["Plan de mudanza"]);
+                    show([]);
+                    setDirectories([]);
+                  }}
+                />
+              }
+              state={move}
+              update={setMove}
+              plan={plan}
+              find={find}
+              lookup={get}
+              size={size}
+              editExpenses={expenses}
+              editPlan={() => {
+                go();
+                expand(false);
+                showPanel(window.matchMedia("(max-width: 850px)").matches);
+                requestAnimationFrame(() =>
+                  document
+                    .querySelector<HTMLInputElement>("aside input")
+                    ?.focus(),
+                );
+              }}
+            />
+          )}
+          {page === "Desglosar gastos" && (
+            <Expenses
+              plan={plan}
+              current={spending}
+              apply={(rows) => {
+                setSpending(rows);
+                update({ ...plan, expenses: spendingTotal(rows) });
+                back();
+              }}
+            />
+          )}
+          {page === "Profesión y sueldo neto" && (
+            <Salary
+              profile={profile}
+              plan={plan}
+              find={find}
+              apply={(values, net, place) => {
+                setProfile(values);
+                update({ ...plan, salary: net, familyCosts: values.extra });
+                if (place) {
+                  show([place.id]);
+                  navigate(["Detalle"]);
+                } else go();
+              }}
+            />
+          )}
+          {page === "Directorio" && (
+            <Directory
+              data={data}
+              b={b}
+              initial={directories.at(-1)!}
+              select={(place, state) => {
+                setDirectories([...directories.slice(0, -1), state]);
+                select(place);
+              }}
+              locate={locate}
+            />
+          )}
+          {page === "Detalle" && <Detail p={chosen} ctx={ctx} />}
+          {page === "Ofertas" && (
+            <Jobs
+              size={size}
+              jobs={jobs}
+              update={setJobs}
+              find={find}
+              lookup={get}
+            />
+          )}
+          {page === "Comparar" && <Comparison ctx={ctx} />}
+          {(page === "Ranking" || page === "Guardados") && (
+            <Ranking
+              ctx={ctx}
+              f={filters}
+              update={updateFilters}
+              saved={page === "Guardados"}
+              provinces={provinces}
+            />
+          )}
+          {page === "Simular una subida salarial" && (
+            <Scenario
+              plan={plan}
+              priced={priced}
+              apply={(salary) => {
+                setProfile({
+                  ...profile,
+                  job: "",
+                  mode: "net",
+                  net: String(salary),
+                  gross: "",
+                });
+                update({ ...plan, salary });
+                go();
+              }}
+            />
+          )}
+          {page === "Tipo de alquiler" && (
+            <>
+              <p>
+                Elige qué precios se utilizan en el mapa, el ranking y las
+                comparaciones.
+              </p>
+              <button
+                className="choice"
+                aria-pressed={!size}
+                onClick={() => {
+                  setSize(0);
+                  go();
+                }}
+              >
+                <House />
+                <span>
+                  Alquiler de referencia
+                  <small>
+                    Importe mensual publicado para los pisos de cada municipio.
+                  </small>
+                </span>
+              </button>
+              <div className="summary">
+                <div className="between">
+                  <h3>
+                    <Ruler /> Estimar por superficie
+                  </h3>
+                  <strong>{area} m²</strong>
+                </div>
+                <Slider
+                  title="Superficie del piso"
+                  n={area}
+                  set={setArea}
+                  min={30}
+                  max={150}
+                  step={5}
+                  unit="m²"
+                />
+                <p>
+                  Se multiplica el precio municipal por metro cuadrado por la
+                  superficie elegida. Es una aproximación que no tiene en cuenta
+                  el barrio ni el estado de la vivienda.
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setSize(area);
+                    go();
+                  }}
+                >
+                  Aplicar {area} m²
+                </button>
+              </div>
+            </>
+          )}
+          {page === "Metodología" && (
+            <>
+              <h3>Precios del mapa</h3>
+              <p>
+                Compara tu presupuesto con los precios históricos de pisos de
+                2024. Las provincias muestran la mediana de los importes
+                municipales de SERPAVI disponibles, sin ponderar por población
+                ni contratos. En la vista provincial, los precios se redondean
+                al euro. Cada etiqueta abre la ficha de su zona. Pulsa un color
+                de la leyenda para resaltarlo.
+              </p>
+              <h3>Cobertura y fuentes</h3>
+              <p>
+                En Cataluña, el{" "}
+                <a
+                  href="https://analisi.transparenciacatalunya.cat/d/qww9-bvhh"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  registro de fianzas de INCASÒL
+                </a>{" "}
+                aporta 81 importes mensuales adicionales en 2024. Las medias
+                corresponden a contratos con fianza depositada. Si solo se
+                publica un tramo, lo mostramos en la ficha sin convertirlo en un
+                precio. Las medianas provinciales y el cálculo por superficie
+                usan exclusivamente SERPAVI.
+              </p>
+              <p>
+                Hay precios en {fmt(priced.length)} de {fmt(towns.length)}{" "}
+                municipios. En el resto, el rayado indica que el cálculo usa la
+                mediana de los municipios con datos de su provincia. No es un
+                precio observado en ese municipio. Puedes desmarcar «Usar
+                mediana provincial» en el mapa municipal para dejar estas zonas
+                en gris. El contador y la simulación salarial siempre usan solo
+                precios locales. Usamos{" "}
+                <a
+                  href="https://github.com/albaaa1998-ui/Mapa-alquiler-espana/tree/1a8baff9da3dd518236e4e11349eef537ffeb55b"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  una extracción de SERPAVI (MIVAU)
+                </a>
+                . El precio de referencia corresponde al campo de alquiler
+                mensual. El modo por superficie multiplica el precio por m² de
+                la fuente, sin redondeo previo, por los metros seleccionados. No
+                son ofertas actuales.
+              </p>
+              <p>
+                Población del{" "}
+                <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">
+                  padrón del INE de 2024
+                </a>
+                . Cartografía de{" "}
+                <a
+                  href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Eurostat GISCO LAU 2024
+                </a>
+                . © EuroGeographics por los límites administrativos. Uso no
+                comercial. Fondo de Natural Earth. Canarias se representa
+                desplazada y a otra escala. Las distancias se calculan sobre
+                coordenadas geográficas aproximadas entre centroides, sin
+                considerar carreteras ni barreras naturales.
+              </p>
+              <h3>Precios de municipios cercanos</h3>
+              <p>
+                En las fichas sin precio mostramos también la mediana de entre
+                tres y cinco municipios con datos de SERPAVI a 30 km o menos en
+                la misma provincia. Esta comparación incluye alquileres por
+                encima del presupuesto. No cambia el color del mapa. En la
+                prueba con 2.422 municipios con precio conocido, el error medio
+                absoluto fue de 46,08 € al mes. En municipios sin datos se
+                desconoce el error.
+              </p>
+              <h3>Cómo se calcula el presupuesto</h3>
+              <p>
+                El alquiler máximo es el menor entre el {plan.limit}% de los
+                ingresos netos conjuntos y lo que queda tras gastos y ahorro.
+                Nunca se muestra un máximo negativo. Si no queda suficiente para
+                cubrir el alquiler, se marca en rojo.
+              </p>
+              <p>
+                Verde hasta el {plan.limit}%, amarillo hasta el {plan.limit + 5}
+                %, naranja hasta el {plan.limit + 10}% y rojo por encima. El
+                esfuerzo es el alquiler dividido entre los ingresos. Los
+                ingresos necesarios cubren ambos límites y se redondean al euro
+                superior.
+              </p>
+              <h3>Plan de mudanza</h3>
+              <p>
+                La entrada suma el primer mes, la fianza, las garantías y la
+                mudanza. Añadimos una reserva opcional para cubrir meses
+                completos de gastos y alquiler. La fecha solo indica cuándo
+                reunirías ese dinero. Comprueba también el saldo mensual. Ajusta
+                la fianza a tu contrato.
+              </p>
+              <p>
+                Al compartir se redondea tu parte del alquiler al céntimo
+                superior. El resto de los importes son los de tu hogar. Los
+                gastos anuales se dividen entre doce y se redondean al céntimo
+                superior. Las simulaciones de cambios son supuestos
+                independientes.
+              </p>
+              <h3>Tu privacidad</h3>
+              <p>
+                Los cálculos se hacen en este dispositivo. Solo se intenta
+                guardar el tema y los códigos de municipios que marques como
+                favoritos. Los informes PDF, los archivos de plan y los PNG
+                pueden revelar información sobre tu presupuesto. El CSV contiene
+                únicamente datos geográficos y de alquiler del conjunto
+                filtrado.
+              </p>
+            </>
+          )}
+          {page !== "Profesión y sueldo neto" &&
+            page !== "Plan de mudanza" &&
+            page !== "Desglosar gastos" && (
+              <small>
+                SERPAVI e INCASÒL · 2024 ·{" "}
+                {size
+                  ? "Estimación para " + size + " m²"
+                  : "Referencia histórica"}
+              </small>
+            )}
+        </Modal>
+      )}
+    </div>
+  );
+}
+const root = createRoot(document.getElementById("root")!);
+root.render(<p role="status">Cargando el mapa…</p>);
+async function start() {
+  try {
+    const embedded = document.getElementById("snapshot");
+    const data: Data = embedded
+      ? JSON.parse(embedded.textContent!)
+      : await (await fetch("./map.json")).json();
+    if (!validData(data)) throw new Error("Invalid map data");
+    root.render(<App raw={data} />);
+  } catch {
+    root.render(
+      <button className="primary" onClick={() => location.reload()}>
+        No se pudo cargar el mapa. Reintentar
+      </button>,
+    );
+  }
+}
+start();

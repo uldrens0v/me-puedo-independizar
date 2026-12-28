@@ -1,0 +1,60 @@
+{
+  "format": "mpi-1",
+  "plan": {
+    "salary": 1350,
+    "pair": false,
+    "other": 0,
+    "expenses": 450,
+    "save": 150,
+    "limit": 30,
+    "familyCosts": 0
+  },
+  "move": {
+    "home": {
+      "code": "50297",
+      "price": 800,
+      "parts": 2,
+      "extra": 50,
+      "deposit": 1,
+      "setup": 350
+    },
+    "fund": {
+      "saved": 850,
+      "monthly": null,
+      "months": 3
+    },
+    "list": [
+      {
+        "code": "50297",
+        "price": 800,
+        "parts": 2,
+        "extra": 50,
+        "deposit": 1,
+        "setup": 350
+      },
+      {
+        "code": "50297",
+        "price": 930,
+        "parts": 2,
+        "extra": 50,
+        "deposit": 1,
+        "setup": 350
+      }
+    ]
+  },
+  "spending": {
+    "monthly": [
+      220,
+      75,
+      35,
+      60,
+      0,
+      0,
+      40,
+      0
+    ],
+    "annual": 240
+  },
+  "size": 0,
+  "allAreas": true
+}
