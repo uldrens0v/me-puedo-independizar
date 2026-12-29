@@ -1,3 +1,4 @@
+import { listingLink } from "./advice";
 import { money, type Plan } from "./finance";
 import {
   categories,
@@ -104,6 +105,10 @@ export function decodePlan(
     );
     const price = h.price === null ? null : amount(h.price);
     requireValid(price !== 0);
+    if (h.url !== undefined)
+      requireValid(typeof h.url === "string" && !!listingLink(h.url));
+    if (h.furnished !== undefined)
+      requireValid(typeof h.furnished === "boolean");
     return {
       code: h.code,
       price,
@@ -111,6 +116,14 @@ export function decodePlan(
       extra: amount(h.extra),
       deposit: integer(h.deposit, 0, 3),
       setup: amount(h.setup),
+      ...(typeof h.url === "string" && { url: listingLink(h.url)! }),
+      ...(typeof h.furnished === "boolean" && { furnished: h.furnished }),
+      ...(h.sqm !== undefined && { sqm: integer(h.sqm, 0, 5000) }),
+      ...(h.rooms !== undefined && { rooms: integer(h.rooms, 0, 99) }),
+      ...(h.community !== undefined && { community: amount(h.community) }),
+      ...(h.guarantee !== undefined && {
+        guarantee: integer(h.guarantee, 0, 3),
+      }),
     };
   }
   const m = record(x.move),

@@ -1,3 +1,4 @@
+import { usePatterns } from "./Access";
 import { origin } from "./territory";
 
 import {
@@ -69,6 +70,7 @@ const Shapes = memo(function Shapes({
   b: Budget;
   filter: number;
 }) {
+  const patterns = usePatterns();
   const layer = useRef<SVGGElement>(null);
   const paths = useMemo(
     () => list.map((p) => <path key={p.id} data-id={p.id} d={p.d} />),
@@ -82,16 +84,20 @@ const Shapes = memo(function Shapes({
     for (let i = 0; i < list.length; i++) {
       const level = b.level(list[i].rent);
       const dim = filter >= 0 && filter !== level;
-      const code = level + (dim ? 5 : 0);
+      const code = level + (dim ? 5 : 0) + (patterns ? 10 : 0);
       if (painted[i] === code) continue;
       elements[i].setAttribute(
         "fill",
-        list[i].proxy ? `url(#ref-${level})` : colors[level],
+        list[i].proxy
+          ? `url(#ref-${level})`
+          : patterns
+            ? `url(#shade-${level})`
+            : colors[level],
       );
       elements[i].setAttribute("opacity", dim ? "0.18" : "1");
       painted[i] = code;
     }
-  }, [list, b, filter, elements, painted]);
+  }, [list, b, filter, elements, painted, patterns]);
   const province = list[0].id.length === 2;
   return (
     <g
@@ -181,6 +187,10 @@ export function Atlas({
   size,
   openSize,
 }: Props) {
+  const patterns = usePatterns();
+  const palette = patterns
+    ? ["#87cfed", "#ffe384", "#eea26d", "#ca92c9", "#d3d5d8"]
+    : colors;
   const [municipal, toggle] = useState(false),
     [filter, setFilter] = useState(-1);
   const [view, setView] = useState<View>(center),
@@ -337,7 +347,33 @@ export function Atlas({
         }}
       >
         <defs>
-          {colors.map((color, i) => (
+          {patterns &&
+            palette.map((color, i) => (
+              <pattern
+                id={"shade-" + i}
+                key={i}
+                width={10 / view.k}
+                height={10 / view.k}
+                patternUnits="userSpaceOnUse"
+                viewBox="0 0 10 10"
+              >
+                <rect width="10" height="10" fill={color} />
+                <path
+                  d={
+                    [
+                      "M2 5h6",
+                      "M5 2v6",
+                      "M2 2l6 6",
+                      "M2 2l6 6M2 8l6-6",
+                      "M0 5h10M5 0v10",
+                    ][i]
+                  }
+                  stroke="#183451"
+                  strokeWidth="1.2"
+                />
+              </pattern>
+            ))}
+          {palette.map((color, i) => (
             <pattern
               id={"ref-" + i}
               key={i}
@@ -346,7 +382,11 @@ export function Atlas({
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(35)"
             >
-              <rect width={8 / view.k} height={8 / view.k} fill={color} />
+              <rect
+                width={8 / view.k}
+                height={8 / view.k}
+                fill={patterns ? "url(#shade-" + i + ")" : color}
+              />
               <rect
                 width={3 / view.k}
                 height={8 / view.k}
@@ -480,7 +520,7 @@ export function Atlas({
             }}
           />
           <i />
-          Usar referencia provincial si falta el precio
+          Usar el precio provincial si falta el local
         </label>
       )}
       <div className="tools">
@@ -551,7 +591,7 @@ export function Atlas({
       </div>
       {filter >= 0 && !focus && (
         <button className="pin" onClick={() => setFilter(-1)}>
-          <i style={{ background: colors[filter] }} />
+          <i style={{ background: palette[filter] }} />
           {labels[filter]} ·{" "}
           {(municipal ? data.towns : data.provinces)
             .filter((t) => b.level(t.rent) === filter)
@@ -570,7 +610,22 @@ export function Atlas({
               onClick={() => setFilter(filter === i ? -1 : i)}
               title={"Resaltar · " + s}
             >
-              <i style={{ background: colors[i] }} />
+              <i
+                style={{
+                  background: palette[i],
+                  display: "inline-grid",
+                  placeItems: "center",
+                  fontStyle: "normal",
+                  color: "#172e43",
+                  lineHeight: "1",
+                }}
+              >
+                {patterns && (
+                  <span aria-hidden="true">
+                    {["−", "|", "\\", "×", "+"][i]}
+                  </span>
+                )}
+              </i>
               {s}
             </button>
           ))}

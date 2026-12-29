@@ -1,3 +1,4 @@
+import { Access, Preferences, settings } from "./Access";
 import { firstVisit, visitKey } from "./visit";
 import { MapTour, tourPages } from "./Tutorial";
 import { currentRents } from "./rents";
@@ -272,17 +273,31 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
           setTutorial(false);
           setGuided(false);
         }}
-        apply={(p, budget, place, details, price, replaceHome) => {
+        apply={(p, budget, place, target, price, replaceHome) => {
           setProfile(p);
           if (budget.expenses !== plan.expenses) setSpending(null);
           update(budget);
           mark(place.id);
           if (replaceHome)
             setMove({ ...move, home: { ...emptyHome, code: place.id, price } });
-          if (tutorial && !details) advance(0);
+          if (tutorial && target === "map") advance(0);
           setTutorial(false);
           setGuided(false);
-          if (details) select(place);
+          if (target === "detail") select(place);
+          if (target === "moving") go("Plan de mudanza");
+          if (target === "near") {
+            const town = place.id.length === 5;
+            updateFilters({
+              ...defaults,
+              localOnly: true,
+              affordable: true,
+              expanded: true,
+              center: town ? place.id : "",
+              province: town ? "" : place.name,
+              order: town ? "near" : "low",
+            });
+            go("Ranking");
+          }
         }}
       />
     );
@@ -330,6 +345,10 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
           ))}
         </nav>
         <div className="headActions">
+          <Access
+            directory={() => directory()}
+            hideTips={() => setTourStep(null)}
+          />
           <button
             className="mobile payShortcut"
             title="Calcular sueldo neto"
@@ -737,14 +756,14 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
               </p>
               <h3>Tu privacidad</h3>
               <p>
-                El navegador recuerda el tema, los favoritos y si has visto el
-                tutorial. En Cloudflare consulta la IP pública en este mismo
-                dominio y guarda hasta doce códigos locales para reconocer las
-                redes recientes. La app no guarda la IP en claro ni envía tus
-                cálculos. Los informes PDF, los archivos de plan y los PNG
-                pueden revelar información sobre tu presupuesto. El CSV contiene
-                únicamente datos geográficos y de alquiler del conjunto
-                filtrado.
+                El navegador recuerda las preferencias de accesibilidad, el
+                tema, los favoritos y si has visto el tutorial. En Cloudflare
+                consulta la IP pública en este mismo dominio y guarda hasta doce
+                códigos locales para reconocer las redes recientes. La app no
+                guarda la IP en claro ni envía tus cálculos. Los informes PDF,
+                los archivos de plan y los PNG pueden revelar información sobre
+                tu presupuesto. El CSV contiene únicamente datos geográficos y
+                de alquiler del conjunto filtrado.
               </p>
             </>
           )}
@@ -758,15 +777,18 @@ root.render(<p role="status">Cargando el mapa…</p>);
 async function start() {
   try {
     const embedded = document.getElementById("snapshot");
-    const network = visitKey();
+    const disabled = settings().skip;
+    const network = disabled ? null : visitKey();
     const data: Data = embedded
       ? JSON.parse(embedded.textContent!)
       : await (await fetch("./map.json")).json();
     if (!validData(data)) throw new Error("Invalid map data");
-    const first = firstVisit(await network);
+    const first = !disabled && firstVisit(await network);
     root.render(
       <HousingSearch>
-        <App raw={data} first={first} />
+        <Preferences>
+          <App raw={data} first={first} />
+        </Preferences>
       </HousingSearch>,
     );
   } catch {

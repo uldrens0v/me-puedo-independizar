@@ -1,0 +1,168 @@
+[
+  {
+    "name": "Andalucía",
+    "codes": [
+      "04",
+      "11",
+      "14",
+      "18",
+      "21",
+      "23",
+      "29",
+      "41"
+    ],
+    "url": "https://www.juntadeandalucia.es/temas/vivienda-consumo/alquiler/ayudas.html"
+  },
+  {
+    "name": "Aragón",
+    "codes": [
+      "22",
+      "44",
+      "50"
+    ],
+    "url": "https://www.aragon.es/temas/vivienda-urbanismo"
+  },
+  {
+    "name": "Asturias",
+    "codes": [
+      "33"
+    ],
+    "url": "https://vipasa.info/"
+  },
+  {
+    "name": "Illes Balears",
+    "codes": [
+      "07"
+    ],
+    "url": "https://www.caib.es/webgoib/habitatge-arquitectura"
+  },
+  {
+    "name": "Canarias",
+    "codes": [
+      "35",
+      "38"
+    ],
+    "url": "https://www.gobiernodecanarias.org/vivienda/"
+  },
+  {
+    "name": "Cantabria",
+    "codes": [
+      "39"
+    ],
+    "url": "https://www.viviendadecantabria.es/"
+  },
+  {
+    "name": "Castilla-La Mancha",
+    "codes": [
+      "02",
+      "13",
+      "16",
+      "19",
+      "45"
+    ],
+    "url": "https://vivienda.castillalamancha.es/"
+  },
+  {
+    "name": "Castilla y León",
+    "codes": [
+      "05",
+      "09",
+      "24",
+      "34",
+      "37",
+      "40",
+      "42",
+      "47",
+      "49"
+    ],
+    "url": "https://vivienda.jcyl.es/"
+  },
+  {
+    "name": "Cataluña",
+    "codes": [
+      "08",
+      "17",
+      "25",
+      "43"
+    ],
+    "url": "https://habitatge.gencat.cat/ca/ajuts/ajuts-pagament-habitatge/"
+  },
+  {
+    "name": "Comunitat Valenciana",
+    "codes": [
+      "03",
+      "12",
+      "46"
+    ],
+    "url": "https://habitatge.gva.es/es/"
+  },
+  {
+    "name": "Extremadura",
+    "codes": [
+      "06",
+      "10"
+    ],
+    "url": "https://www.juntaex.es/temas/vivienda"
+  },
+  {
+    "name": "Galicia",
+    "codes": [
+      "15",
+      "27",
+      "32",
+      "36"
+    ],
+    "url": "https://igvs.xunta.gal/"
+  },
+  {
+    "name": "Madrid",
+    "codes": [
+      "28"
+    ],
+    "url": "https://www.comunidad.madrid/vivienda"
+  },
+  {
+    "name": "Murcia",
+    "codes": [
+      "30"
+    ],
+    "url": "https://vivienda.carm.es/"
+  },
+  {
+    "name": "Navarra",
+    "codes": [
+      "31"
+    ],
+    "url": "https://www.navarra.es/es/vivienda"
+  },
+  {
+    "name": "País Vasco",
+    "codes": [
+      "01",
+      "20",
+      "48"
+    ],
+    "url": "https://www.etxebide.euskadi.eus/"
+  },
+  {
+    "name": "La Rioja",
+    "codes": [
+      "26"
+    ],
+    "url": "https://www.larioja.org/vivienda/es"
+  },
+  {
+    "name": "Ceuta",
+    "codes": [
+      "51"
+    ],
+    "url": "https://www.emvicesa.es/"
+  },
+  {
+    "name": "Melilla",
+    "codes": [
+      "52"
+    ],
+    "url": "https://emvismesa.es/"
+  }
+]

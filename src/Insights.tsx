@@ -1,3 +1,4 @@
+import { capitalDistance, shore } from "./advice";
 import { RentNote } from "./RentNote";
 import { PortalLinks } from "./PortalLinks";
 import { RentalEvidence } from "./RentalEvidence";
@@ -130,7 +131,7 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
               )}
             </div>
             <div className="between">
-              <small>Esfuerzo · {b.effort(rent)}</small>
+              <small>Alquiler sobre ingresos · {b.effort(rent)}</small>
               <small>Tu límite · {euro(b.max)}</small>
             </div>
           </>
@@ -229,8 +230,8 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
           {validOffer ? (
             <p aria-live="polite">
               Saldo tras gastos y ahorro: {euro(b.balance(offer))}. Ingresos
-              necesarios: {euro(b.needed(offer))}. Esfuerzo de {b.effort(offer)}
-              .{" "}
+              necesarios: {euro(b.needed(offer))}. El alquiler supone un{" "}
+              {b.effort(offer)} de tus ingresos .{" "}
               {offer > b.max
                 ? "Supera tu presupuesto en " + euro(offer - b.max)
                 : "Dentro de tu presupuesto, con " +
@@ -366,7 +367,7 @@ export function Comparison({ ctx }: { ctx: Context }) {
                 {p.rent !== null && (
                   <div className="metrics">
                     {[
-                      ["Esfuerzo", b.effort(p.rent)],
+                      ["Alquiler sobre ingresos", b.effort(p.rent)],
                       ["Saldo mensual¹", euro(b.balance(p.rent))],
                       ["Ingresos necesarios", euro(b.needed(p.rent))],
                       ["Alquiler anual", euro(p.rent * 12)],
@@ -417,6 +418,8 @@ export const defaults = {
   province: "",
   minimum: 0,
   affordable: false,
+  beach: false,
+  capital: false,
   localOnly: false,
   observedOnly: false,
   order: "popular",
@@ -437,6 +440,10 @@ export function Ranking({
   provinces: Place[];
 }) {
   const { towns, b, ids, toggle, size, select } = ctx;
+  const hubs = useMemo(
+    () => (f.capital ? capitalDistance(towns) : null),
+    [towns, f.capital],
+  );
   const center = towns.find((t) => t.id === f.center);
   const km = useMemo(
     () =>
@@ -449,6 +456,8 @@ export function Ranking({
     const filtered = (saved ? [...towns, ...provinces] : towns).filter(
       (t) =>
         (!saved || ids.includes(t.id)) &&
+        (!f.beach || shore[t.id] != null) &&
+        (!hubs || hubs.has(t.id)) &&
         (!km || (km.get(t.id) ?? Infinity) <= f.radius) &&
         (!f.ceiling || (t.rent !== null && t.rent <= Number(f.ceiling))) &&
         (!f.localOnly || (t.id.length === 5 && t.rent !== null && !t.proxy)) &&
@@ -471,7 +480,7 @@ export function Ranking({
         return Number(a.rent === null) - Number(z.rent === null);
       return ascending ? a.rent - z.rent : z.rent - a.rent;
     });
-  }, [f, saved, ids, towns, provinces, b, km]);
+  }, [f, saved, ids, towns, provinces, b, km, hubs]);
   const patch = (v: Partial<Filters>) => update({ ...f, n: 30, ...v });
   return (
     <>
@@ -486,6 +495,47 @@ export function Ranking({
         </div>
       ) : (
         <>
+          {!saved && (
+            <section className="recommend">
+              <button
+                className="link"
+                onClick={() =>
+                  patch({
+                    affordable: true,
+                    localOnly: true,
+                    expanded: true,
+                    order: center ? "near" : "low",
+                  })
+                }
+              >
+                Dónde vivir con mi sueldo · hasta {euro(b.max)}
+              </button>
+              <div className="prefs">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={f.beach}
+                    onChange={(e) => patch({ beach: e.target.checked })}
+                  />
+                  Playa a 10 km o menos
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={f.capital}
+                    onChange={(e) => patch({ capital: e.target.checked })}
+                  />
+                  Capital a 30 km o menos
+                </label>
+              </div>
+              {(f.capital || f.beach) && (
+                <small>
+                  Desde el centro aproximado, en línea recta.{" "}
+                  {f.beach && "Playas de GeoNames. La lista es parcial."}
+                </small>
+              )}
+            </section>
+          )}
           <div className="filters">
             <input
               type="search"
@@ -661,7 +711,12 @@ export function Ranking({
               Exportar CSV
             </button>
           </div>
-          {!rows.length && <p>No hay resultados con estos filtros.</p>}
+          {!rows.length && (
+            <p role="status">
+              No hay resultados con estos filtros. Prueba a ampliar el radio o
+              quitar un filtro.
+            </p>
+          )}
           {rows.slice(0, f.n).map((p) => (
             <div className="entry" key={p.id}>
               <button className="row" onClick={() => select(p)}>
@@ -672,7 +727,12 @@ export function Ranking({
                     {fmt(p.pop)} hab.
                     {km &&
                       " · " + fmt(Math.round(km.get(p.id)! * 10) / 10) + " km"}
+                    {f.beach && " · Playa a " + fmt(shore[p.id]) + " km"}
+                    {hubs && " · Capital a " + fmt(hubs.get(p.id)!) + " km"}
                     {" · " + origin(p)}
+                    {f.affordable &&
+                      p.rent != null &&
+                      " · Te quedan " + euro(b.balance(p.rent)) + " al mes"}
                   </small>
                 </span>
                 <Badge place={p} b={b} />

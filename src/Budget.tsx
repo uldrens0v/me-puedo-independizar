@@ -220,6 +220,11 @@ export function BudgetPanel({
           <p>El ahorro y los gastos limitan tu presupuesto.</p>
         )
       )}
+      <button className="scenario" onClick={moving}>
+        <KeyRound />
+        Plan de mudanza
+        <ChevronRight />
+      </button>
       <div
         className="rentChart"
         role="img"
@@ -253,11 +258,6 @@ export function BudgetPanel({
           </small>
         </span>
         <strong>{fmt((affordable * 100) / priced.length)} %</strong>
-        <ChevronRight />
-      </button>
-      <button className="scenario" onClick={moving}>
-        <KeyRound />
-        Plan de mudanza
         <ChevronRight />
       </button>
       <button className="source" onClick={methods}>

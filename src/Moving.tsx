@@ -1,3 +1,4 @@
+import { listingLink, referencePrice } from "./advice";
 import type { MoveState } from "./planFile";
 import { type ReactNode, useState } from "react";
 import {
@@ -218,7 +219,7 @@ function Balance({ m, plan }: { m: Forecast; plan: Plan }) {
           </div>
         ))}
       </div>
-      <Line label="Esfuerzo de alquiler" amount={m.effort} />
+      <Line label="Ingresos destinados al alquiler" amount={m.effort} />
       <Line label="Alquiler máximo con estos gastos" amount={m.limit} />
       {!m.within && (
         <p className="moveAdvice">
@@ -241,7 +242,7 @@ function Target({ m, fund }: { m: Forecast; fund: Fund }) {
     <section className="target">
       <h3>Dinero para la mudanza</h3>
       <Line label="Primer mes" amount={m.ownRent} />
-      <Line label="Fianza y garantías" amount={m.deposit} />
+      <Line label="Fianza" amount={m.deposit} />
       <Line
         label="Mudanza y equipamiento"
         amount={money(m.entry - m.ownRent - m.deposit)}
@@ -378,6 +379,201 @@ function Deadline({
     </section>
   );
 }
+function ScenarioCosts({ m }: { m: Forecast }) {
+  const [child, childCost] = useState(0);
+  const [car, carCost] = useState(0);
+  const balance = money(m.balance - child - car);
+  return (
+    <details className="moreCosts">
+      <summary>Simular un hijo o un coche</summary>
+      <small>
+        Escribe el gasto adicional al mes. Se suman ambos importes y se
+        mantienen los mismos ingresos y ayudas.
+      </small>
+      <div className="moveFields">
+        <Amount label="Cuidado de un hijo" value={child} set={childCost} />
+        <Amount label="Coche y transporte" value={car} set={carCost} />
+      </div>
+      <p role="status">
+        {balance < 0 ? "Te faltarían" : "Te quedarían"}{" "}
+        {euro(Math.abs(balance))} al mes tras ahorrar.
+      </p>
+    </details>
+  );
+}
+function Milestones({ m, fund }: { m: Forecast; fund: Fund }) {
+  const monthly = fund.monthly ?? 0;
+  const targets = [
+    ["Primer mes y garantías", money(m.ownRent + m.deposit)],
+    ["Entrada con mudanza", m.entry],
+    ["Entrada y reserva", m.target],
+  ] as const;
+  return (
+    <details className="milestones">
+      <summary>Calendario de ahorro</summary>
+      <small>
+        Con {euro(fund.saved)} ahorrados y {euro(monthly)} más al mes.
+      </small>
+      <ol>
+        {targets.map(([label, amount]) => {
+          const remaining = Math.max(
+            0,
+            Math.round((amount - fund.saved) * 100),
+          );
+          const months =
+            remaining === 0
+              ? 0
+              : monthly
+                ? Math.ceil(remaining / Math.round(monthly * 100))
+                : null;
+          return (
+            <li key={label}>
+              {label} · {euro(amount)}
+              <b>{when(months)}</b>
+            </li>
+          );
+        })}
+      </ol>
+      {m.balance < 0 && (
+        <small>Alcanzar la entrada no cubre el déficit mensual.</small>
+      )}
+    </details>
+  );
+}
+function Listing({
+  home: h,
+  patch,
+  t,
+  size,
+}: {
+  home: Home;
+  patch: (p: Partial<Home>) => void;
+  t: Place | undefined;
+  size: number;
+}) {
+  const [invalid, setInvalid] = useState("");
+  const ref = referencePrice(t, h.sqm ?? 0);
+  const delta = h.price && ref ? money(h.price - ref) : null;
+  const url = h.url && listingLink(h.url);
+  const scaled = h.sqm && t?.reference?.kind === "offer";
+  return (
+    <>
+      <details className="listing">
+        <summary>Datos y enlace del anuncio</summary>
+        <label>
+          Enlace del anuncio
+          <input
+            type="url"
+            inputMode="url"
+            placeholder="https://…"
+            maxLength={2048}
+            value={invalid || h.url || ""}
+            aria-invalid={!!invalid}
+            aria-describedby="linkGuide"
+            onChange={(e) => {
+              const raw = e.target.value.trim();
+              const valid = listingLink(raw);
+              setInvalid(valid ? "" : raw);
+              patch({ url: valid ? raw : undefined });
+            }}
+          />
+        </label>
+        <small id="linkGuide" role="status">
+          {invalid
+            ? "Introduce un enlace completo que empiece por https:// para guardarlo."
+            : "Copia los datos a mano. El enlace se incluye en el archivo del plan."}
+        </small>
+        {url && (
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            Abrir en {new URL(url).hostname} (otra pestaña)
+          </a>
+        )}
+        <div className="moveFields">
+          <label>
+            Superficie (m²)
+            <input
+              type="number"
+              min="1"
+              max="5000"
+              inputMode="numeric"
+              value={h.sqm || ""}
+              placeholder="Ej. 65"
+              onChange={(e) =>
+                patch({
+                  sqm: Math.max(0, Math.min(5000, Math.floor(+e.target.value))),
+                })
+              }
+            />
+          </label>
+          <label>
+            Habitaciones
+            <input
+              type="number"
+              min="0"
+              max="99"
+              inputMode="numeric"
+              placeholder="Ej. 2"
+              value={h.rooms ?? ""}
+              onChange={(e) =>
+                patch({
+                  rooms:
+                    e.target.value === ""
+                      ? undefined
+                      : Math.max(0, Math.min(99, Math.floor(+e.target.value))),
+                })
+              }
+            />
+          </label>
+          <Choice
+            label="Amueblado"
+            value={h.furnished == null ? 0 : h.furnished ? 1 : 2}
+            set={(x) => patch({ furnished: x ? x === 1 : undefined })}
+            choices={[
+              [0, "Sin indicar"],
+              [1, "Sí"],
+              [2, "No"],
+            ]}
+          />
+          <Amount
+            label="Tu parte de comunidad al mes"
+            value={h.community ?? 0}
+            set={(community) => patch({ community })}
+          />
+        </div>
+        <small>
+          Si la comunidad está incluida, deja el importe a cero. La superficie
+          sirve para comparar un precio escrito con la oferta por m².
+        </small>
+      </details>
+      {delta != null && ref != null && (
+        <div className="listingCompare" role="status">
+          <b>
+            {delta === 0
+              ? "Igual al precio de la zona"
+              : euro(Math.abs(delta)) +
+                " " +
+                (delta > 0 ? "por encima" : "por debajo") +
+                " del precio de la zona"}
+          </b>
+          <small>
+            {t?.proxy ? "Provincia" : "Zona"} · {euro(ref)}
+            {scaled
+              ? " para " + h.sqm + " m²"
+              : t?.reference?.kind === "offer"
+                ? " para " + t.reference.area + " m²"
+                : size
+                  ? " para " + size + " m²"
+                  : " de referencia, sin ajuste de superficie"}
+            .{" "}
+            {h.sqm && h.price
+              ? euro(h.price / h.sqm) + "/m² en el anuncio."
+              : ""}
+          </small>
+        </div>
+      )}
+    </>
+  );
+}
 function Stress({
   plan,
   home,
@@ -394,6 +590,7 @@ function Stress({
     ["income", "Ingresos −10 %"],
     ["bills", "Gastos +100 €"],
   ];
+  if (plan.salary > 0) shocks.push(["unemployed", "Sin tu sueldo"]);
   if (plan.pair && plan.other > 0)
     shocks.push(["other", "Sin segundo ingreso"]);
   const tests = shocks.map(([key, label]) => ({
@@ -548,7 +745,7 @@ export function Moving({
     result ? [result.year] : [],
   );
   const duplicate = list.some((x) =>
-    (Object.keys(h) as (keyof Home)[]).every((k) => x[k] === h[k]),
+    (Object.keys({ ...x, ...h }) as (keyof Home)[]).every((k) => x[k] === h[k]),
   );
   return (
     <>
@@ -629,6 +826,7 @@ export function Moving({
                 ]}
               />
             </div>
+            <Listing key={h.code} home={h} t={t} size={size} patch={patch} />
             {h.price !== null && ref !== null && (
               <button className="link" onClick={() => patch({ price: null })}>
                 Usar referencia de {euro(ref)}
@@ -643,11 +841,22 @@ export function Moving({
             </small>
             <div className="moveFields">
               <Choice
-                label="Fianza y garantías"
+                label="Fianza"
                 value={h.deposit}
                 set={(deposit) => patch({ deposit })}
                 choices={[
                   [0, "Sin fianza"],
+                  [1, "1 mes"],
+                  [2, "2 meses"],
+                  [3, "3 meses"],
+                ]}
+              />
+              <Choice
+                label="Garantía adicional"
+                value={h.guarantee ?? 0}
+                set={(guarantee) => patch({ guarantee })}
+                choices={[
+                  [0, "Ninguna"],
                   [1, "1 mes"],
                   [2, "2 meses"],
                   [3, "3 meses"],
@@ -709,7 +918,7 @@ export function Moving({
               )}
             </small>
             <Choice
-              label="Fondo de emergencia"
+              label="Dinero para imprevistos"
               value={f.months}
               set={(months) => fund({ months })}
               choices={[0, 1, 2, 3, 4, 5, 6, 9, 12].map((n) => [
@@ -740,7 +949,16 @@ export function Moving({
               <>
                 <Balance m={m} plan={plan} />
                 <Target m={m} fund={f} />
+                <Milestones
+                  m={m}
+                  fund={{ ...f, monthly: f.monthly ?? plan.save }}
+                />
+                <Line
+                  label="Gasto del primer año sin fianza ni garantías"
+                  amount={m.year}
+                />
                 <Stress plan={plan} home={h} reference={ref} m={m} />
+                <ScenarioCosts m={m} />
                 <div className="actions">
                   <button
                     className="primary"
@@ -811,6 +1029,17 @@ export function Moving({
                   >
                     <span>
                       {summaryName(place)}
+                      <small>
+                        {[
+                          home.sqm && home.sqm + " m²",
+                          home.rooms != null && home.rooms + " hab.",
+                          home.furnished != null &&
+                            (home.furnished ? "Amueblado" : "Sin amueblar"),
+                          home.url && new URL(home.url).hostname,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </small>
                       <small>
                         {home.price
                           ? "Anuncio · " + euro(home.price)

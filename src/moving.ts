@@ -26,6 +26,12 @@ export type Home = {
   extra: number;
   deposit: number;
   setup: number;
+  url?: string;
+  sqm?: number;
+  rooms?: number;
+  furnished?: boolean;
+  community?: number;
+  guarantee?: number;
 };
 export const emptyHome: Home = {
   code: "",
@@ -41,7 +47,7 @@ export type Fund = {
   months: number;
 };
 export const defaultFund: Fund = { saved: 0, monthly: null, months: 3 };
-export type Shock = "rent" | "income" | "other" | "bills";
+export type Shock = "rent" | "income" | "other" | "bills" | "unemployed";
 export function simulate(p: Plan, h: Home, rent: number | null, shock?: Shock) {
   const full = h.price ?? rent;
   if (full === null || full <= 0) return null;
@@ -54,10 +60,16 @@ export function simulate(p: Plan, h: Home, rent: number | null, shock?: Shock) {
       ? sum(p) * 0.9
       : shock === "other"
         ? sum({ ...p, pair: false })
-        : sum(p),
+        : shock === "unemployed"
+          ? sum({ ...p, salary: 0 })
+          : sum(p),
   );
   const costs = money(
-    p.expenses + (p.familyCosts ?? 0) + h.extra + (shock === "bills" ? 100 : 0),
+    p.expenses +
+      (p.familyCosts ?? 0) +
+      h.extra +
+      (h.community ?? 0) +
+      (shock === "bills" ? 100 : 0),
   );
   const b = finance(income, costs, p.save, p.limit);
   return {
@@ -76,7 +88,7 @@ export function simulate(p: Plan, h: Home, rent: number | null, shock?: Shock) {
 export function forecast(p: Plan, h: Home, rent: number | null, fund: Fund) {
   const m = simulate(p, h, rent);
   if (!m) return null;
-  const deposit = cents(m.ownRent) * h.deposit;
+  const deposit = cents(m.ownRent) * (h.deposit + (h.guarantee ?? 0));
   const entry = cents(m.ownRent) + deposit + cents(h.setup);
   const reserve = (cents(m.ownRent) + cents(m.costs)) * fund.months;
   const target = entry + reserve;

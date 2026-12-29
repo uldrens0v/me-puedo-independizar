@@ -1,3 +1,5 @@
+import { Access } from "./Access";
+import { Actions, Verdict } from "./Result";
 import { Tutorial } from "./Tutorial";
 import { RentNote } from "./RentNote";
 import { PortalLinks } from "./PortalLinks";
@@ -96,7 +98,7 @@ type Props = {
     p: PayProfile,
     budget: Plan,
     place: Place,
-    showDetails: boolean,
+    target: "map" | "detail" | "near" | "moving",
     price: number | null,
     replaceHome: boolean,
   ) => void;
@@ -646,8 +648,8 @@ export function Guide({
       budget.limit +
       " % de tus ingresos para el alquiler, siempre que puedas cubrir los gastos y el ahorro.",
   };
-  function finish(details: boolean) {
-    if (place) apply(p, budget, place, details, ownRent, replaceHome);
+  function finish(target: "map" | "detail" | "near" | "moving") {
+    if (place) apply(p, budget, place, target, ownRent, replaceHome);
   }
   function coach(at: number) {
     if (!tutorial || at !== tip) return null;
@@ -677,7 +679,7 @@ export function Guide({
                   "Revisar el balance",
                   "Explorar el mapa",
                 ][at],
-                action: () => (at === 2 ? finish(false) : setTip(at + 1)),
+                action: () => (at === 2 ? finish("map") : setTip(at + 1)),
               }
             : undefined
         }
@@ -700,12 +702,18 @@ export function Guide({
           ¿Me puedo independizar?
         </b>
         <div className="gActions">
+          <Access
+            hideTips={() => {
+              setTutorial(false);
+              setTip(0);
+            }}
+          />
           <button aria-label="Cambiar tema" onClick={toggleTheme}>
             {dark ? <Sun /> : <Moon />}
           </button>
           <button
             className="gExit"
-            onClick={stage === "result" && place ? () => finish(false) : leave}
+            onClick={stage === "result" && place ? () => finish("map") : leave}
             aria-label="Ir al mapa"
             title={
               stage === "result"
@@ -902,7 +910,7 @@ export function Guide({
                 ))}
               </div>
               <label>
-                {gross ? "Sueldo bruto anual (€)" : "Neto mensual medio (€)"}
+                {gross ? "Sueldo bruto anual (€)" : "Lo que cobras al mes (€)"}
                 <input
                   required
                   type="number"
@@ -1016,18 +1024,14 @@ export function Guide({
         {stage === "result" && place && (
           <div className="gForm">
             <section className="gAnswer">
-              <h2 aria-live="polite">
-                {rent == null
-                  ? "Sin precio de alquiler"
-                  : rent === b.max
-                    ? "Justo en tu límite"
-                    : rent < b.max
-                      ? `${euro(b.max - rent)} de margen al mes`
-                      : `${euro(rent - b.max)} por encima de tu límite`}
-              </h2>
+              {rent == null ? (
+                <h2>Sin precio de alquiler</h2>
+              ) : (
+                <Verdict plan={budget} rent={rent} />
+              )}
               <div className="gAmounts" aria-live="polite">
                 <div>
-                  Tu alquiler máximo<strong>{euro(b.max)}</strong>
+                  Límite recomendado<strong>{euro(b.max)}</strong>
                 </div>
                 <div>
                   {custom ? "Tu alquiler" : "Alquiler de referencia"}
@@ -1059,6 +1063,15 @@ export function Guide({
                 Cambiar alquiler
               </button>
             </section>
+            <Actions
+              plan={budget}
+              place={place}
+              profile={p}
+              rent={rent ?? null}
+              provinces={provinces}
+              launch={finish}
+              protectedHome={!replaceHome}
+            />
             {coach(1)}
             <PortalLinks key={place.id} place={place} />
             {coach(2)}
@@ -1098,7 +1111,11 @@ export function Guide({
                       <dd>−{euro(rent)}</dd>
                     </div>
                     <div>
-                      <dt>Saldo tras ahorrar</dt>
+                      <dt>
+                        {b.balance(rent) < 0
+                          ? "Saldo tras gastos y ahorro"
+                          : "Dinero que te queda"}
+                      </dt>
                       <dd>{euro(b.balance(rent))}</dd>
                     </div>
                   </>
@@ -1114,11 +1131,11 @@ export function Guide({
               )}
             </Block>
             <div className="gNext">
-              <button className="gMore" onClick={() => finish(true)}>
+              <button className="gMore" onClick={() => finish("detail")}>
                 <MapPin />
                 Ver ficha
               </button>
-              <button className="gPrimary" onClick={() => finish(false)}>
+              <button className="gPrimary" onClick={() => finish("map")}>
                 Aplicar al mapa <ArrowRight />
               </button>
             </div>

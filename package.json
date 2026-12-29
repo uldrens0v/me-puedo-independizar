@@ -9,7 +9,7 @@
     "data": "python3 scripts/data.py && node scripts/map.mjs",
     "coverage": "vitest run --coverage --coverage.include=src/finance.ts --coverage.include=src/rents.ts --coverage.include=src/payroll.ts --coverage.include=src/moving.ts --coverage.include=src/planFile.ts --coverage.thresholds.lines=90",
     "offline": "npm run build && python3 scripts/offline.py",
-    "e2e": "AXE=1 python3 scripts/check-guide.py && AXE=1 python3 scripts/check-tutorial.py && AXE=1 python3 scripts/check.py && AXE=1 python3 scripts/check-moving.py"
+    "e2e": "AXE=1 python3 scripts/check-guide.py && AXE=1 python3 scripts/check-tutorial.py && AXE=1 python3 scripts/check.py && AXE=1 python3 scripts/check-moving.py && AXE=1 python3 scripts/check-advice.py"
   },
   "license": "UNLICENSED",
   "type": "module",

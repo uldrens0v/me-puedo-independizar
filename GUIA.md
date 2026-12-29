@@ -16,6 +16,20 @@ El tutorial acompaña el cálculo con indicaciones breves. **Saltar tutorial** o
 
 Desde el mapa pulsa el nombre de la aplicación para volver al inicio. Al recargar se reinician los ingresos y gastos. En Cloudflare el tutorial aparece la primera vez que el navegador reconoce una IP pública nueva. Recuerda las últimas doce mediante códigos locales. En la copia sin conexión y en GitHub Pages se recuerda la visita por navegador. Si borras o bloqueas el almacenamiento, el tutorial puede volver a aparecer.
 
+## Entender tu resultado
+
+El importe grande indica cuánto te queda o falta cada mes después de cubrir el alquiler, el resto de gastos y el ahorro previsto. Puedes acabar con saldo positivo y superar el porcentaje de ingresos que querías dedicar al piso. El límite recomendado tiene en cuenta las dos condiciones. El gráfico reparte el presupuesto previsto y el dinero disponible. Si los gastos superan los ingresos, el texto señala cuánto falta.
+
+- **Analizar un anuncio** abre el plan de mudanza. Introduce el alquiler mensual y abre **Datos y enlace del anuncio**. Copia a mano los metros, habitaciones y mobiliario. El enlace HTTPS se guarda con el piso al descargar el plan. La aplicación no lee la web del anuncio.
+- **Buscar municipios que puedas pagar** abre el ranking con tu presupuesto y precios con base municipal. Para un municipio se buscan zonas en 30 km. Si elegiste toda la provincia, se filtra por provincia. Puedes cambiar el radio, el municipio de trabajo, la población mínima o el alquiler máximo. Los filtros de playa y capital se pueden combinar.
+- **Compartir piso** divide el alquiler entre dos y seis partes. El resto de los gastos sigue correspondiendo a tu hogar.
+- **¿Cuánto tendría que cobrar?** indica el neto que necesita el hogar y la parte que debería aportar tu sueldo, descontando el segundo ingreso y las ayudas. El bruto es una estimación en régimen común.
+- **Consultar ayudas** permite elegir comunidad en el mapa o en la lista. Revisa los miembros de tu unidad de convivencia, la edad, los hijos y la discapacidad. Los enlaces oficiales permiten comprobar requisitos y convocatorias. El cálculo de tu presupuesto solo incluye los importes que has introducido.
+
+## Opciones de lectura
+
+El botón **Accesibilidad** permite aumentar el texto, reforzar el contraste, reducir las animaciones y distinguir las categorías del mapa por tramas. Desde el mapa puedes abrir **Ver el mapa como lista**. Si activas **No volver a mostrar el tutorial**, se eliminan las referencias de red y se omite la consulta de IP al abrir la web. Puedes iniciar el recorrido manualmente en **Ver tutorial**.
+
 ## Ver anuncios en la zona
 
 Debajo del precio de referencia, en **Buscar vivienda**, elige **Alquilar** o **Comprar**. Pulsa el nombre del portal para ver sus anuncios en otra pestaña. Si no encuentras ofertas, pulsa **Buscar en toda la provincia**. Puedes volver al municipio sin perder tus datos.
@@ -29,10 +43,11 @@ Pulsa **Plan de mudanza** en el presupuesto o **Planificar mudanza** en la ficha
 1. En **Desglosar gastos** puedes sumar alimentación, suministros, deudas y otras partidas. Los pagos anuales se dividen entre doce y se redondean al céntimo superior. El botón de aplicar sustituye el total de gastos. Si editas el total a mano, se descarta el desglose anterior.
 2. Elige un municipio, una provincia o introduce directamente el alquiler de un anuncio. Cuando escribes un precio, tiene prioridad. Borra el importe para recuperar la referencia del mapa. Una referencia cambia si ajustas los metros del piso o desactivas las medianas provinciales.
 3. En **Reparto del alquiler**, elige cuántas partes iguales se pagan. La aplicación divide el alquiler y las garantías. Redondea tu parte al céntimo superior. Si sois pareja y ya habéis sumado vuestros ingresos para pagar el piso completo, dejad **Pago todo**. Indica solo los gastos que corresponden al presupuesto del hogar.
-4. Ajusta la fianza, la mudanza y la reserva. El ejemplo empieza con un mes de fianza y tres de reserva. Son supuestos modificables. El total de entrada incluye el primer mes de alquiler, las garantías y la mudanza. La reserva cubre meses adicionales de alquiler y gastos. No incluye el ahorro que quieres conseguir después de mudarte.
+4. Ajusta la fianza, las garantías adicionales, la mudanza y la reserva. Si pagas comunidad por separado, indica solo tu parte mensual y evita duplicarla en otros gastos. El ejemplo empieza con un mes de fianza y tres de reserva. Son supuestos modificables. El total de entrada incluye el primer mes de alquiler, las garantías y la mudanza. La reserva cubre meses adicionales de alquiler y gastos. No incluye el ahorro que quieres conseguir después de mudarte.
 5. Introduce el dinero disponible y el ahorro mensual previo a la mudanza. Si ahorras cero, escribe 0. Si dejas el valor inicial se usa el objetivo de ahorro del presupuesto. **Quiero mudarme en** permite calcular el ahorro mensual mínimo para distintos plazos. La fecha solo indica cuándo reunirías el dinero. Comprueba también el saldo mensual y el límite de alquiler.
-6. **Comparar piso** añade las condiciones a la lista. Puedes cambiar el precio y añadir una segunda opción en la misma ciudad. El coste del primer año incluye doce mensualidades de alquiler y gastos más la mudanza. La fianza se trata como dinero inmovilizado, potencialmente recuperable. Los cambios de alquiler, sueldo y gastos se prueban de forma independiente.
-7. **Guardar plan** descarga un JSON sin cifrar con los importes y viviendas. Guarda el archivo en privado. Incluye el total de ayudas. No incluye su desglose, hijos, discapacidad, profesión, sueldo bruto ni ofertas de trabajo. **Imprimir / PDF** genera un informe de la vivienda activa. El navegador permite elegir el destino. Al recargar se pierde el trabajo sin guardar.
+6. **Calendario de ahorro** muestra cuándo reunirías el primer mes y las garantías, la entrada completa y la reserva. Puedes simular la pérdida de un sueldo, una subida de alquiler y los gastos adicionales de un hijo o coche.
+7. **Comparar piso** añade las condiciones a la lista. Puedes cambiar el precio y añadir una segunda opción en la misma ciudad. El coste del primer año incluye doce mensualidades de alquiler y gastos más la mudanza. La fianza se trata como dinero inmovilizado, potencialmente recuperable. Los cambios de alquiler, sueldo y gastos se prueban de forma independiente.
+8. **Guardar plan** descarga un JSON sin cifrar con los importes y viviendas. Guarda el archivo en privado. Incluye el total de ayudas. No incluye su desglose, hijos, discapacidad, profesión, sueldo bruto ni ofertas de trabajo. **Imprimir / PDF** genera un informe de la vivienda activa. El navegador permite elegir el destino. Al recargar se pierde el trabajo sin guardar.
 
 ### Ejemplo de Zaragoza
 

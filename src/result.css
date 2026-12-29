@@ -1,0 +1,220 @@
+.guide .gAnswer {
+  background: var(--bg);
+}
+.verdict {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+.verdict h2 {
+  color: var(--text);
+  align-items: flex-start;
+}
+.verdict h2 svg {
+  color: var(--accent);
+  height: 26px;
+  width: 26px;
+}
+.figure {
+  color: var(--text);
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+.figure strong {
+  display: inline-block;
+  font-size: clamp(28px, 5vw, 41px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.costBar {
+  display: flex;
+  gap: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 14px;
+  margin: 20px 0 14px;
+}
+.costKey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  font-size: 14px;
+}
+.costKey span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.costKey b {
+  margin-left: auto;
+  color: var(--text);
+}
+.costKey i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+.rentShare {
+  border-block: 1px solid var(--rule);
+  padding: 12px 0;
+  margin-top: 16px;
+  color: var(--text);
+}
+.resultOptions h2 {
+  margin-bottom: 10px;
+}
+.resultOptions > button,
+.resultOptions summary,
+.listing summary,
+.stress summary,
+.milestones summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--accent);
+  font-weight: 680;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+.resultOptions > button {
+  justify-content: flex-start;
+  width: 100%;
+}
+.resultOptions > :is(button, details) {
+  border-top: 1px solid var(--line);
+}
+.resultOptions > button:first-of-type {
+  border-top: none;
+}
+.resultOptions details[open] {
+  padding-bottom: 12px;
+}
+.resultOptions details p {
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.resultOptions small {
+  display: block;
+}
+.grants a,
+.listing a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 0;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
+.grants a svg {
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.aidMap {
+  display: block;
+  max-height: 230px;
+  width: 100%;
+  margin: auto;
+  background: var(--paper);
+  border-radius: 16px;
+}
+.aidMap path {
+  cursor: pointer;
+}
+.aidMap path:hover {
+  stroke: var(--text);
+  stroke-width: 6px;
+}
+.prefs {
+  display: flex;
+  column-gap: 18px;
+  flex-wrap: wrap;
+}
+.prefs label,
+.recommend .link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  text-align: left;
+}
+.prefs input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.recommend {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+.recommend .link {
+  margin: 0;
+}
+.recommend small {
+  display: block;
+  line-height: 1.5;
+}
+@media (max-width: 610px) {
+  .costKey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .figure strong {
+    font-size: 28px;
+  }
+  .verdict {
+    font-size: 14px;
+  }
+}
+.listing input:not(.input input),
+.listing select {
+  display: block;
+  min-height: 44px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.listing label {
+  display: block;
+  min-width: 0;
+}
+.listing,
+.listingCompare,
+.milestones,
+.moreCosts {
+  margin: 12px 0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.listingCompare,
+.listing[open],
+.moreCosts[open] {
+  padding-block: 12px;
+}
+.milestones ol {
+  padding-left: 22px;
+  line-height: 1.55;
+}
+.milestones li {
+  margin: 9px 0;
+}
+.milestones b {
+  display: block;
+}
+.moreCosts summary {
+  min-height: 44px;
+  display: list-item;
+  padding: 12px 0;
+  color: var(--accent);
+  font-weight: 680;
+  cursor: pointer;
+}

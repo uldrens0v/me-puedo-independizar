@@ -12,6 +12,8 @@ El [tutorial de primera visita](GUIA.md#primera-visita) te guía desde el destin
 
 En **Buscar vivienda** puedes consultar anuncios de alquiler o venta en la zona elegida. Los enlaces a Idealista, Fotocasa, Pisos.com, Habitaclia y yaencontre aparecen debajo del precio de referencia. [Ver la ficha en móvil](docs/portales-movil.png) · [Rutas y cobertura de los portales](docs/PORTALES.md)
 
+El [resultado](docs/portales-movil.png) muestra cuánto te queda, qué sueldo necesitarías y cuánto pagarías compartiendo. Desde ahí puedes analizar un anuncio, consultar el [mapa de ayudas](docs/ayudas.png) y buscar municipios por presupuesto, distancia al trabajo, playa o capital. En **Accesibilidad** puedes configurar la lectura y el [mapa con tramas](docs/tramas.png).
+
 ## Prueba una mudanza en Zaragoza
 
 Con **1.350 € netos** y un límite del 30 %, el alquiler máximo es de **405 €**. Imagina que pagas la mitad de un piso, tienes 500 € de gastos mensuales y quieres ahorrar otros 150 €.
@@ -122,6 +124,6 @@ flowchart LR
 
 ## Privacidad y reutilización
 
-Los cálculos se realizan en el dispositivo. Cloudflare Pages y la copia de GitHub Pages reciben las solicitudes de archivos estáticos al visitar la dirección correspondiente. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. El navegador puede guardar el tema, los códigos favoritos y el historial local del tutorial. [Cómo se reconoce una primera visita](INVESTIGACION.md#primera-visita). El JSON del plan incluye importes y ubicaciones sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
+Los cálculos se realizan en el dispositivo. Cloudflare Pages y la copia de GitHub Pages reciben las solicitudes de archivos estáticos al visitar la dirección correspondiente. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. El navegador puede guardar las opciones de lectura, el tema, los códigos favoritos y el historial local del tutorial. [Cómo se reconoce una primera visita](INVESTIGACION.md#primera-visita). El JSON del plan incluye importes, ubicaciones y enlaces de anuncios sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
 
 Proyecto de demostración sin uso comercial. Los cálculos son orientativos. Los datos y las dependencias mantienen sus propias condiciones de uso. La cartografía administrativa requiere atribución a © EuroGeographics. La extracción secundaria de alquileres no declara una licencia propia. El repositorio no concede una licencia general sobre datos de terceros.

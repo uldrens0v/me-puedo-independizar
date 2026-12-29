@@ -70,8 +70,8 @@ export function PlanFiles({
       </div>
       <small>
         El archivo JSON guarda en tu dispositivo los importes, el desglose y las
-        viviendas. Excluye la profesión y los datos fiscales. Contiene
-        información económica sin cifrar.
+        viviendas, incluidos los enlaces de anuncios. Excluye la profesión y los
+        datos fiscales. Contiene información económica sin cifrar.
       </small>
       {message && <p role="status">{message}</p>}
       {pending && (

@@ -1,0 +1,276 @@
+.app .accessDialog {
+  width: min(440px, 94vw);
+  text-align: left;
+}
+.app .accessDialog label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1.45;
+}
+.app .accessDialog input {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.app .accessDialog > .link,
+.app .accessDialog > .primary {
+  width: 100%;
+  margin: 12px 0 0;
+  min-height: 44px;
+}
+.app header .accessButton {
+  width: 32px;
+  height: 44px;
+}
+.app .accessButton svg {
+  width: 21px;
+  height: 21px;
+}
+.app :is(input, summary, button, a, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  scroll-margin-block: 86px;
+}
+.app .gFind input:focus-visible {
+  outline: none;
+}
+.app .dialog :is(button, input, select, summary, a) {
+  scroll-margin-top: 85px;
+}
+.app .dialog .modalHead button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.app .dialog .toolbar label {
+  min-height: 40px;
+  cursor: pointer;
+}
+.app .dialog .toolbar input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+}
+.app .dialog .entry > .icon {
+  min-width: 44px;
+  min-height: 44px;
+}
+[data-read~="contrast"] .app {
+  --bg: white;
+  --text: #000;
+  --sub: #161616;
+  --ink: #000;
+  --mute: #161616;
+  --accent: #003195;
+  --blue: #003195;
+  --control: #151515;
+  --line: #555;
+  --rule: #303030;
+  --frame: #525252;
+  --paper: #edf3ff;
+  --tint: #eee;
+  --canvas: white;
+}
+[data-read~="contrast"] .app.dark {
+  --bg: black;
+  --text: white;
+  --sub: white;
+  --ink: white;
+  --mute: #fff;
+  --accent: #9be0ff;
+  --blue: #9be0ff;
+  --control: white;
+  --line: #bbb;
+  --rule: #ddd;
+  --frame: #ccc;
+  --paper: #112336;
+  --tint: #262626;
+  --canvas: black;
+}
+[data-read~="still"] .app * {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+[data-read~="larger"]
+  .app
+  :is(
+    .gForm,
+    .tutorial,
+    .gGrid,
+    .dialog,
+    aside,
+    .gFilter,
+    .gFind,
+    .workChoices,
+    .gLead,
+    footer
+  )
+  :is(
+    button,
+    label,
+    input,
+    select,
+    small,
+    p,
+    summary,
+    dt,
+    dd,
+    .ledgerLine,
+    span:not(.trade),
+    .badge,
+    .costKey b
+  ),
+[data-read~="larger"]
+  .app
+  :is(
+    .tutorial,
+    .dialog,
+    aside,
+    .gForm,
+    #tourTip,
+    .verdict,
+    .gLead,
+    .gForm .gAmounts > div,
+    .gForm a,
+    .gForm .gPrimary,
+    .gMore
+  ) {
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+[data-read~="larger"]
+  .guide
+  :is(.payFields, .gJobs, .gGrid.compact, .costKey, .gAmounts),
+[data-read~="larger"]
+  .app
+  .dialog
+  :is(.moveFields, .filters, .payFields, .two, .metrics, .jobs, .moveCostKey) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-read~="larger"] .guide .gJobs button {
+  text-align: left;
+  display: flex;
+}
+[data-read~="larger"] .guide .gJobs .trade {
+  margin: 0;
+}
+[data-read~="larger"]
+  .app
+  :is(
+    .gSwitch,
+    .gFilter,
+    .actions,
+    .between,
+    .incomeActions,
+    .moveStatus,
+    .gNext
+  ) {
+  flex-wrap: wrap;
+}
+[data-read~="larger"] .app .gFilter .gFind {
+  width: 100%;
+}
+[data-read~="larger"] .app .gGrid button {
+  height: auto;
+}
+[data-read~="larger"] .app .dialog .entry .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-read~="larger"] .app :is(.row, .ledgerLine, .moveFields label) {
+  min-width: 0;
+}
+[data-read~="larger"] .app .gGrid .gCaption svg {
+  display: none;
+}
+[data-read~="larger"] .app :is(.gGrid, .gGrid.compact) .gCaption {
+  padding: 10px;
+}
+@media (max-width: 510px) {
+  .app header .brand {
+    white-space: normal;
+    line-height: 1.05;
+    min-width: 0;
+    text-align: left;
+  }
+  .app header .brand svg {
+    display: none;
+  }
+  .app .headActions {
+    gap: 0;
+    flex: none;
+  }
+  .app .headActions > button {
+    min-width: 36px;
+    height: 44px;
+  }
+  .app .headActions > .theme {
+    padding: 0;
+    border-left: none;
+  }
+  .app .gActions {
+    flex: none;
+  }
+  .app .gActions > button {
+    min-width: 40px;
+  }
+  [data-read~="larger"] .app .gGrid {
+    grid-template-columns: 1fr;
+  }
+  [data-read~="larger"] .app .gSwitch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-read~="larger"] .app .gProgress li > span,
+  [data-read~="larger"] .app .gProgress li button {
+    font-size: 13px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1180px) {
+  .app .headActions > button[aria-label="Metodología"] span {
+    display: none;
+  }
+  .app .headActions {
+    gap: 8px;
+  }
+  .app header .brand {
+    white-space: normal;
+    line-height: 1.15;
+    text-align: left;
+  }
+}
+@media (pointer: coarse) {
+  .app
+    :is(.dialog, aside, .gForm)
+    :is(button, select, summary, .toolbar label) {
+    min-height: 44px;
+  }
+  .app .dialog button.icon {
+    min-width: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .app button,
+  .app input,
+  .app select {
+    border: 1px solid ButtonText;
+  }
+  .app button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+.app .scenario {
+  margin: 10px 0 16px;
+}
+.app .listing input:focus-visible {
+  outline: 3px solid var(--accent);
+}
+[data-read~="larger"] .app .dialog a {
+  font-size: 18px;
+}

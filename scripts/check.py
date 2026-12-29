@@ -91,7 +91,7 @@ with sync_playwright() as s:
     assert float(page.get_by_label("Ingresos netos mensuales").input_value())>1927
     click("Profesión y sueldo neto")
     click("Neto mensual")
-    page.get_by_label("Neto mensual medio (€)").fill("1876.56")
+    page.get_by_label("Lo que cobras al mes (€)").fill("1876.56")
     click("Aplicar al mapa")
     expect(page.get_by_label("Ingresos netos mensuales")).to_have_value("1876.56")
     click("Restablecer")

@@ -197,7 +197,7 @@ export function Salary({ profile, plan, find, apply }: Props) {
             ))}
           </div>
           <label>
-            {gross ? "Sueldo bruto anual (€)" : "Neto mensual medio (€)"}
+            {gross ? "Sueldo bruto anual (€)" : "Lo que cobras al mes (€)"}
             <input
               type="number"
               step=".01"
