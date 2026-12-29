@@ -1,3 +1,4 @@
+import { HousingSearch } from "./PortalLinks";
 import { PlanFiles } from "./PlanFiles";
 import type { MoveState } from "./planFile";
 import { Moving, Expenses } from "./Moving";
@@ -722,7 +723,11 @@ async function start() {
       ? JSON.parse(embedded.textContent!)
       : await (await fetch("./map.json")).json();
     if (!validData(data)) throw new Error("Invalid map data");
-    root.render(<App raw={data} />);
+    root.render(
+      <HousingSearch>
+        <App raw={data} />
+      </HousingSearch>,
+    );
   } catch {
     root.render(
       <button className="primary" onClick={() => location.reload()}>

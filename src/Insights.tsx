@@ -1,3 +1,4 @@
+import { PortalLinks } from "./PortalLinks";
 import { RentalEvidence } from "./RentalEvidence";
 import {
   territorialSearch,
@@ -152,6 +153,7 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
           </>
         )}
       </div>
+      <PortalLinks key={p.id} place={p} />
       {rent !== null ? (
         <>
           <div className="metrics">

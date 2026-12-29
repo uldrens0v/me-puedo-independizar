@@ -20,7 +20,7 @@ def check_site(base):
     def verify(path):
         name = path.relative_to(root).as_posix()
         target = urljoin(base, name) if name != "index.html" else base
-        request = Request(target, headers={"User-Agent": "MePuedoIndependizar/1.7 (release verification)"})
+        request = Request(target, headers={"User-Agent": "MePuedoIndependizar/1.8 (release verification)"})
         with urlopen(request, timeout=30) as response:
             if response.geturl() != target or response.status != 200 or response.read() != path.read_bytes():
                 raise RuntimeError(f"El sitio no sirve la versión esperada de {name}")

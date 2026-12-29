@@ -1,9 +1,10 @@
-# Verificación local de ¿Me puedo independizar? 1.7
+# Verificación local de ¿Me puedo independizar? 1.8
 
 ## Resultado
 
 - Compilación con TypeScript en modo estricto y Vite. El ZIP incluye el archivo de bloqueo de dependencias.
-- 39 pruebas de Vitest superadas. Cobertura de V8 del 100 % de líneas, ramas y funciones de **src/finance.ts**, **src/payroll.ts**, **src/moving.ts** y **src/planFile.ts**. La métrica solo se refiere a esos archivos y no certifica el cumplimiento fiscal.
+- 44 pruebas de Vitest superadas. Cobertura de V8 del 100 % de líneas, ramas y funciones de **src/finance.ts**, **src/payroll.ts**, **src/moving.ts** y **src/planFile.ts**. La métrica solo se refiere a esos archivos y no certifica el cumplimiento fiscal.
+- Para los 8.132 municipios y los 52 territorios se comprueba que cada operación genera cuatro o cinco enlaces HTTPS a los dominios previstos. Se distinguen la capital y su provincia, los homónimos y los nombres con artículos. [Ejemplos y límites de la comprobación externa](docs/PORTALES.md).
 - La prueba `scripts/check-guide.py` recorre la guía sin conexión, los 52 territorios, el selector de Gran Canaria, las profesiones, las ayudas, la navegación con teclado y la transferencia del presupuesto al mapa. axe-core comprueba siete estados de la guía, incluido el tema oscuro.
 - La prueba adicional scripts/check-moving.py ejecuta el HTML con la red deshabilitada. Comprueba el reparto de la renta, gastos anuales, reserva, cambio de plazo, lista de pisos, importación de un archivo incompatible, restauración, reinicio, radio, precio y orden de la exportación CSV. También comprueba la nómina ordinaria con 14 pagas. El informe de Zaragoza se imprimió en una página A4.
 - El padrón de 2024 y GISCO coinciden en los 8.132 códigos municipales. Se comprobó la búsqueda por código de cada municipio y de los 52 territorios, además de las sumas de población por territorio.
@@ -28,4 +29,4 @@ El script scripts/benchmark.py permite repetir el ensayo en la edición actual. 
 
 ## Límites
 
-No se ha probado Safari, Firefox, un dispositivo físico ni un despliegue público. No se ha ejecutado el servicio remoto de GitHub Actions. El precio de referencia proviene de una extracción secundaria sin licencia explícita en el repositorio consultado. Antes de redistribuir, comprueba los permisos aplicables al CSV y a la cartografía. La procedencia y las huellas SHA-256 se incluyen en public/coverage.json.
+Las pruebas locales de navegador se han ejecutado en Chromium. Quedan fuera Safari, Firefox y dispositivos físicos. El precio de referencia proviene de una extracción secundaria sin licencia explícita en el repositorio consultado. Antes de redistribuir, comprueba los permisos aplicables al CSV y a la cartografía. La procedencia y las huellas SHA-256 se incluyen en public/coverage.json.

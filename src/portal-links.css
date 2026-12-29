@@ -1,0 +1,162 @@
+.portalPanel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  background: var(--bg);
+  padding: 18px 20px 10px;
+  margin: 18px 0;
+  text-align: left;
+  container-type: inline-size;
+}
+.gForm .portalPanel {
+  padding: 20px 26px 12px;
+  border-radius: 20px;
+  border-color: var(--frame);
+}
+.portalTitle {
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -0.55px;
+  gap: 8px;
+}
+.portalTitle svg {
+  width: 21px;
+  height: 21px;
+  color: var(--accent);
+  flex: none;
+}
+.portalChoice {
+  display: flex;
+  background: var(--tint);
+  padding: 4px;
+  border-radius: 11px;
+  gap: 4px;
+}
+.portalChoice button {
+  font-size: 14px;
+  font-weight: 660;
+  flex: 1;
+  padding: 8px 13px;
+  border-radius: 8px;
+  min-height: 39px;
+}
+.portalChoice button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.portalPlace,
+.portalSites,
+.portalPanel small,
+.portalBroad {
+  grid-column: 1/-1;
+}
+.portalPlace {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.portalSites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.portalSites a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  gap: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  min-height: 46px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 710;
+  text-decoration: none;
+  background: var(--bg);
+}
+.portalSites a:hover,
+.portalSites a:focus-visible {
+  border-color: var(--accent);
+  background: var(--paper);
+  color: var(--accent);
+}
+.portalSites svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  stroke-width: 2;
+}
+.portalPanel .portalBroad {
+  color: var(--accent);
+  font-size: 14px;
+  min-height: 42px;
+  justify-self: start;
+  margin-top: -10px;
+  text-align: left;
+}
+.portalPanel .portalBroad:hover {
+  text-decoration: underline;
+}
+.portalPanel small,
+.guide .portalPanel small {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 470;
+  line-height: 1.45;
+}
+.portalPanel:has(small:last-child) {
+  padding-bottom: 18px;
+}
+.portalSites a:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+@container (min-width:500px) {
+  .portalSites:has(a:nth-child(5)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .portalSites:has(a:nth-child(5)) a {
+    grid-column: span 2;
+  }
+  .portalSites:has(a:nth-child(5)) a:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@container (max-width:440px) {
+  .portalTitle,
+  .portalChoice {
+    grid-column: 1/-1;
+  }
+  .portalSites {
+    gap: 7px;
+  }
+  .portalSites a {
+    font-size: 14px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .portalSites svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@container (max-width:247px) {
+  .portalSites {
+    grid-template-columns: 1fr;
+  }
+  .portalChoice button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .portalPanel,
+  .gForm .portalPanel {
+    padding: 17px 15px 9px;
+    border-radius: 15px;
+  }
+}

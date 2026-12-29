@@ -10,6 +10,8 @@ Calcula cuánto puedes pagar de alquiler en España, compara municipios y estima
 
 La guía te permite elegir un municipio o una provincia, consultar [las profesiones y sus sueldos](docs/trabajo-movil.png) y ajustar gastos, ayudas e ingresos antes de ver el resultado. Con **Ir al mapa** puedes abrir directamente el [explorador de alquileres](preview.png).
 
+En **Pisos y casas** puedes consultar anuncios de alquiler o venta en la zona elegida. Los enlaces a Idealista, Fotocasa, Pisos.com, Habitaclia y yaencontre aparecen debajo del precio de referencia. [Ver la ficha en móvil](docs/portales-movil.png) · [Rutas y cobertura de los portales](docs/PORTALES.md)
+
 ## Prueba una mudanza en Zaragoza
 
 Con **1.350 € netos** y un límite del 30 %, el alquiler máximo es de **405 €**. Imagina que pagas la mitad de un piso, tienes 500 € de gastos mensuales y quieres ahorrar otros 150 €.
@@ -68,7 +70,7 @@ Abre la URL que imprime Vite. El repositorio incluye los datos procesados. Para 
 
 | Comando | Resultado |
 | --- | --- |
-| `npm test` | Pruebas unitarias de presupuesto, nómina, territorio, mudanza y archivos |
+| `npm test` | Pruebas unitarias de presupuesto, nómina, territorio, portales, mudanza y archivos |
 | `npm run coverage` | Cobertura de los cuatro módulos de cálculo e importación con umbral del 90 % de líneas |
 | `npm run build` | Comprobación de tipos y web estática en `dist/` con rutas relativas |
 | `npm run offline` | Web estática y HTML autónomo con datos y fuentes integrados |
@@ -112,6 +114,7 @@ flowchart LR
 | [territory.ts](src/territory.ts) y [Atlas.tsx](src/Atlas.tsx) | Búsqueda por alias, cobertura y representación de polígonos |
 | [moving.ts](src/moving.ts) y [planFile.ts](src/planFile.ts) | Entrada, gastos, ahorro, escenarios y validación de planes |
 | [data.py](scripts/data.py) y [map.mjs](scripts/map.mjs) | Descargas verificadas, cruce de fuentes y simplificación geométrica |
+| [PortalLinks.tsx](src/PortalLinks.tsx) y [portals.ts](src/portals.ts) | Búsqueda de anuncios por municipio o provincia y tipo de operación |
 | [offline.py](scripts/offline.py) | Empaquetado de la versión sin conexión |
 
 ## Privacidad y reutilización

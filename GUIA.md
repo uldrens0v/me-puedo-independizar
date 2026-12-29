@@ -11,6 +11,12 @@ Abre **MePuedoIndependizar.html** en el navegador. Si has descargado el ZIP, ext
 
 Puedes volver a pasos anteriores con **Atrás** o con los pasos completados. **Ir al mapa** permite omitir la guía. Antes del resultado, esta opción descarta los cambios de la guía. En la pantalla del resultado ya aplica los cambios. Desde el mapa pulsa el nombre de la aplicación para volver a la guía. Los datos personales no se conservan al recargar la página.
 
+## Ver anuncios en la zona
+
+Debajo del precio de referencia, en **Pisos y casas**, elige **Alquilar** o **Comprar**. Pulsa el nombre del portal para ver sus anuncios en otra pestaña. Si no encuentras ofertas, pulsa **Buscar en toda la provincia**. Puedes volver al municipio sin perder tus datos.
+
+El presupuesto sigue siendo de alquiler. La aplicación solo incluye en el enlace la zona y el tipo de búsqueda. Necesitas conexión para abrir anuncios externos. Comprueba que el portal mantiene la localidad seleccionada, ya que las direcciones pueden cambiar.
+
 ## Plan de mudanza
 
 Pulsa **Plan de mudanza** en el presupuesto o **Planificar mudanza** en la ficha de cualquier zona. En móvil, abre el presupuesto desde el botón que muestra el alquiler máximo. Para probar un caso ya preparado, ve al final del plan, pulsa **Abrir plan**, elige **Ejemplo-Zaragoza.json** y revisa los importes antes de pulsar **Restaurar plan**.

@@ -1,3 +1,4 @@
+import { PortalLinks } from "./PortalLinks";
 import {
   useLayoutEffect,
   useMemo,
@@ -869,6 +870,7 @@ export function Guide({
                 Comprueba el precio de los anuncios actuales.
               </small>
             </section>
+            <PortalLinks key={place.id} place={place} />
             <Block title="Balance mensual" icon={Wallet}>
               <dl>
                 <div>

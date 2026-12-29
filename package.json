@@ -1,6 +1,6 @@
 {
   "name": "me-puedo-independizar",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "¿Me puedo independizar? · Mapa de accesibilidad del alquiler en España",
   "scripts": {
     "test": "vitest run",
