@@ -1,6 +1,7 @@
 import type { Place } from "./finance";
 import zones from "./portalZones.json";
 
+type Site = "idealista" | "fotocasa" | "pisos" | "habitaclia" | "yaencontre";
 export type Operation = "alquiler" | "compra";
 type Zone = {
   idealista: string;
@@ -50,29 +51,34 @@ export function housingLinks(
   const sale = operation === "compra";
   const action = sale ? "venta" : "alquiler";
   const verb = sale ? "comprar" : "alquiler";
-  const links: { name: string; href: string }[] = [];
+  const links: { id: Site; name: string; href: string }[] = [];
   if (zone.idealista)
     links.push({
+      id: "idealista",
       name: "Idealista",
       href: `https://www.idealista.com/${action}-viviendas/${zone.idealista}/`,
     });
   if (zone.fotocasa)
     links.push({
+      id: "fotocasa",
       name: "Fotocasa",
       href: `https://www.fotocasa.es/es/${verb}/viviendas/${zone.fotocasa}/todas-las-zonas/l`,
     });
   if (zone.pisos)
     links.push({
+      id: "pisos",
       name: "Pisos.com",
       href: `https://www.pisos.com/${action}/pisos-${zone.pisos}/`,
     });
   if (zone.fotocasa)
     links.push({
+      id: "habitaclia",
       name: "Habitaclia",
       href: `https://www.habitaclia.com/${verb}/viviendas/${province.fotocasa}/${town ? zone.fotocasa + "/" : ""}s`,
     });
   if (zone.yaencontre)
     links.push({
+      id: "yaencontre",
       name: "yaencontre",
       href: `https://www.yaencontre.com/${action}/pisos/${zone.yaencontre}`,
     });

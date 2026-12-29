@@ -105,15 +105,8 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
         </div>
         <Favorite p={p} ids={ids} toggle={toggle} />
       </div>
-      {p.proxy && (
-        <p className="provenance">
-          <strong>Sin precio municipal para este cálculo.</strong> Usamos la
-          referencia de {p.province}. Puedes introducir el importe de un
-          anuncio.
-        </p>
-      )}
       <div className="summary">
-        <div className="between">
+        <div className="between" aria-live="polite">
           <strong>
             {rent ? euro(rent) : "Sin precio"}{" "}
             <small>{rent ? "/ mes" : ""}</small>
@@ -156,18 +149,9 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
               <b>{euro(b.needed(rent))}</b>
             </div>
           </div>
-          {!province && !p.proxy && p.m2 && (
-            <p className="sample">
-              {euro(p.m2!)} / m² · {fmt(p.contracts!)} contratos en la
-              referencia de 2024
-            </p>
-          )}
         </>
       ) : (
-        <p>
-          No hay precio para este cálculo. Puedes probar un anuncio real o
-          explorar otras localidades cercanas.
-        </p>
+        <p>Puedes introducir el precio de un anuncio.</p>
       )}
       <button className="moveFromPlace" onClick={() => ctx.openMoving(p)}>
         <KeyRound /> Planificar mudanza <ChevronRight />
@@ -281,18 +265,8 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
           ? "Municipios más poblados con datos"
           : "Alternativas dentro de tu presupuesto"}
       </h3>
-      {!province && (
-        <small>
-          Hasta 100 km en línea recta entre centros municipales aproximados. No
-          representa una ruta.
-        </small>
-      )}
-      {!options.length && (
-        <p>
-          No hay otras localidades con precios dentro de ese radio y
-          presupuesto.
-        </p>
-      )}
+      {!province && <small>Hasta 100 km en línea recta.</small>}
+      {!options.length && <p>Sin alternativas en ese radio y presupuesto.</p>}
       {options.map(({ t, km }) => (
         <button key={t.id} className="alternative" onClick={() => select(t)}>
           <span>

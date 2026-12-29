@@ -20,31 +20,25 @@ export function RentalEvidence({
   const deposit = p.deposit25 ?? p.deposit;
   return (
     <>
-      {deposit && (
-        <div className="rentSource">
-          <b>Fianzas de alquiler · INCASÒL {p.deposit25 ? 2025 : 2024}</b>
-          <p>
-            {deposit.value
-              ? `Media de ${euro(deposit.value)} al mes`
-              : `Tramo publicado sin media exacta. ${deposit.band} al mes`}{" "}
-            · {fmt(deposit.count)} viviendas.
-          </p>
-          <small>
-            {p.reference?.kind === "deposit"
-              ? "Usamos esta media anual para calcular el presupuesto."
-              : "Dato complementario de contratos con fianza. La superficie y el tipo de vivienda pueden variar."}
-          </small>
-        </div>
-      )}
+      {deposit &&
+        p.reference?.kind !== "deposit" &&
+        !(p.reference?.kind === "offer" && p.deposit25?.value && !p.proxy) && (
+          <div className="rentSource">
+            <b>Fianzas de alquiler · INCASÒL {p.deposit25 ? 2025 : 2024}</b>
+            <p>
+              {deposit.value
+                ? `Media de ${euro(deposit.value)} al mes`
+                : `Tramo publicado sin media exacta. ${deposit.band} al mes`}{" "}
+              · {fmt(deposit.count)} viviendas.
+            </p>
+          </div>
+        )}
       {sample?.value != null && (
         <section className="rentSource">
           <b>Alquileres cercanos · {euro(sample.value)} al mes</b>
           <p>
-            Mediana de los {sample.rows.length} municipios más próximos con
-            estimaciones con base SERPAVI en la misma provincia, hasta 30 km en
-            línea recta
-            {size ? " para " + size + " m²" : ""}. Es una orientación para la
-            zona.
+            Mediana de {sample.rows.length} municipios a 30 km o menos
+            {size ? " para " + size + " m²" : ""}.
           </p>
           <strong>
             {sample.value > b.max

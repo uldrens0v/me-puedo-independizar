@@ -22,64 +22,57 @@ export function RentNote({
         : "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/" +
           ref.path +
           "/historico/";
+  const label = origin(place);
+  const fixedOffer = ref.kind === "offer" && !place.proxy;
   return (
     <div className="rentNote">
+      {place.proxy && (
+        <small className="provenance">
+          Sin precio municipal. Usamos {place.province}.
+        </small>
+      )}
       <small>
-        {origin(place)}
-        {ref.kind === "offer" && (
-          <>
-            {" "}
-            · {euro(ref.unit)}/m² × {ref.area} m²
-          </>
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label + " · Ver fuente en otra pestaña"}
+          >
+            {label}
+          </a>
+        ) : (
+          label
         )}
+        {ref.kind === "offer" && <> · {euro(ref.unit)}/m²</>}
         {ref.kind === "projection" && (
-          <>
-            {" "}
-            · {euro(ref.base)} en 2024{size ? " para " + size + " m²" : ""}.
-            Aplicamos la variación de los anuncios de {place.province} (
-            {ref.change > 0 ? "+" : ""}
-            {fmt(ref.change)} %). Falta un precio local comparable de 2025.
-          </>
+          <span>
+            Base 2024{size ? " para " + size + " m²" : ""} de {euro(ref.base)} ·{" "}
+            {place.province} {ref.change > 0 ? "+" : ""}
+            {fmt(ref.change)} %
+          </span>
         )}
         {ref.kind === "deposit" && (
-          <> · {fmt(place.deposit25!.count)} viviendas con fianza.</>
+          <> · {fmt(place.deposit25!.count)} contratos</>
         )}
-        {ref.kind === "historical" && <> · Sin referencia de 2025.</>}
-        {place.proxy && (
-          <>
-            {" "}
-            · Usamos la provincia de {place.province} por falta de datos
-            locales.
-          </>
-        )}
-        {ref.kind === "offer" && !place.proxy && place.deposit25?.value && (
-          <>
-            {" "}
-            · Media de contratos de 2025 en {place.name} de{" "}
-            {euro(place.deposit25.value)}/mes.
-          </>
-        )}
-        {url && (
-          <>
-            {" "}
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Ver fuente en otra pestaña"
-            >
-              Ver fuente
-            </a>
-          </>
+        {fixedOffer && place.deposit25?.value && (
+          <span>
+            Contratos de 2025 · {euro(place.deposit25.value)}/mes de media
+          </span>
         )}
       </small>
       {(ref.kind === "offer" || !!place.m2 || size > 0) && (
         <label>
-          Superficie del mapa
-          <select value={size} onChange={(e) => resize(Number(e.target.value))}>
+          Superficie
+          <select
+            aria-label="Superficie del mapa"
+            value={size}
+            onChange={(e) => resize(Number(e.target.value))}
+          >
             <option value="0">
-              {ref.kind === "offer" && !place.proxy
-                ? standardArea + " m² · por defecto"
+              {fixedOffer ||
+              (place.proxy && !place.deposit25?.value && !place.incasol)
+                ? standardArea + " m² · auto"
                 : "Automática"}
             </option>
             {Array.from({ length: 25 }, (_, i) => 30 + i * 5).map((n) => (

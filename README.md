@@ -10,7 +10,7 @@ Calcula cuánto puedes pagar de alquiler en España, compara municipios y estima
 
 La guía te permite elegir un municipio o una provincia, consultar [las profesiones y sus sueldos](docs/trabajo-movil.png) y ajustar gastos, ayudas e ingresos antes de ver el resultado. Con **Ir al mapa** puedes abrir directamente el [explorador de alquileres](preview.png).
 
-En **Pisos y casas** puedes consultar anuncios de alquiler o venta en la zona elegida. Los enlaces a Idealista, Fotocasa, Pisos.com, Habitaclia y yaencontre aparecen debajo del precio de referencia. [Ver la ficha en móvil](docs/portales-movil.png) · [Rutas y cobertura de los portales](docs/PORTALES.md)
+En **Buscar vivienda** puedes consultar anuncios de alquiler o venta en la zona elegida. Los enlaces a Idealista, Fotocasa, Pisos.com, Habitaclia y yaencontre aparecen debajo del precio de referencia. [Ver la ficha en móvil](docs/portales-movil.png) · [Rutas y cobertura de los portales](docs/PORTALES.md)
 
 ## Prueba una mudanza en Zaragoza
 

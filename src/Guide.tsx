@@ -202,10 +202,7 @@ function AidCalculator({
           />
         ))}
       </div>
-      <small>
-        Al aplicar la suma se sustituye el total de ayudas anterior. No se
-        comprueba si cumples los requisitos.
-      </small>
+      <small>La suma sustituirá el total anterior.</small>
       {total > 999999 ? (
         <p role="alert">La suma supera el límite de 999.999 € al mes.</p>
       ) : (
@@ -564,17 +561,11 @@ export function Guide({
     result: `Tu presupuesto en ${place?.name}`,
   };
   const subtitle = {
-    destinations:
-      "Elige una zona para calcular cuánto podrías pagar de alquiler.",
-    towns: island
-      ? "Elige un municipio de la isla."
-      : "Elige un municipio o usa la referencia de toda la zona.",
-    work: "Elige una profesión para ver su sueldo bruto medio en España. Podrás ajustarlo después.",
-    pay: job
-      ? "Usa la referencia de tu profesión o escribe el importe de tu nómina."
-      : "Elige el tipo de sueldo. Si solo recibes ayudas, pon 0 en neto mensual.",
-    family:
-      "Estas preguntas son opcionales. Puedes dejar los valores de ejemplo y ajustarlos después.",
+    destinations: "",
+    towns: "Elige un municipio",
+    work: "Sueldos brutos anuales en España",
+    pay: job ? "" : "Sin sueldo, indica 0 en neto mensual.",
+    family: "Datos opcionales",
     result: place
       ? territory(place) + (place.id.length === 5 ? " · " + place.province : "")
       : "",
@@ -649,7 +640,7 @@ export function Guide({
         <h1 tabIndex={-1} ref={head}>
           {titles[stage]}
         </h1>
-        <p className="gLead">{subtitle[stage]}</p>
+        {subtitle[stage] && <p className="gLead">{subtitle[stage]}</p>}
         {index === 0 && (
           <>
             <FinderField
@@ -731,9 +722,8 @@ export function Guide({
               </small>
               {gross && (
                 <p>
-                  Estimación de nómina de 2026 para el régimen general en
-                  territorio común. Si tributas en Navarra o País Vasco, o
-                  tienes un régimen especial, usa tu neto real.
+                  Nómina estimada de 2026. Si tributas en Navarra, País Vasco o
+                  un régimen especial, usa tu neto real.
                 </p>
               )}
               {p[p.mode] && !valid && (
@@ -768,20 +758,10 @@ export function Guide({
           >
             {gross && (
               <Block title="Familia y discapacidad" icon={Users}>
-                <p>
-                  Estos datos afectan a la retención de IRPF. Si prefieres
-                  omitirlos, deja los valores iniciales.
-                </p>
                 <FamilyFields p={p} patch={patch} />
               </Block>
             )}
             <Block title="Ingresos y ayudas al mes" icon={HeartHandshake}>
-              {!gross && (
-                <p>
-                  Con el sueldo neto ya indicado, no necesitamos datos de hijos
-                  ni discapacidad para calcular impuestos.
-                </p>
-              )}
               <div className="payFields">
                 <Amount
                   label="Segundo ingreso neto (€)"
@@ -796,11 +776,7 @@ export function Guide({
                   onChange={(benefits) => update({ ...draft, benefits })}
                 />
               </div>
-              <small>
-                Suma solo ayudas que ya cobras y que no estén incluidas en tus
-                ingresos, como el ingreso mínimo vital, el complemento de ayuda
-                para la infancia o una ayuda al alquiler.
-              </small>
+              <small>Incluye solo las ayudas que cobras aparte.</small>
               <AidCalculator
                 amounts={aid}
                 edit={editAid}
@@ -825,9 +801,7 @@ export function Guide({
                 value={p.extra}
                 onChange={(extra) => patch({ extra })}
               />
-              <small>
-                Incluye aquí solo los gastos que no hayas contado arriba.
-              </small>
+              <small>Evita contar gastos dos veces.</small>
             </Block>
             <div className="gNext">
               <span role="status">
@@ -842,12 +816,14 @@ export function Guide({
         {stage === "result" && place && (
           <div className="gForm">
             <section className="gAnswer">
-              <h2>
+              <h2 aria-live="polite">
                 {rent == null
-                  ? "Falta una referencia de alquiler"
-                  : b.level(rent) === 0
-                    ? "El alquiler encaja en tu presupuesto"
-                    : "El alquiler supera tu límite"}
+                  ? "Sin precio de alquiler"
+                  : rent === b.max
+                    ? "Justo en tu límite"
+                    : rent < b.max
+                      ? `${euro(b.max - rent)} de margen al mes`
+                      : `${euro(rent - b.max)} por encima de tu límite`}
               </h2>
               <div className="gAmounts" aria-live="polite">
                 <div>
@@ -858,16 +834,6 @@ export function Guide({
                   <strong>{rent == null ? "Sin datos" : euro(rent)}</strong>
                 </div>
               </div>
-              {rent != null && (
-                <p>
-                  {rent > b.max
-                    ? `Supera tu máximo en ${euro(rent - b.max)} al mes.`
-                    : `Queda un margen de ${euro(b.max - rent)} hasta tu límite.`}{" "}
-                  {b.income > 0 && (
-                    <>El alquiler supone el {b.effort(rent)} de los ingresos.</>
-                  )}
-                </p>
-              )}
               <RentNote place={place} size={size} resize={resize} />
             </section>
             <PortalLinks key={place.id} place={place} />
@@ -903,7 +869,7 @@ export function Guide({
                 {rent != null && (
                   <>
                     <div>
-                      <dt>Alquiler</dt>
+                      <dt>Alquiler{b.income > 0 && " · " + b.effort(rent)}</dt>
                       <dd>−{euro(rent)}</dd>
                     </div>
                     <div>
@@ -913,10 +879,6 @@ export function Guide({
                   </>
                 )}
               </dl>
-              <small>
-                El máximo es el menor entre el {draft.limit} % de tus ingresos y
-                lo que queda tras gastos y ahorro, con un mínimo de 0 €.
-              </small>
               {pay && (
                 <small>
                   IRPF estimado del {pay.rate.toLocaleString("es-ES")} %.{" "}
@@ -945,7 +907,7 @@ export function Guide({
         )}
         <footer>
           <ShieldCheck aria-hidden="true" />
-          Tus respuestas se procesan solo en este dispositivo.
+          Tus datos se quedan en este dispositivo.
         </footer>
       </main>
     </div>

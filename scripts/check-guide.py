@@ -17,6 +17,16 @@ def audit(name, widths=(1440, 320, 390)):
     for width in widths:
         page.set_viewport_size(dict(width=width, height=920))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, width)
+        if name == "resultado":
+            assert page.locator(".portalSites").evaluate("""async list => {
+                const links = [...list.querySelectorAll("a")];
+                await Promise.all(links.map(a => a.querySelector("img").decode()));
+                const boxes = links.map(a => a.getBoundingClientRect());
+                return boxes.length === 5 && boxes.every((b,i) =>
+                    Math.abs(b.width - list.getBoundingClientRect().width) <= 1 &&
+                    b.height >= 44 && (!i || b.top >= boxes[i-1].bottom)) &&
+                    new Set(links.map(a => getComputedStyle(a).backgroundColor)).size === 5;
+            }"""), width
         if width != 320:
             page.screenshot(path=cache / f"guide-{name}-{width}.png", full_page=True)
     if os.getenv("AXE"):
@@ -91,6 +101,16 @@ with sync_playwright() as s:
     expect(sites.nth(3)).to_have_attribute("href", "https://www.habitaclia.com/comprar/viviendas/madrid-provincia/s")
     expect(sites.last).to_have_attribute("href", "https://www.yaencontre.com/venta/pisos/madrid-provincia")
     audit("resultado")
+    page.get_by_role("button", name="Comprar", exact=True).focus()
+    for idx, brand in enumerate(["Idealista", "Fotocasa", "Pisos.com", "Habitaclia", "yaencontre"]):
+        page.keyboard.press("Tab")
+        expect(sites.nth(idx)).to_be_focused()
+        expect(sites.nth(idx)).to_have_accessible_name(f"{brand} · ver viviendas en venta en la provincia de Madrid (nueva pestaña)")
+        assert sites.nth(idx).evaluate("a => getComputedStyle(a).outlineStyle !== 'none'")
+    page.emulate_media(forced_colors="active")
+    expect(page.locator(".portalPlain:visible")).to_have_count(5)
+    expect(sites.first.locator("img")).not_to_be_visible()
+    page.emulate_media(forced_colors="none")
     click("Atrás")
     expect(page.get_by_label("Hijos a cargo")).to_have_value("1")
     click("Ver resultado")

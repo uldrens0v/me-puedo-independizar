@@ -6,17 +6,18 @@
   border: 1px solid var(--rule);
   border-radius: 15px;
   background: var(--bg);
-  padding: 18px 20px 10px;
+  padding: 16px 18px;
   margin: 18px 0;
   text-align: left;
   container-type: inline-size;
 }
 .gForm .portalPanel {
-  padding: 20px 26px 12px;
+  padding: 20px 24px;
   border-radius: 20px;
   border-color: var(--frame);
 }
-.portalTitle {
+.portalPanel .portalTitle {
+  margin: 0;
   display: flex;
   align-items: center;
   font-size: 19px;
@@ -43,7 +44,7 @@
   flex: 1;
   padding: 8px 13px;
   border-radius: 8px;
-  min-height: 39px;
+  min-height: 44px;
 }
 .portalChoice button[aria-pressed="true"] {
   background: var(--accent);
@@ -62,101 +63,139 @@
 }
 .portalSites {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
 }
 .portalSites a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
-  gap: 8px;
-  border: 1px solid var(--rule);
-  border-radius: 11px;
-  min-height: 46px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 710;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  width: 100%;
+  min-height: 58px;
   text-decoration: none;
-  background: var(--bg);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--label, white);
+  background: var(--brand);
 }
-.portalSites a:hover,
-.portalSites a:focus-visible {
-  border-color: var(--accent);
-  background: var(--paper);
-  color: var(--accent);
+.portalSites a[data-portal="idealista"] {
+  --brand: #e1f56e;
+  --label: #151709;
+  --logo: 116px;
+}
+.portalSites a[data-portal="fotocasa"] {
+  --brand: #0e0d70;
+  --logo: 122px;
+}
+.portalSites a[data-portal="pisos"] {
+  --brand: #006db6;
+  --logo: 124px;
+}
+.portalSites a[data-portal="habitaclia"] {
+  --brand: #ff892e;
+  --label: #231000;
+  --logo: 116px;
+}
+.portalSites a[data-portal="yaencontre"] {
+  --brand: #d00051;
+  --logo: 145px;
+}
+.portalSites img {
+  display: block;
+  width: var(--logo);
+  max-width: 76%;
+  height: auto;
+  margin-right: auto;
+}
+.portalSites a[data-portal="yaencontre"] img {
+  filter: brightness(0) invert(1);
+}
+.portalSites .portalPlain {
+  display: none;
 }
 .portalSites svg {
-  width: 18px;
-  height: 18px;
-  color: var(--accent);
+  flex: none;
+  width: 21px;
+  height: 21px;
   stroke-width: 2;
 }
+.portalSites a:hover {
+  box-shadow: inset 0 0 0 2px var(--label, white);
+}
+.portalSites a:hover .portalCTA {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portalPanel :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg);
+}
 .portalPanel .portalBroad {
-  color: var(--accent);
-  font-size: 14px;
-  min-height: 42px;
   justify-self: start;
-  margin-top: -10px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--accent);
+  min-height: 44px;
+  margin: -5px 0 -7px;
   text-align: left;
 }
-.portalPanel .portalBroad:hover {
+.portalBroad:hover {
   text-decoration: underline;
 }
 .portalPanel small,
 .guide .portalPanel small {
   margin: 0;
-  font-size: 13px;
-  font-weight: 470;
-  line-height: 1.45;
 }
-.portalPanel:has(small:last-child) {
-  padding-bottom: 18px;
-}
-.portalSites a:last-child:nth-child(odd) {
-  grid-column: 1/-1;
-}
-@container (min-width:500px) {
-  .portalSites:has(a:nth-child(5)) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .portalSites:has(a:nth-child(5)) a {
-    grid-column: span 2;
-  }
-  .portalSites:has(a:nth-child(5)) a:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-}
-@container (max-width:440px) {
+@container (max-width:445px) {
   .portalTitle,
   .portalChoice {
     grid-column: 1/-1;
   }
-  .portalSites {
-    gap: 7px;
-  }
-  .portalSites a {
-    font-size: 14px;
-    padding: 0 10px;
-    gap: 4px;
-  }
-  .portalSites svg {
-    width: 16px;
-    height: 16px;
-  }
 }
-@container (max-width:247px) {
-  .portalSites {
-    grid-template-columns: 1fr;
+@container (max-width:355px) {
+  .portalSites a {
+    min-height: 54px;
+    padding: 8px 15px;
+  }
+  .portalCTA {
+    display: none;
   }
   .portalChoice button {
-    padding-inline: 5px;
+    padding-inline: 6px;
   }
 }
 @media (max-width: 600px) {
   .portalPanel,
   .gForm .portalPanel {
-    padding: 17px 15px 9px;
+    padding: 15px;
     border-radius: 15px;
+    gap: 11px;
+  }
+}
+@media (forced-colors: active), print {
+  .portalSites img {
+    display: none;
+  }
+  .portalSites .portalPlain {
+    display: block;
+    margin-right: auto;
+  }
+  .portalSites a {
+    border: 1px solid currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .portalChoice button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+    text-decoration: underline;
+  }
+  .portalPanel :is(a, button):focus-visible {
+    outline: 3px dashed Highlight;
+    outline-offset: 3px;
   }
 }

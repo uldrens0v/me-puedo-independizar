@@ -38,7 +38,7 @@ El gráfico permite ver cómo cambia el número de municipios asequibles al ajus
 
 **¿Cómo decidirías si un alquiler encaja?** Explica los dos límites con un ejemplo. Si cobras 1.800 €, el 30 % permite 540 €. Con gastos de 1.200 € y un ahorro objetivo de 200 €, solo quedan 400 €. El presupuesto efectivo es el menor.
 
-**¿Cómo evitas conclusiones engañosas?** Busca Usansolo por el código 48916 y muestra cómo se identifica la referencia de Bizkaia. Explica la diferencia entre una referencia municipal y la mediana provincial sin ponderar. Al comparar dos ciudades, sustituye una referencia de 2024 por el precio de un anuncio.
+**¿Cómo evitas conclusiones engañosas?** Busca Usansolo por el código 48916 y muestra cómo se identifica la referencia de Bizkaia. Explica la diferencia entre una referencia municipal y la oferta provincial. Al comparar dos ciudades, sustituye una referencia de 2025 por el precio de un anuncio.
 
 **¿Cómo escalaste la interfaz?** Muestra el componente de mapa. Describe la separación entre geometría estable y atributos de color variables. Explica cómo se midió el cambio y por qué las mediciones de un navegador local no garantizan el rendimiento de cualquier dispositivo.
 

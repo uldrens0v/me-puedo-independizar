@@ -210,8 +210,8 @@ export function Salary({ profile, plan, find, apply }: Props) {
           </label>
           <small>
             {gross
-              ? "Incluye todas las pagas. Puedes sustituir la referencia por tu sueldo."
-              : "Divide el neto anual entre 12, incluidas las extras. No se descuentan impuestos de nuevo."}
+              ? "Incluye las pagas extra."
+              : "Neto anual dividido entre 12, incluidas las extras."}
           </small>
           {p[p.mode] && !valid && (
             <p role="alert">Revisa el importe y la base de cotización.</p>
@@ -430,10 +430,6 @@ export function Salary({ profile, plan, find, apply }: Props) {
             {place ? "Aplicar y abrir ficha" : "Aplicar al mapa"}
             <ArrowRight />
           </button>
-          <small>
-            La profesión y los datos personales solo se usan en esta sesión. El
-            mapa recibe el neto seleccionado y los gastos adicionales.
-          </small>
           <details className="payOptions">
             <summary>Fuentes y límites del cálculo</summary>
             <p>

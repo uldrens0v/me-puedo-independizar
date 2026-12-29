@@ -869,3 +869,10 @@
     margin-top: 18px;
   }
 }
+
+.guide h1:not(:has(+ .gLead)) {
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+.guide .gAnswer h2 {
+  overflow-wrap: anywhere;
+}

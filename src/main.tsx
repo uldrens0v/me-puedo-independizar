@@ -710,16 +710,6 @@ function App({ raw }: { raw: Data }) {
               </p>
             </>
           )}
-          {page !== "Profesión y sueldo neto" &&
-            page !== "Plan de mudanza" &&
-            page !== "Desglosar gastos" && (
-              <small>
-                Alquileres y estimaciones · 2025 ·{" "}
-                {size
-                  ? "Estimación para " + size + " m²"
-                  : "Superficie de oferta de 70 m²"}
-              </small>
-            )}
         </Modal>
       )}
     </div>

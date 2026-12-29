@@ -2,7 +2,14 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { ArrowUpRight, House } from "lucide-react";
 import type { Place } from "./finance";
 import { housingLinks, type Operation } from "./portals";
+import idealista from "./brands/idealista.svg?inline";
+import fotocasa from "./brands/fotocasa.svg?inline";
+import pisos from "./brands/pisos.svg?inline";
+import habitaclia from "./brands/habitaclia.svg?inline";
+import yaencontre from "./brands/yaencontre.svg?inline";
 import "./portal-links.css";
+
+const logos = { idealista, fotocasa, pisos, habitaclia, yaencontre };
 
 const SearchOperation = createContext<
   [Operation, (type: Operation) => void] | null
@@ -22,14 +29,15 @@ export function PortalLinks({ place }: { place: Place }) {
   const name = town && broader ? place.province : place.name;
   const area = (provincial ? "la provincia de " : "") + name;
   const links = housingLinks(place, operation, provincial);
-  const label = operation === "alquiler" ? "Alquiler" : "Venta";
+  const action =
+    operation === "alquiler" ? "Ver alquileres" : "Ver viviendas en venta";
   if (!links.length) return null;
   return (
     <section className="portalPanel" aria-label="Buscar vivienda">
-      <div className="portalTitle">
+      <h2 className="portalTitle">
         <House aria-hidden="true" />
-        Pisos y casas
-      </div>
+        Buscar vivienda
+      </h2>
       <div className="portalChoice" role="group" aria-label="Tipo de operación">
         {(["alquiler", "compra"] as const).map((type) => (
           <button
@@ -43,28 +51,30 @@ export function PortalLinks({ place }: { place: Place }) {
         ))}
       </div>
       <div className="portalPlace" role="status">
-        {label} en {provincial && "la provincia de "}
+        {provincial ? "En la provincia de " : "En "}
         <strong>{name}</strong>
       </div>
       <div className="portalSites">
-        {links.map(({ name: brand, href }) => (
+        {links.map(({ id, name: brand, href }) => (
           <a
-            key={brand}
+            key={id}
+            data-portal={id}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             referrerPolicy="no-referrer"
-            aria-label={`Ver en ${brand} · ${operation} en ${area} (nueva pestaña)`}
+            aria-label={`${brand} · ${action.toLowerCase()} en ${area} (nueva pestaña)`}
           >
-            {brand}
+            <img src={logos[id]} alt={brand} />
+            <span className="portalPlain">{brand}</span>
+            <span className="portalCTA">{action}</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         ))}
       </div>
-      <small>
-        {operation === "compra" && "El presupuesto se calcula para alquiler. "}
-        Los anuncios se abren en otra pestaña.
-      </small>
+      {operation === "compra" && (
+        <small>El presupuesto sigue siendo de alquiler.</small>
+      )}
       {town && (
         <button
           type="button"

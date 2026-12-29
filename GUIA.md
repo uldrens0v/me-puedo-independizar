@@ -13,7 +13,7 @@ Puedes volver a pasos anteriores con **Atrás** o con los pasos completados. **I
 
 ## Ver anuncios en la zona
 
-Debajo del precio de referencia, en **Pisos y casas**, elige **Alquilar** o **Comprar**. Pulsa el nombre del portal para ver sus anuncios en otra pestaña. Si no encuentras ofertas, pulsa **Buscar en toda la provincia**. Puedes volver al municipio sin perder tus datos.
+Debajo del precio de referencia, en **Buscar vivienda**, elige **Alquilar** o **Comprar**. Pulsa el nombre del portal para ver sus anuncios en otra pestaña. Si no encuentras ofertas, pulsa **Buscar en toda la provincia**. Puedes volver al municipio sin perder tus datos.
 
 El presupuesto sigue siendo de alquiler. La aplicación solo incluye en el enlace la zona y el tipo de búsqueda. Necesitas conexión para abrir anuncios externos. Comprueba que el portal mantiene la localidad seleccionada, ya que las direcciones pueden cambiar.
 
