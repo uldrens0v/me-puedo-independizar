@@ -730,10 +730,15 @@ i {
   align-items: center;
   gap: 12px;
   bottom: 97px;
-  padding: 12px;
+  padding: 3px 8px;
   max-width: 72%;
 }
+.pin button {
+  min-height: 40px;
+  padding: 0 4px;
+}
 .pin button + button {
+  min-width: 40px;
   border-left: 1px solid var(--line);
   padding-left: 10px;
 }
@@ -893,6 +898,8 @@ i {
     left: 12px;
     right: 12px;
     top: 12px;
+    bottom: 0;
+    align-content: flex-start;
     gap: 9px;
     flex-wrap: wrap;
   }
@@ -907,7 +914,8 @@ i {
   .sizeTag {
     position: absolute;
     left: 0;
-    top: calc(100dvh - 124px - 151px);
+    bottom: 101px;
+    max-width: calc(100% - 155px);
     height: 38px;
     padding: 0 9px;
     font-size: 12px;
@@ -983,7 +991,7 @@ i {
     font-size: 10px;
   }
   .sizeTag {
-    max-width: 130px;
+    max-width: min(130px, calc(100% - 142px));
     font-size: 11px;
     gap: 4px;
   }

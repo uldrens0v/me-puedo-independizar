@@ -8,7 +8,7 @@ Calcula cuánto puedes pagar de alquiler en España, compara municipios y estima
 
 ![Tablero ilustrado para elegir dónde vivir](docs/inicio.png)
 
-La guía te permite elegir un municipio o una provincia, consultar [las profesiones y sus sueldos](docs/trabajo-movil.png) y ajustar gastos, ayudas e ingresos antes de ver el resultado. Con **Ir al mapa** puedes abrir directamente el [explorador de alquileres](preview.png).
+El [tutorial de primera visita](GUIA.md#primera-visita) te guía desde el destino hasta los anuncios y el plan de mudanza. Puedes usar [la referencia de la zona](docs/alquiler-movil.png) o introducir un alquiler concreto, elegir entre [195 profesiones](docs/trabajo-movil.png), introducir tu sueldo o continuar sin trabajo. Con **Ir al mapa** puedes abrir directamente el [explorador de alquileres](preview.png).
 
 En **Buscar vivienda** puedes consultar anuncios de alquiler o venta en la zona elegida. Los enlaces a Idealista, Fotocasa, Pisos.com, Habitaclia y yaencontre aparecen debajo del precio de referencia. [Ver la ficha en móvil](docs/portales-movil.png) · [Rutas y cobertura de los portales](docs/PORTALES.md)
 
@@ -122,6 +122,6 @@ flowchart LR
 
 ## Privacidad y reutilización
 
-Los cálculos se realizan en el dispositivo. Cloudflare Pages y la copia de GitHub Pages reciben las solicitudes de archivos estáticos al visitar la dirección correspondiente. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. Solo se intenta guardar el tema y los códigos favoritos en el navegador. El JSON del plan incluye importes y ubicaciones sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
+Los cálculos se realizan en el dispositivo. Cloudflare Pages y la copia de GitHub Pages reciben las solicitudes de archivos estáticos al visitar la dirección correspondiente. El perfil fiscal, los salarios y los anuncios escritos en el formulario se mantienen en memoria. El navegador puede guardar el tema, los códigos favoritos y el historial local del tutorial. [Cómo se reconoce una primera visita](INVESTIGACION.md#primera-visita). El JSON del plan incluye importes y ubicaciones sin cifrar. Revisa también los informes y las capturas antes de compartirlos.
 
 Proyecto de demostración sin uso comercial. Los cálculos son orientativos. Los datos y las dependencias mantienen sus propias condiciones de uso. La cartografía administrativa requiere atribución a © EuroGeographics. La extracción secundaria de alquileres no declara una licencia propia. El repositorio no concede una licencia general sobre datos de terceros.

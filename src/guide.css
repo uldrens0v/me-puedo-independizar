@@ -876,3 +876,79 @@
 .guide .gAnswer h2 {
   overflow-wrap: anywhere;
 }
+.guide .tourStart {
+  margin: -12px auto 12px;
+  min-height: 44px;
+  color: var(--blue);
+}
+.guide .rentEdit {
+  color: var(--blue);
+  margin: 8px 0 -8px;
+  min-height: 44px;
+}
+.guide .tourStart:hover,
+.guide .rentEdit:hover {
+  text-decoration: underline;
+}
+.workChoices {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px auto;
+}
+.guide .workChoices .gManual {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  padding-inline: 16px;
+}
+.rentChoice .gSwitch {
+  margin-top: 0;
+}
+.gNext.rentNext {
+  justify-content: flex-end;
+}
+.rentChoice .gSwitch button {
+  padding: 8px;
+}
+.guide h1:has(+ .tutorial) {
+  margin-bottom: 0;
+}
+.guide .tutorial + :is(.portalPanel, .gBlock, .gAnswer) {
+  border-color: var(--accent);
+}
+@media (max-width: 760px) {
+  .guide .gProgress .gBack {
+    left: -6px;
+    width: 36px;
+  }
+  .guide .gProgress:has(.gBack) ol {
+    margin-left: 28px;
+  }
+  .guide .gProgress li {
+    min-width: 0;
+  }
+  .workChoices {
+    gap: 8px;
+  }
+  .guide .workChoices .gManual {
+    width: 100%;
+    border-radius: 13px;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .guide .gProgress li:not(:last-child)::after {
+    width: 22px;
+  }
+  .guide .gProgress ol {
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .guide .gProgress li > span,
+  .guide .gProgress li button {
+    font-size: 10px;
+    letter-spacing: -0.3px;
+  }
+}

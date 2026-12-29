@@ -1,3 +1,5 @@
+import { firstVisit, visitKey } from "./visit";
+import { MapTour, tourPages } from "./Tutorial";
 import { currentRents } from "./rents";
 import { HousingSearch } from "./PortalLinks";
 import { PlanFiles } from "./PlanFiles";
@@ -95,7 +97,10 @@ function readSaved() {
     return [];
   }
 }
-function App({ raw }: { raw: Data }) {
+function App({ raw, first }: { raw: Data; first: boolean }) {
+  const [tutorial, setTutorial] = useState(first);
+  const [tourStep, setTourStep] = useState<number | null>(null);
+  const [originalSize, setOriginalSize] = useState(0);
   const [guided, setGuided] = useState(true);
   const [move, setMove] = useState<MoveState>(emptyMove);
   const [spending, setSpending] = useState<Spending | null>(null);
@@ -145,11 +150,30 @@ function App({ raw }: { raw: Data }) {
   const page = history.at(-1) ?? "Explorar",
     chosen = get[detail.at(-1) ?? ""];
   function go(p: Page = "Explorar") {
+    setTourStep(null);
     navigate(p === "Explorar" ? [] : [p]);
     show([]);
     setDirectories([]);
     showPanel(false);
   }
+  function advance(step: number) {
+    const target = tourPages[step];
+    go(target?.[0]);
+    if (target) setTourStep(step);
+  }
+  useEffect(() => {
+    if (tourStep !== null && (page !== tourPages[tourStep][0] || panel))
+      setTourStep(null);
+  }, [page, panel, tourStep]);
+  const tour =
+    tourStep !== null && page === tourPages[tourStep][0] && !panel ? (
+      <MapTour
+        key={tourStep}
+        step={tourStep}
+        advance={advance}
+        exit={() => setTourStep(null)}
+      />
+    ) : null;
   function select(t: Place) {
     show([...detail, t.id]);
     navigate([...history, "Detalle"]);
@@ -240,14 +264,23 @@ function App({ raw }: { raw: Data }) {
         size={size}
         dark={dark}
         toggleTheme={toggleTheme}
-        leave={() => setGuided(false)}
-        apply={(p, budget, place, details) => {
+        hasHome={move.home !== emptyHome}
+        tutorial={tutorial}
+        setTutorial={setTutorial}
+        leave={() => {
+          resize(originalSize);
+          setTutorial(false);
+          setGuided(false);
+        }}
+        apply={(p, budget, place, details, price, replaceHome) => {
           setProfile(p);
           if (budget.expenses !== plan.expenses) setSpending(null);
           update(budget);
           mark(place.id);
-          if (!move.home.code && !move.home.price)
-            setMove({ ...move, home: { ...emptyHome, code: place.id } });
+          if (replaceHome)
+            setMove({ ...move, home: { ...emptyHome, code: place.id, price } });
+          if (tutorial && !details) advance(0);
+          setTutorial(false);
           setGuided(false);
           if (details) select(place);
         }}
@@ -270,6 +303,7 @@ function App({ raw }: { raw: Data }) {
           onClick={() => {
             go();
             expand(false);
+            setOriginalSize(size);
             setGuided(true);
           }}
         >
@@ -321,6 +355,7 @@ function App({ raw }: { raw: Data }) {
           </button>
         </div>
       </header>
+      {page === "Explorar" && tour}
       <main>
         <BudgetPanel
           plan={plan}
@@ -409,6 +444,7 @@ function App({ raw }: { raw: Data }) {
                   : ""
           }
         >
+          {tour}
           {!local && (
             <p role="status">
               No se puede guardar en este navegador. La lista solo durará esta
@@ -701,9 +737,11 @@ function App({ raw }: { raw: Data }) {
               </p>
               <h3>Tu privacidad</h3>
               <p>
-                Los cálculos se hacen en este dispositivo. Solo se intenta
-                guardar el tema y los códigos de municipios que marques como
-                favoritos. Los informes PDF, los archivos de plan y los PNG
+                El navegador recuerda el tema, los favoritos y si has visto el
+                tutorial. En Cloudflare consulta la IP pública en este mismo
+                dominio y guarda hasta doce códigos locales para reconocer las
+                redes recientes. La app no guarda la IP en claro ni envía tus
+                cálculos. Los informes PDF, los archivos de plan y los PNG
                 pueden revelar información sobre tu presupuesto. El CSV contiene
                 únicamente datos geográficos y de alquiler del conjunto
                 filtrado.
@@ -720,13 +758,15 @@ root.render(<p role="status">Cargando el mapa…</p>);
 async function start() {
   try {
     const embedded = document.getElementById("snapshot");
+    const network = visitKey();
     const data: Data = embedded
       ? JSON.parse(embedded.textContent!)
       : await (await fetch("./map.json")).json();
     if (!validData(data)) throw new Error("Invalid map data");
+    const first = firstVisit(await network);
     root.render(
       <HousingSearch>
-        <App raw={data} />
+        <App raw={data} first={first} />
       </HousingSearch>,
     );
   } catch {

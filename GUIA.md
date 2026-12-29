@@ -4,12 +4,17 @@ Abre **MePuedoIndependizar.html** en el navegador. Si has descargado el ZIP, ext
 
 ## Primera visita
 
-1. **Destino**. Selecciona una provincia para ver sus municipios o usar la referencia provincial. Gran Canaria abre los 21 municipios de la isla. El buscador admite nombres y códigos INE. Si hay varias coincidencias, elige la tarjeta que corresponda.
-2. **Trabajo**. Filtra por sector o profesión. Revisa si la referencia es del puesto o del grupo salarial. Cambia la cifra por tu bruto anual o tu neto mensual. Si solo recibes prestaciones, indica 0 como sueldo neto.
-3. **Hogar**. Los datos de hijos y discapacidad son opcionales y solo afectan a la estimación desde el bruto. Revisa los gastos de ejemplo y tu objetivo de ahorro. Introduce el total de ayudas ya concedidas o pulsa **Sumar varias ayudas** y luego **Usar suma** para sustituir ese importe. Introduce el complemento de infancia por separado únicamente si no lo has incluido en el ingreso mínimo vital. La guía no determina si tienes derecho a prestaciones.
-4. **Resultado**. Compara el alquiler de referencia con tu límite y revisa el saldo después del ahorro. Una referencia provincial puede diferir del precio real del municipio. Pulsa **Aplicar al mapa** para explorar con tu presupuesto o **Ver ficha** para estudiar el destino.
+El tutorial acompaña el cálculo con indicaciones breves. **Saltar tutorial** oculta los consejos y conserva lo que has escrito. **Ver tutorial** vuelve a mostrarlos en la pantalla de destino.
 
-Puedes volver a pasos anteriores con **Atrás** o con los pasos completados. **Ir al mapa** permite omitir la guía. Antes del resultado, esta opción descarta los cambios de la guía. En la pantalla del resultado ya aplica los cambios. Desde el mapa pulsa el nombre de la aplicación para volver a la guía. Los datos personales no se conservan al recargar la página.
+1. **Destino**. Busca un municipio por nombre o código INE, o pulsa una provincia para ver sus municipios. También puedes usar la provincia completa. Gran Canaria abre los 21 municipios de la isla.
+2. **Alquiler**. Usa el precio de la zona y ajusta la superficie cuando haya datos por m². Si ya conoces el importe mensual, pulsa **Mi alquiler**. Sin referencia puedes continuar para conocer tu límite.
+3. **Trabajo**. Elige una profesión, escribe tu sueldo directamente o pulsa **No tengo trabajo**. Esta última opción cuenta 0 € de sueldo y te lleva a las ayudas.
+4. **Hogar**. Revisa los gastos de ejemplo y tu objetivo de ahorro. Los hijos y la discapacidad afectan a la estimación desde el bruto. Introduce el total de ayudas que recibes o pulsa **Sumar varias ayudas** y luego **Usar suma** para sustituir ese importe. Incluye el paro aquí si lo cobras. Evita contar dos veces el complemento de infancia.
+5. **Resultado**. Compara tu alquiler con el límite. **Cambiar alquiler** te permite probar otro importe sin repetir la guía. Pulsa **Ver anuncios**, **Revisar el balance** y **Explorar el mapa** para seguir el tutorial por el ranking, la comparación de zonas, las ofertas de trabajo, los guardados y el plan de mudanza.
+
+**Atrás** y los pasos completados permiten volver. **Ir al mapa** descarta los cambios antes del resultado. En el resultado aplica el presupuesto y lleva el precio elegido al plan de mudanza. Si ya estabas probando otra vivienda, puedes elegir si sustituirla. El mapa siempre compara los precios de cada zona.
+
+Desde el mapa pulsa el nombre de la aplicación para volver al inicio. Al recargar se reinician los ingresos y gastos. En Cloudflare el tutorial aparece la primera vez que el navegador reconoce una IP pública nueva. Recuerda las últimas doce mediante códigos locales. En la copia sin conexión y en GitHub Pages se recuerda la visita por navegador. Si borras o bloqueas el almacenamiento, el tutorial puede volver a aparecer.
 
 ## Ver anuncios en la zona
 

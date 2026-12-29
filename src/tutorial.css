@@ -1,0 +1,106 @@
+.tutorial {
+  max-width: 650px;
+  margin: 16px auto;
+  padding: 8px 18px 16px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 14px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.45;
+  scroll-margin-top: 16px;
+}
+.tutorial:focus {
+  outline: none;
+}
+.tourHeading,
+.tourHeading b,
+.tourNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tourHeading {
+  justify-content: space-between;
+}
+.tourHeading b {
+  color: var(--accent);
+}
+.tourHeading svg {
+  width: 20px;
+  height: 20px;
+}
+.tourHeading button {
+  font-size: 14px;
+  min-height: 40px;
+  color: var(--sub);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tourNav {
+  margin-top: 12px;
+}
+.tourNav button {
+  border-radius: 24px;
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--bg);
+  color: var(--accent);
+}
+.tourNav button:last-child {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 10px 18px;
+  font-weight: 700;
+}
+.tourNav button:hover {
+  text-decoration: underline;
+}
+.dialog .tutorial {
+  scroll-margin-top: 86px;
+}
+.app:has(> .tutorial) {
+  display: flex;
+  flex-direction: column;
+}
+.app > .tutorial {
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 10px auto;
+  flex: none;
+}
+.app:has(> .tutorial) > main {
+  flex: 1;
+  min-height: 440px;
+  height: auto;
+}
+.app:has(> .tutorial) > header {
+  flex: none;
+}
+@media (min-width: 760px) {
+  .app > .tutorial {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 20px;
+  }
+  .app > .tutorial .tourNav {
+    grid-area: 1/2/3;
+  }
+}
+@media (max-width: 850px) {
+  .app:has(> .tutorial) {
+    margin-bottom: 64px;
+    height: calc(100dvh - 64px);
+  }
+}
+@media (max-width: 480px) {
+  .tutorial {
+    font-size: 14px;
+    padding: 4px 12px 12px;
+  }
+  .tourHeading button {
+    font-size: 13px;
+  }
+}

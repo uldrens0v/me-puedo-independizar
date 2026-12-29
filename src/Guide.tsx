@@ -1,3 +1,4 @@
+import { Tutorial } from "./Tutorial";
 import { RentNote } from "./RentNote";
 import { PortalLinks } from "./PortalLinks";
 import {
@@ -20,6 +21,8 @@ import {
   Search,
   X,
   Pencil,
+  Compass,
+  BriefcaseBusiness,
   ShieldCheck,
   Wallet,
   HeartHandshake,
@@ -65,15 +68,18 @@ const popular = [
   "pescadero",
   "administrativo",
 ].map((id) => jobsList.find((j) => j.id === id)!);
-const steps = ["Destino", "Trabajo", "Hogar", "Resultado"];
-type Stage = "destinations" | "towns" | "work" | "pay" | "family" | "result";
+const steps = ["Destino", "Alquiler", "Trabajo", "Hogar", "Resultado"];
+const starts = ["destinations", "rent", "work", "family", "result"] as const;
+type Stage =
+  "destinations" | "towns" | "rent" | "work" | "pay" | "family" | "result";
 const order = {
   destinations: 0,
   towns: 0,
-  work: 1,
-  pay: 1,
-  family: 2,
-  result: 3,
+  rent: 1,
+  work: 2,
+  pay: 2,
+  family: 3,
+  result: 4,
 };
 type Props = {
   data: Data;
@@ -83,11 +89,16 @@ type Props = {
   dark: boolean;
   toggleTheme: () => void;
   leave: () => void;
+  tutorial: boolean;
+  hasHome: boolean;
+  setTutorial: (enabled: boolean) => void;
   apply: (
     p: PayProfile,
     budget: Plan,
     place: Place,
     showDetails: boolean,
+    price: number | null,
+    replaceHome: boolean,
   ) => void;
   size: number;
   resize: (area: number) => void;
@@ -253,11 +264,24 @@ export function Guide({
   dark,
   toggleTheme,
   leave,
+  tutorial,
+  hasHome,
+  setTutorial,
   apply,
   size,
   resize,
 }: Props) {
   const [stage, setStage] = useState<Stage>("destinations");
+  const [replaceHome, setReplaceHome] = useState(!hasHome);
+  const [editing, setEditing] = useState<{
+    price: string;
+    custom: boolean;
+    size: number;
+  } | null>(null);
+  const [custom, setCustom] = useState(false);
+  const [price, setPrice] = useState("");
+  const [unemployed, setUnemployed] = useState(false);
+  const [tip, setTip] = useState(0);
   const [region, setRegion] = useState("");
   const [placeId, select] = useState<string>();
   const place = placeId
@@ -332,33 +356,48 @@ export function Guide({
     firstNew.current = -1;
   }, [count]);
   function change(next: Stage) {
+    setTip(0);
+    setEditing(
+      stage === "result" && next === "rent" ? { price, custom, size } : null,
+    );
     setStage(next);
     search("");
     limit(12);
   }
   function choose(t: Place) {
+    if (t.id !== placeId) {
+      setPrice("");
+      setCustom(t.rent == null);
+    }
     select(t.id);
     board(local);
-    change("work");
+    change("rent");
   }
   function browse(id: string) {
     setRegion(id);
     change("towns");
   }
   function back() {
-    change(
-      stage === "result"
-        ? "family"
-        : stage === "family"
-          ? "pay"
-          : stage === "pay"
-            ? "work"
-            : stage === "work" && fromBoard
-              ? "towns"
-              : "destinations",
-    );
+    if (editing) {
+      setPrice(editing.price);
+      setCustom(editing.custom);
+      resize(editing.size);
+      change("result");
+      return;
+    }
+    const previous: Record<Stage, Stage> = {
+      destinations: "destinations",
+      towns: "destinations",
+      rent: fromBoard ? "towns" : "destinations",
+      work: "rent",
+      pay: "work",
+      family: unemployed ? "work" : "pay",
+      result: "family",
+    };
+    change(previous[stage]);
   }
   function pick(j?: (typeof jobsList)[number]) {
+    setUnemployed(false);
     if (j && p.job !== j.id)
       patch({ mode: "gross", gross: String(j.ref), net: "", job: j.id });
     if (!j && p.job) patch({ job: "", gross: "", net: "", mode: "net" });
@@ -500,10 +539,23 @@ export function Guide({
             ))}
           </select>
         </div>
-        <button className="gManual" onClick={() => pick()}>
-          <Pencil />
-          Introducir mi sueldo sin elegir profesión
-        </button>
+        <div className="workChoices">
+          <button className="gManual" onClick={() => pick()}>
+            <Pencil />
+            Introducir mi sueldo sin elegir profesión
+          </button>
+          <button
+            className="gManual"
+            onClick={() => {
+              patch({ job: "", mode: "net", gross: "", net: "0" });
+              setUnemployed(true);
+              change("family");
+            }}
+          >
+            <BriefcaseBusiness />
+            No tengo trabajo
+          </button>
+        </div>
         <div role="status" className="gStatus">
           {(sector || q) &&
             (jobs.length
@@ -555,6 +607,7 @@ export function Guide({
       </>
     ),
     towns: areaName,
+    rent: "¿Cuánto pagarías de alquiler?",
     work: "¿En qué trabajas?",
     pay: "¿Cuánto cobras?",
     family: "¿Cómo es tu hogar?",
@@ -563,6 +616,7 @@ export function Guide({
   const subtitle = {
     destinations: "",
     towns: "Elige un municipio",
+    rent: place && territory(place) + " · " + place.name,
     work: "Sueldos brutos anuales en España",
     pay: job ? "" : "Sin sueldo, indica 0 en neto mensual.",
     family: "Datos opcionales",
@@ -570,7 +624,74 @@ export function Guide({
       ? territory(place) + (place.id.length === 5 ? " · " + place.province : "")
       : "",
   };
-  const rent = place?.rent;
+  const ownRent = custom ? money(Number(price)) : null;
+  const rent = ownRent ?? place?.rent;
+  const tips: Record<Stage, string> = {
+    destinations:
+      "Busca tu municipio o elige una provincia en el tablero. Después podrás probar un alquiler y ver anuncios en esa zona.",
+    towns: island
+      ? "Elige un municipio de la isla para consultar su alquiler."
+      : "Elige un municipio o consulta el precio de toda la zona.",
+    rent:
+      place?.rent == null
+        ? "Puedes escribir el precio de un anuncio o seguir sin precio para calcular tu límite."
+        : "Usa el precio de la zona o escribe lo que pagarías al mes por el piso que has visto.",
+    work: "Elige una profesión para usar la media, escribe tu sueldo o continúa sin trabajo.",
+    pay: "Si conoces tu nómina, pulsa «Neto mensual». Con el bruto anual calcularemos cuánto te queda después de impuestos.",
+    family: unemployed
+      ? "Contamos 0 € de sueldo. Añade el paro u otras ayudas si las recibes y revisa los gastos de ejemplo."
+      : "Revisa los gastos y el ahorro de ejemplo. Añade solo los ingresos y ayudas que recibes cada mes.",
+    result:
+      "Reservamos hasta el " +
+      budget.limit +
+      " % de tus ingresos para el alquiler, siempre que puedas cubrir los gastos y el ahorro.",
+  };
+  function finish(details: boolean) {
+    if (place) apply(p, budget, place, details, ownRent, replaceHome);
+  }
+  function coach(at: number) {
+    if (!tutorial || at !== tip) return null;
+    const final = stage === "result";
+    return (
+      <Tutorial
+        key={stage + at}
+        exit={() => {
+          setTutorial(false);
+          setTip(0);
+          head.current?.focus();
+        }}
+        focus={at > 0}
+        back={
+          at > 0
+            ? () => {
+                setTip(at - 1);
+                if (at === 1) head.current?.focus();
+              }
+            : undefined
+        }
+        next={
+          final
+            ? {
+                label: [
+                  "Ver anuncios",
+                  "Revisar el balance",
+                  "Explorar el mapa",
+                ][at],
+                action: () => (at === 2 ? finish(false) : setTip(at + 1)),
+              }
+            : undefined
+        }
+      >
+        {at === 0
+          ? tips[stage]
+          : at === 1
+            ? "Elige alquilar o comprar. Cada portal abre los anuncios de la zona en otra pestaña."
+            : rent == null
+              ? "Cuando tengas el precio de un anuncio, vuelve a Alquiler para ver tu saldo."
+              : "El saldo es lo que te queda después de pagar el alquiler, cubrir los gastos y apartar el ahorro."}
+      </Tutorial>
+    );
+  }
   return (
     <div className={"app guide" + (dark ? " dark" : "")}>
       <header>
@@ -584,11 +705,7 @@ export function Guide({
           </button>
           <button
             className="gExit"
-            onClick={
-              stage === "result" && place
-                ? () => apply(p, budget, place, false)
-                : leave
-            }
+            onClick={stage === "result" && place ? () => finish(false) : leave}
             aria-label="Ir al mapa"
             title={
               stage === "result"
@@ -617,11 +734,7 @@ export function Guide({
                 className={i <= index ? "reached" : ""}
               >
                 {i < index ? (
-                  <button
-                    onClick={() =>
-                      change((["destinations", "work", "family"] as const)[i])
-                    }
-                  >
+                  <button onClick={() => change(starts[i])}>
                     <i>
                       <Check />
                     </i>
@@ -637,10 +750,27 @@ export function Guide({
             ))}
           </ol>
         </div>
-        <h1 tabIndex={-1} ref={head}>
+        <h1
+          tabIndex={-1}
+          ref={head}
+          aria-describedby={tutorial && !tip ? "tourTip" : undefined}
+        >
           {titles[stage]}
         </h1>
         {subtitle[stage] && <p className="gLead">{subtitle[stage]}</p>}
+        {!tutorial && stage === "destinations" && (
+          <button
+            className="tourStart"
+            onClick={() => {
+              setTutorial(true);
+              head.current?.focus();
+            }}
+          >
+            <Compass />
+            Ver tutorial
+          </button>
+        )}
+        {coach(0)}
         {index === 0 && (
           <>
             <FinderField
@@ -658,6 +788,76 @@ export function Guide({
             />
             {options()}
           </>
+        )}
+        {stage === "rent" && place && (
+          <form
+            className="gForm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!custom || (ownRent && ownRent > 0 && ownRent <= 999999))
+                change(editing ? "result" : "work");
+            }}
+          >
+            <section className="gBlock rentChoice">
+              <div
+                className="gSwitch"
+                role="group"
+                aria-label="Alquiler mensual"
+              >
+                <button
+                  type="button"
+                  aria-pressed={!custom}
+                  onClick={() => setCustom(false)}
+                >
+                  {place.rent == null ? "Sin precio" : "Precio de la zona"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={custom}
+                  onClick={() => setCustom(true)}
+                >
+                  Mi alquiler
+                </button>
+              </div>
+              {custom ? (
+                <>
+                  <label>
+                    Alquiler mensual (€)
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="0.01"
+                      max="999999"
+                      step=".01"
+                      required
+                      placeholder="Ej. 750"
+                      value={price}
+                      onChange={(e) => setPrice(e.target.value)}
+                    />
+                  </label>
+                  {place.rent != null && (
+                    <small>
+                      Referencia de la zona · {euro(place.rent)}/mes
+                    </small>
+                  )}
+                </>
+              ) : (
+                <>
+                  <h2 aria-live="polite">
+                    {place.rent == null
+                      ? "Sin referencia en esta zona"
+                      : euro(place.rent) + " al mes"}
+                  </h2>
+                  <RentNote place={place} size={size} resize={resize} />
+                </>
+              )}
+            </section>
+            <div className="gNext rentNext">
+              <button className="gPrimary">
+                {editing ? "Actualizar resultado" : "Continuar"} <ArrowRight />
+              </button>
+            </div>
+          </form>
         )}
         {stage === "work" && jobBoard()}
         {stage === "pay" && (
@@ -830,13 +1030,38 @@ export function Guide({
                   Tu alquiler máximo<strong>{euro(b.max)}</strong>
                 </div>
                 <div>
-                  Alquiler de referencia
+                  {custom ? "Tu alquiler" : "Alquiler de referencia"}
                   <strong>{rent == null ? "Sin datos" : euro(rent)}</strong>
                 </div>
               </div>
-              <RentNote place={place} size={size} resize={resize} />
+              {custom ? (
+                <small>
+                  {place.rent != null && (
+                    <>Referencia de la zona · {euro(place.rent)}/mes. </>
+                  )}
+                  El mapa muestra precios de zona.
+                </small>
+              ) : (
+                <RentNote place={place} size={size} resize={resize} />
+              )}
+              {hasHome && (
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={replaceHome}
+                    onChange={(e) => setReplaceHome(e.target.checked)}
+                  />{" "}
+                  Sustituir la vivienda actual del plan de mudanza
+                </label>
+              )}
+              <button className="rentEdit" onClick={() => change("rent")}>
+                <Pencil />
+                Cambiar alquiler
+              </button>
             </section>
+            {coach(1)}
             <PortalLinks key={place.id} place={place} />
+            {coach(2)}
             <Block title="Balance mensual" icon={Wallet}>
               <dl>
                 <div>
@@ -889,17 +1114,11 @@ export function Guide({
               )}
             </Block>
             <div className="gNext">
-              <button
-                className="gMore"
-                onClick={() => apply(p, budget, place, true)}
-              >
+              <button className="gMore" onClick={() => finish(true)}>
                 <MapPin />
                 Ver ficha
               </button>
-              <button
-                className="gPrimary"
-                onClick={() => apply(p, budget, place, false)}
-              >
+              <button className="gPrimary" onClick={() => finish(false)}>
                 Aplicar al mapa <ArrowRight />
               </button>
             </div>

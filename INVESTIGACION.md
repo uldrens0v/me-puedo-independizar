@@ -58,4 +58,10 @@ Reproducción con Node 24 mediante `node scripts/validate-rents.mjs`. Los import
 
 ### Privacidad y publicación
 
-Los datos personales solo se usan en memoria. Al recargar se borran el perfil y las simulaciones. El tema y los favoritos pueden persistir en el almacenamiento local. Los enlaces a las fuentes se abren a petición del usuario. Antes de publicar el proyecto o sus bases de datos hay que revisar las condiciones de reutilización de cada fuente, especialmente la extracción secundaria de alquileres, la cartografía y los agregados de empleo.
+Los importes y los datos fiscales se usan en memoria. Al recargar se borran el perfil y las simulaciones. El tema y los favoritos pueden persistir en el almacenamiento local. Los enlaces a las fuentes se abren a petición del usuario. Antes de publicar el proyecto o sus bases de datos hay que revisar las condiciones de reutilización de cada fuente, especialmente la extracción secundaria de alquileres, la cartografía y los agregados de empleo.
+
+## Primera visita
+
+En el dominio de producción de Cloudflare Pages, [visit.ts](src/visit.ts) consulta `/cdn-cgi/trace` en el mismo origen, sin credenciales ni caché y con un límite de 1,2 segundos. La IP pública que devuelve Cloudflare se procesa en el navegador. Se calcula un resumen SHA-256 con un valor aleatorio propio de ese navegador y se conservan 16 bytes por referencia. El navegador guarda ese valor aleatorio y hasta doce referencias recientes en `viveaqui.tutorial.salt` y `viveaqui.tutorial`. Son identificadores seudónimos locales. La aplicación no conserva la dirección en claro ni mantiene un registro de visitas en el servidor.
+
+Se considera primera visita cada combinación nueva de navegador e IP pública. Una red móvil, una VPN o una IP dinámica pueden volver a activar el tutorial. Otros navegadores que comparten IP también tienen su propia primera visita. Si falla la consulta, en GitHub Pages o al abrir la copia portátil, se utiliza la marca local de visita. Si el almacenamiento está bloqueado, se puede seguir usando la aplicación y saltar los consejos. Borrar los datos del sitio elimina también esas preferencias.
