@@ -1,5 +1,9 @@
 {
   "sources": {
+    "incasol25": [
+      "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.csv?any=2025&periode=gener-desembre&$limit=2000&$order=codi_territorial",
+      "09d530d6c427f25980c097cc9de8bc85cd2b7509f869e14c062a9ba19d1505e3"
+    ],
     "incasol": [
       "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.csv?any=2024&periode=gener-desembre&$limit=2000&$order=codi_territorial",
       "c0231e58f32c17db934881663d334a132cdb2fa063048772cf4ae9c44ca01b9c"
@@ -74,5 +78,23 @@
   "depositPrices": 554,
   "additionalPrices": 81,
   "additionalBands": 276,
-  "priced": 2636
+  "priced": 2636,
+  "rents2025": {
+    "report": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/2025/",
+    "historicalPages": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/{ruta}/historico/",
+    "snapshot": "scripts/oferta-2025.csv",
+    "sha256LF": "70c1dfb8d6eced4e580dc81b99f5e42599f23baca42684edde3fce892b2ca1b5",
+    "provincialOffers": 51,
+    "municipalOffers": 276,
+    "depositRecords": 844,
+    "depositPrices": 547,
+    "both": 26,
+    "municipalSources": 797,
+    "projected": 1863,
+    "historicalOnly": [
+      "51001"
+    ],
+    "localTotal": 2661,
+    "localWithSize": 2555
+  }
 }

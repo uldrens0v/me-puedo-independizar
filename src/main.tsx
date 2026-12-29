@@ -1,3 +1,4 @@
+import { currentRents } from "./rents";
 import { HousingSearch } from "./PortalLinks";
 import { PlanFiles } from "./PlanFiles";
 import type { MoveState } from "./planFile";
@@ -31,7 +32,6 @@ import {
   type Data,
   type Place,
   initial,
-  estimate,
   calculate,
   validData,
   fmt,
@@ -120,8 +120,12 @@ function App({ raw }: { raw: Data }) {
   const [local, setLocal] = useState(true),
     [compared, setCompared] = useState<string[]>([]);
   const [filters, updateFilters] = useState(defaults);
+  function resize(value: number) {
+    setSize(value);
+    setArea(value || 70);
+  }
   const data = useMemo(
-    () => withCoverage(estimate(raw, size), allAreas),
+    () => withCoverage(currentRents(raw, size), allAreas),
     [raw, size, allAreas],
   );
   const { towns, provinces } = data;
@@ -200,6 +204,7 @@ function App({ raw }: { raw: Data }) {
     towns,
     b,
     size,
+    resize,
     select,
     locate,
     ids,
@@ -228,6 +233,7 @@ function App({ raw }: { raw: Data }) {
     return (
       <Guide
         data={data}
+        resize={resize}
         find={find}
         profile={profile}
         plan={plan}
@@ -546,7 +552,8 @@ function App({ raw }: { raw: Data }) {
                 <span>
                   Alquiler de referencia
                   <small>
-                    Importe mensual publicado para los pisos de cada municipio.
+                    Oferta para 70 m² cuando existe. En otras zonas usamos
+                    contratos o estimaciones identificadas en la ficha.
                   </small>
                 </span>
               </button>
@@ -567,9 +574,9 @@ function App({ raw }: { raw: Data }) {
                   unit="m²"
                 />
                 <p>
-                  Se multiplica el precio municipal por metro cuadrado por la
-                  superficie elegida. Es una aproximación que no tiene en cuenta
-                  el barrio ni el estado de la vivienda.
+                  Usamos la oferta de diciembre de 2025 o una estimación con el
+                  precio por m² de 2024 y la variación provincial. Se excluyen
+                  las medias de contratos sin superficie.
                 </p>
                 <button
                   className="primary"
@@ -585,50 +592,57 @@ function App({ raw }: { raw: Data }) {
           )}
           {page === "Metodología" && (
             <>
-              <h3>Precios del mapa</h3>
+              <h3>Cómo estimamos el alquiler en 2025</h3>
               <p>
-                Compara tu presupuesto con los precios históricos de pisos de
-                2024. Las provincias muestran la mediana de los importes
-                municipales de SERPAVI disponibles, sin ponderar por población
-                ni contratos. En la vista provincial, los precios se redondean
-                al euro. Cada etiqueta abre la ficha de su zona. Pulsa un color
-                de la leyenda para resaltarlo.
+                Usamos el precio anunciado por m² de diciembre de 2025 del{" "}
+                <a
+                  href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/2025/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  informe de Idealista
+                </a>{" "}
+                y de sus series municipales. Lo multiplicamos por 70 m² o por la
+                superficie que elijas. Es un precio de oferta. El contrato puede
+                cerrarse por otro importe.
               </p>
-              <h3>Cobertura y fuentes</h3>
               <p>
-                En Cataluña, el{" "}
+                En Cataluña, si falta el precio anunciado y no has fijado una
+                superficie, usamos la media mensual de contratos con fianza de
+                enero a diciembre de 2025 de{" "}
                 <a
                   href="https://analisi.transparenciacatalunya.cat/d/qww9-bvhh"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  registro de fianzas de INCASÒL
-                </a>{" "}
-                aporta 81 importes mensuales adicionales en 2024. Las medias
-                corresponden a contratos con fianza depositada. Si solo se
-                publica un tramo, lo mostramos en la ficha sin convertirlo en un
-                precio. Las medianas provinciales y el cálculo por superficie
-                usan exclusivamente SERPAVI.
+                  INCASÒL
+                </a>
+                . Un tramo sin media exacta solo se muestra como información.
               </p>
+              <h3>Si falta un precio local de 2025</h3>
               <p>
-                Hay precios en {fmt(priced.length)} de {fmt(towns.length)}{" "}
-                municipios. En el resto, el rayado indica que el cálculo usa la
-                mediana de los municipios con datos de su provincia. No es un
-                precio observado en ese municipio. Puedes desmarcar «Usar
-                mediana provincial» en el mapa municipal para dejar estas zonas
-                en gris. El contador y la simulación salarial siempre usan solo
-                precios locales. Usamos{" "}
+                Si hay una cifra municipal de 2024, estimamos su evolución con
+                la variación interanual de la oferta provincial a diciembre de
+                2025. El punto de partida es{" "}
                 <a
                   href="https://github.com/albaaa1998-ui/Mapa-alquiler-espana/tree/1a8baff9da3dd518236e4e11349eef537ffeb55b"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  una extracción de SERPAVI (MIVAU)
-                </a>
-                . El precio de referencia corresponde al campo de alquiler
-                mensual. El modo por superficie multiplica el precio por m² de
-                la fuente, sin redondeo previo, por los metros seleccionados. No
-                son ofertas actuales.
+                  SERPAVI 2024
+                </a>{" "}
+                o, en su defecto, una media mensual de INCASÒL de 2024. Un
+                municipio puede evolucionar de forma distinta a su provincia.
+                Ceuta conserva su referencia histórica.
+              </p>
+              <p>
+                El cálculo actual incluye {fmt(priced.length)} de{" "}
+                {fmt(towns.length)} municipios con base local, incluidas las
+                estimaciones. El rayado indica que usamos el precio de oferta de
+                la provincia para la superficie indicada. Puedes desmarcar «Usar
+                referencia provincial» para dejar esas zonas en gris. El
+                recuento de asequibilidad y la simulación salarial excluyen esas
+                sustituciones.
               </p>
               <p>
                 Población del{" "}
@@ -651,13 +665,10 @@ function App({ raw }: { raw: Data }) {
               </p>
               <h3>Precios de municipios cercanos</h3>
               <p>
-                En las fichas sin precio mostramos también la mediana de entre
-                tres y cinco municipios con datos de SERPAVI a 30 km o menos en
-                la misma provincia. Esta comparación incluye alquileres por
-                encima del presupuesto. No cambia el color del mapa. En la
-                prueba con 2.422 municipios con precio conocido, el error medio
-                absoluto fue de 46,08 € al mes. En municipios sin datos se
-                desconoce el error.
+                Si falta el precio local, también mostramos la mediana de tres a
+                cinco estimaciones cercanas con base SERPAVI de la misma
+                provincia, a un máximo de 30 km. El presupuesto no filtra la
+                muestra y el resultado no modifica el mapa.
               </p>
               <h3>Cómo se calcula el presupuesto</h3>
               <p>
@@ -703,10 +714,10 @@ function App({ raw }: { raw: Data }) {
             page !== "Plan de mudanza" &&
             page !== "Desglosar gastos" && (
               <small>
-                SERPAVI e INCASÒL · 2024 ·{" "}
+                Alquileres y estimaciones · 2025 ·{" "}
                 {size
                   ? "Estimación para " + size + " m²"
-                  : "Referencia histórica"}
+                  : "Superficie de oferta de 70 m²"}
               </small>
             )}
         </Modal>

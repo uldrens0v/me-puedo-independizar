@@ -117,6 +117,7 @@ with sync_playwright() as s:
     assert max(kms)<=50 and kms==sorted(kms)
     assert all(float(line.split(";")[-1].replace(",","."))<=650 for line in lines[1:])
     page.get_by_title("Quitar municipio de origen").click()
+    fill("Precio máximo (€)",900)
     fill("Municipio de origen","50297")
     page.get_by_label("Municipio de origen").press("Enter")
     expect(page.locator(".entry .row").first).to_contain_text("Zaragoza")

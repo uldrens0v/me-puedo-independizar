@@ -38,15 +38,17 @@ El segundo piso deja saldo positivo, pero supera el límite de alquiler en 60 �
 
 ## Alcance de los datos
 
-El mapa incluye las 50 provincias, Ceuta y Melilla y los **8.132 municipios** del padrón de 2024. Las rentas son referencias históricas de 2024. La aplicación no consulta anuncios en tiempo real.
+El mapa incluye las 50 provincias, Ceuta, Melilla y los **8.132 municipios** del padrón de 2024. Las referencias nuevas corresponden a **2025**. El filtro **Solo datos locales de 2025** permite consultar las 797 localidades con oferta o contratos de ese año en modo automático.
 
-| Fuente del importe mensual | Municipios |
+| Fuente del cálculo inicial | Municipios |
 | --- | ---: |
-| SERPAVI, a través de una extracción secundaria | 2.555 |
-| Contratos con fianza de INCASÒL que completan la cobertura | 81 |
-| Sin importe local publicado en las fuentes integradas | 5.496 |
+| Oferta publicada por Idealista en diciembre de 2025 para 70 m² | 276 |
+| Media de fianzas de INCASÒL de 2025 donde falta la oferta | 521 |
+| Estimación con base municipal de 2024 y variación provincial de la oferta | 1.863 |
+| Referencia de 2024 en Ceuta | 1 |
+| Solo referencia provincial, señalada con rayado | 5.471 |
 
-Las áreas rayadas usan la mediana provincial sin ponderar. Puedes desactivarla para ver en gris los municipios sin precio propio. El contador de asequibilidad usa solo importes locales. Las estimaciones por superficie utilizan exclusivamente los datos por m² de SERPAVI.
+Los importes de oferta se obtienen multiplicando el precio por m² por la superficie elegida. En Barcelona capital, 20,10 €/m² × 70 m² dan 1.407 € al mes. El precio de un anuncio concreto puede variar. El contador de asequibilidad excluye el rayado y admite estimaciones con base local.
 
 [Fuentes, fechas y límites](INVESTIGACION.md) · [Catálogo salarial](Salarios.csv) · [Cobertura, URL y huellas de los ficheros](public/coverage.json) · [Atribuciones](public/NOTICE.txt)
 
@@ -71,7 +73,7 @@ Abre la URL que imprime Vite. El repositorio incluye los datos procesados. Para 
 | Comando | Resultado |
 | --- | --- |
 | `npm test` | Pruebas unitarias de presupuesto, nómina, territorio, portales, mudanza y archivos |
-| `npm run coverage` | Cobertura de los cuatro módulos de cálculo e importación con umbral del 90 % de líneas |
+| `npm run coverage` | Cobertura de los cinco módulos de cálculo e importación con umbral del 90 % de líneas |
 | `npm run build` | Comprobación de tipos y web estática en `dist/` con rutas relativas |
 | `npm run offline` | Web estática y HTML autónomo con datos y fuentes integrados |
 | `npm run e2e` | Recorridos de navegador y comprobaciones de accesibilidad con axe-core |
@@ -97,7 +99,7 @@ Con Chromium instalado en el sistema puedes usar `CHROMIUM=/usr/bin/chromium npm
 
 ```mermaid
 flowchart LR
-  A[INE, SERPAVI e INCASÒL] --> B[Python · cruce por código INE]
+  A[INE, Idealista, SERPAVI e INCASÒL] --> B[Python · cruce por código INE]
   C[GISCO y Natural Earth] --> B
   B --> D[TopoJSON y D3 · geometría SVG]
   D --> E[map.json]
@@ -110,6 +112,7 @@ flowchart LR
 | Código | Responsabilidad |
 | --- | --- |
 | [Guide.tsx](src/Guide.tsx), [Postcards.tsx](src/Postcards.tsx) y [JobIcon.tsx](src/JobIcon.tsx) | Guía inicial, ilustraciones de destinos e iconos de profesiones |
+| [rents.ts](src/rents.ts) y [oferta-2025.csv](scripts/oferta-2025.csv) | Precios de oferta, tamaño, fianzas y proyecciones por municipio |
 | [finance.ts](src/finance.ts) y [payroll.ts](src/payroll.ts) | Límites en céntimos, esfuerzo, ingresos mínimos y retención estimada |
 | [territory.ts](src/territory.ts) y [Atlas.tsx](src/Atlas.tsx) | Búsqueda por alias, cobertura y representación de polígonos |
 | [moving.ts](src/moving.ts) y [planFile.ts](src/planFile.ts) | Entrada, gastos, ahorro, escenarios y validación de planes |

@@ -16,11 +16,11 @@ def package(filename, files):
         print(filename, len(check.namelist()),'files')
 
 if __name__=="__main__":
-    package("MePuedoIndependizar-local-1.8.zip",portable)
+    package("MePuedoIndependizar-local-1.9.zip",portable)
     project=set(portable+['.gitignore','.gitattributes','package.json','package-lock.json','index.html','tsconfig.json','vite.config.ts','.node-version',
         'Salarios.csv','Mudanza.mp4','MePuedoIndependizar.mp4','preview.png','Ofertas.png'])
     project.update(p.name for p in root.glob('*.md'))
     for folder in ('src','scripts','public','docs','dist','.github/workflows'):
         project.update(str(p.relative_to(root)) for p in (root/folder).rglob('*')
             if p.is_file() and '__pycache__' not in p.parts and not p.name.startswith('.'))
-    package("MePuedoIndependizar-1.8.zip",project)
+    package("MePuedoIndependizar-1.9.zip",project)

@@ -3,10 +3,11 @@
 Eurostat GISCO LAU 2024 · © EuroGeographics for the administrative boundaries
 Population · INE Padrón 2024, table 29005
 Background · Natural Earth
-Rental deposits · Generalitat de Catalunya, INCASÒL 2024, https://analisi.transparenciacatalunya.cat/d/qww9-bvhh
+Rental deposits · Generalitat de Catalunya, INCASÒL 2024 and 2025, https://analisi.transparenciacatalunya.cat/d/qww9-bvhh
 Occupational and sector averages · INE 2024, tables 28185 and 28186
 Annual salary estimates · Indeed España, October–December 2026. Individual sources in the salary calculator.
 Payroll parameters · AEAT 2026 and Orden PJC/297/2026. See INVESTIGACION.md.
+Asking rents · Idealista, December 2025 · https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/2025/ and local historical reports
 Rental data · SERPAVI 2024 (MIVAU), via https://github.com/albaaa1998-ui/Mapa-alquiler-espana
 
 react

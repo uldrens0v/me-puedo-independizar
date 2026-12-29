@@ -29,7 +29,14 @@ export function csv(rows: Place[], size: number, center?: Place) {
     "Media INCASÒL 2024",
     "Tramo INCASÒL 2024",
     "Fianzas 2024",
-    size ? "Estimación " + size + " m²" : "Alquiler de referencia 2024",
+    "Oferta €/m² dic. 2025",
+    "Superficie aplicada (m²)",
+    "Media INCASÒL 2025",
+    "Tramo INCASÒL 2025",
+    "Fianzas 2025",
+    "Base de la estimación 2024",
+    "Variación provincial aplicada (%)",
+    size ? "Estimación " + size + " m²" : "Referencia mensual (€)",
   ];
   const quote = (s: string) =>
     '"' + s.replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"';
@@ -51,6 +58,13 @@ export function csv(rows: Place[], size: number, center?: Place) {
         num(t.deposit?.value),
         quote(t.deposit?.band ?? ""),
         t.deposit?.count,
+        num(t.reference?.kind === "offer" ? t.reference.unit : null),
+        t.reference?.kind === "offer" ? t.reference.area : size || "",
+        num(t.deposit25?.value),
+        quote(t.deposit25?.band ?? ""),
+        t.deposit25?.count,
+        num(t.reference?.kind === "projection" ? t.reference.base : null),
+        num(t.reference?.kind === "projection" ? t.reference.change : null),
         num(t.rent),
       ].join(";"),
     ),
@@ -93,7 +107,7 @@ export function poster(rows: Place[], size: number, b: Budget) {
   c.fillRect(0, 0, 1200, 850);
   drawWordmark(c);
   box(64, 112, 1072, 2, "#13243b");
-  text("Alquiler en España · 2024", 782, 79, 22);
+  text("Alquiler en España", 782, 79, 22);
   text(
     rows.length > 1 ? "Comparación de alquileres" : rows[0].name,
     64,
@@ -109,7 +123,7 @@ export function poster(rows: Place[], size: number, b: Budget) {
       : "Precio mensual de referencia") +
       "   ·   " +
       (rows.some((p) => p.proxy || p.id.length === 2)
-        ? "Incluye medianas provinciales"
+        ? "Incluye referencia provincial"
         : "Municipios") +
       "   ·   Límite del " +
       b.limit +
@@ -151,6 +165,7 @@ export function poster(rows: Place[], size: number, b: Budget) {
       700,
       260,
     );
+    text(origin(t), 88, y + 124, 17, "#516278", 500, 720);
     box(88, y + 81, 600, 18, "#dfe7f3");
     if (t.rent)
       box(88, y + 81, (600 * t.rent) / top, 18, colors[b.level(t.rent)]);
@@ -178,7 +193,7 @@ export function poster(rows: Place[], size: number, b: Budget) {
     500,
   );
   text(
-    "SERPAVI e INCASÒL 2024 · Datos históricos y estimaciones orientativas",
+    "Idealista e INCASÒL 2025 · Estimaciones con base 2024 · Ceuta 2024",
     64,
     808,
     22,
@@ -308,8 +323,8 @@ export function jobPoster(
   );
   type(
     (custom ? "Alquiler personalizado · " : "") +
-      (provincial ? "Incluye mediana provincial · " : "") +
-      "SERPAVI e INCASÒL 2024" +
+      (provincial ? "Incluye referencia provincial · " : "") +
+      "Oferta y estimaciones 2025 · Ceuta 2024" +
       (size ? " · Estimación para " + size + " m²" : ""),
     68,
     1151,

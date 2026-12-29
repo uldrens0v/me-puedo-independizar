@@ -1,3 +1,4 @@
+import { RentNote } from "./RentNote";
 import { PortalLinks } from "./PortalLinks";
 import { RentalEvidence } from "./RentalEvidence";
 import {
@@ -41,6 +42,7 @@ export type Context = {
   towns: Place[];
   b: Budget;
   size: number;
+  resize: (area: number) => void;
   select: (p: Place) => void;
   locate: (p: Place) => void;
   ids: string[];
@@ -106,8 +108,8 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
       {p.proxy && (
         <p className="provenance">
           <strong>Sin precio municipal para este cálculo.</strong> Usamos la
-          mediana de {p.province} como referencia orientativa. Puedes introducir
-          el importe de un anuncio.
+          referencia de {p.province}. Puedes introducir el importe de un
+          anuncio.
         </p>
       )}
       <div className="summary">
@@ -118,19 +120,7 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
           </strong>
           <Badge place={p} b={b} />
         </div>
-        <small>
-          {province
-            ? "Mediana municipal sin ponderar · "
-            : p.proxy
-              ? "Referencia provincial · "
-              : ""}
-          {size
-            ? "Estimación para " + size + " m²"
-            : p.incasol
-              ? "Alquiler medio · INCASÒL"
-              : "Alquiler de referencia"}{" "}
-          · 2024
-        </small>
+        <RentNote place={p} size={size} resize={ctx.resize} />
         {rent !== null && (
           <>
             <div className="bar">
@@ -212,7 +202,7 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
         <section className="provStats">
           <strong>
             {priced.filter((t) => b.level(t.rent) === 0).length} de{" "}
-            {priced.length} con dato local entran en tu presupuesto
+            {priced.length} con base local entran en tu presupuesto
           </strong>
           <small>
             {within.length - priced.length} sin precio local · {fmt(p.pop)}{" "}
@@ -381,7 +371,7 @@ export function Comparison({ ctx }: { ctx: Context }) {
                 </div>
                 <small>
                   {p.id.length === 2
-                    ? territory(p) + " · Mediana"
+                    ? territory(p) + " · " + origin(p)
                     : p.province + " · " + origin(p)}
                 </small>
                 <div className="between">
@@ -454,6 +444,7 @@ export const defaults = {
   minimum: 0,
   affordable: false,
   localOnly: false,
+  observedOnly: false,
   order: "popular",
   n: 30,
 };
@@ -487,6 +478,11 @@ export function Ranking({
         (!km || (km.get(t.id) ?? Infinity) <= f.radius) &&
         (!f.ceiling || (t.rent !== null && t.rent <= Number(f.ceiling))) &&
         (!f.localOnly || (t.id.length === 5 && t.rent !== null && !t.proxy)) &&
+        (!f.observedOnly ||
+          (!t.proxy &&
+            t.id.length === 5 &&
+            (t.reference?.kind === "offer" ||
+              t.reference?.kind === "deposit"))) &&
         (!f.province || t.province === f.province) &&
         t.pop >= f.minimum &&
         (!f.affordable || b.level(t.rent) === 0) &&
@@ -666,7 +662,17 @@ export function Ranking({
                 checked={f.localOnly}
                 onChange={(e) => patch({ localOnly: e.target.checked })}
               />
-              Solo precios municipales publicados
+              Solo con base municipal
+            </label>
+          </div>
+          <div className="toolbar">
+            <label>
+              <input
+                type="checkbox"
+                checked={f.observedOnly}
+                onChange={(e) => patch({ observedOnly: e.target.checked })}
+              />
+              Solo datos locales de 2025
             </label>
           </div>
           <div className="between toolbar">
@@ -692,7 +698,7 @@ export function Ranking({
                     {fmt(p.pop)} hab.
                     {km &&
                       " · " + fmt(Math.round(km.get(p.id)! * 10) / 10) + " km"}
-                    {p.proxy ? " · Ref. provincial" : ""}
+                    {" · " + origin(p)}
                   </small>
                 </span>
                 <Badge place={p} b={b} />

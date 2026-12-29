@@ -5,8 +5,15 @@ export function withCoverage(data: Data, include: boolean) {
   const towns = include
     ? data.towns.map((t) => {
         if (t.rent !== null) return t;
-        const reference = provinces.get(t.id.slice(0, 2))?.rent;
-        return reference == null ? t : { ...t, rent: reference, proxy: true };
+        const province = provinces.get(t.id.slice(0, 2));
+        return province?.rent == null
+          ? t
+          : {
+              ...t,
+              rent: province.rent,
+              reference: province.reference,
+              proxy: true,
+            };
       })
     : data.towns;
   return { ...data, towns };
@@ -20,6 +27,16 @@ export function territory(p: Place) {
 }
 export function origin(p: Place) {
   if (p.rent === null) return "Sin precio";
+  if (p.reference?.kind === "offer") {
+    return (
+      (p.proxy || p.id.length === 2 ? "Oferta provincial" : "Oferta local") +
+      " · dic. 2025"
+    );
+  }
+  if (p.reference?.kind === "deposit") return "Media INCASÒL · 2025";
+  if (p.reference?.kind === "projection")
+    return "Estimación 2025 con variación provincial";
+  if (p.reference?.kind === "historical") return "Referencia histórica · 2024";
   if (p.id.length === 2) return "Mediana territorial";
   if (p.incasol) return "Alquiler medio INCASÒL";
   return p.proxy ? "Referencia provincial" : "Dato municipal";

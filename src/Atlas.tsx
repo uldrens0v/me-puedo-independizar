@@ -480,7 +480,7 @@ export function Atlas({
             }}
           />
           <i />
-          Usar mediana provincial si falta el precio
+          Usar referencia provincial si falta el precio
         </label>
       )}
       <div className="tools">
@@ -576,7 +576,7 @@ export function Atlas({
           ))}
       </div>
       <small className="credit">
-        SERPAVI e INCASÒL · © EuroGeographics · GISCO 2024
+        Idealista · INCASÒL · SERPAVI · © EuroGeographics
       </small>
       {tip && (
         <div
@@ -586,11 +586,7 @@ export function Atlas({
             top: Math.min(innerHeight - 155, tip.y + 16),
           }}
         >
-          <small>
-            {tip.p.proxy || tip.p.id.length === 2
-              ? origin(tip.p)
-              : tip.p.province}
-          </small>
+          <small>{origin(tip.p)}</small>
           <b>{tip.p.name}</b>
           <p>
             {tip.p.rent

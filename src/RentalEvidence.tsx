@@ -17,12 +17,12 @@ export function RentalEvidence({
     () => (p.proxy || p.rent === null ? localSample(p, towns) : null),
     [p, towns],
   );
-  const deposit = p.deposit;
+  const deposit = p.deposit25 ?? p.deposit;
   return (
     <>
       {deposit && (
         <div className="rentSource">
-          <b>Fianzas de alquiler · INCASÒL 2024</b>
+          <b>Fianzas de alquiler · INCASÒL {p.deposit25 ? 2025 : 2024}</b>
           <p>
             {deposit.value
               ? `Media de ${euro(deposit.value)} al mes`
@@ -30,8 +30,8 @@ export function RentalEvidence({
             · {fmt(deposit.count)} viviendas.
           </p>
           <small>
-            {p.incasol
-              ? "Usamos este importe porque falta el dato de SERPAVI."
+            {p.reference?.kind === "deposit"
+              ? "Usamos esta media anual para calcular el presupuesto."
               : "Dato complementario de contratos con fianza. La superficie y el tipo de vivienda pueden variar."}
           </small>
         </div>
@@ -41,7 +41,8 @@ export function RentalEvidence({
           <b>Alquileres cercanos · {euro(sample.value)} al mes</b>
           <p>
             Mediana de los {sample.rows.length} municipios más próximos con
-            datos de SERPAVI en la misma provincia, hasta 30 km en línea recta
+            estimaciones con base SERPAVI en la misma provincia, hasta 30 km en
+            línea recta
             {size ? " para " + size + " m²" : ""}. Es una orientación para la
             zona.
           </p>

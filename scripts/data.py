@@ -1,14 +1,19 @@
-"""Reproduce the 2024 rental snapshot. Never silently mix source versions."""
+"""Reproduce the 2024 baseline and 2025 rental observations. Never silently mix source versions."""
 
 import csv
 import hashlib
 import json
+import re
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.request import urlretrieve
 
 CACHE = Path(".cache")
 SOURCES = {
+    "incasol25": (
+        "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.csv?any=2025&periode=gener-desembre&$limit=2000&$order=codi_territorial",
+        "09d530d6c427f25980c097cc9de8bc85cd2b7509f869e14c062a9ba19d1505e3",
+    ),
     "incasol": (
         "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.csv?any=2024&periode=gener-desembre&$limit=2000&$order=codi_territorial",
         "c0231e58f32c17db934881663d334a132cdb2fa063048772cf4ae9c44ca01b9c",
@@ -68,6 +73,48 @@ def price(row):
     return dict(rent=float(euros), m2=float(unit), contracts=contracts)
 
 
+def deposits(source, year, population):
+    bands = {"<= 350 euros/mes": "Hasta 350 €", "> 350 i <= 450 euros/mes": "Más de 350 y hasta 450 €",
+             "> 450 i <= 600 euros/mes": "Más de 450 y hasta 600 €", "> 600 euros/mes": "Más de 600 €"}
+    bonds = {}
+    with (CACHE / source).open(encoding="utf-8-sig") as file:
+        for record in csv.DictReader(file):
+            code = record["codi_territorial"]
+            value = float(record["renda"]) if record["renda"] else None
+            if (record["ambit_territorial"] != "Municipi" or code in bonds or code not in population or record["any"] != year
+                    or record["periode"] != "gener-desembre" or (value is not None and not 0 < value < 100000)):
+                raise ValueError(f"Invalid annual rental deposit record {code}")
+            bonds[code] = dict(value=value, count=int(record['habitatges']), band=bands[record["tram_preus"]])
+    return bonds
+
+
+def asking_prices(population):
+    # Transcribed public report values, in euros per square metre and month.
+    path = Path("scripts/oferta-2025.csv")
+    offers = {}
+    with path.open(encoding="utf-8") as file:
+        for record in csv.DictReader(file):
+            code = record["ine"]
+            price = float(record["eur_m2"])
+            route = record["ruta"]
+            if (code in offers or not 0 < price < 100 or
+                    not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+(/[a-z0-9-]+)?", route)):
+                raise ValueError(f"Invalid price or route for {code}")
+            if len(code) == 2:
+                rate = float(record["variacion_provincial_pct"])
+                if not -100 < rate < 100 or route.count("/") != 1:
+                    raise ValueError(f"Invalid provincial rate for {code}")
+                offers[code] = dict(unit=price, path=route, change=rate)
+            else:
+                if (code not in population or record["variacion_provincial_pct"]
+                        or route.rsplit("/", 1)[0] != offers[code[:2]]["path"]):
+                    raise ValueError(f"Incorrect municipality or province for {code}")
+                offers[code] = dict(unit=price, path=route)
+    if {k for k in offers if len(k)==2} != {k[:2] for k in population} - {"51"}:
+        raise ValueError("Missing or unexpected province")
+    return offers, hashlib.sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+
+
 def main():
     inputs()
     with (CACHE / "rent").open(encoding="utf-8-sig") as file:
@@ -89,17 +136,10 @@ def main():
                 raise ValueError(f"Duplicate INE population {code}")
             official[code] = formatted(location[6:])
             population[code] = int(value.replace(".", ""))
-    bands = {"<= 350 euros/mes": "Hasta 350 €", "> 350 i <= 450 euros/mes": "Más de 350 y hasta 450 €",
-             "> 450 i <= 600 euros/mes": "Más de 450 y hasta 600 €", "> 600 euros/mes": "Más de 600 €"}
-    bonds = {}
-    with (CACHE / "incasol").open(encoding="utf-8-sig") as file:
-        for record in csv.DictReader(file):
-            code = record["codi_territorial"]
-            value = float(record["renda"]) if record["renda"] else None
-            if (code in bonds or code not in population or record["any"] != "2024"
-                    or record["periode"] != "gener-desembre" or (value is not None and not 0 < value < 100000)):
-                raise ValueError(f"Invalid annual rental deposit record {code}")
-            bonds[code] = dict(value=value, count=int(record['habitatges']), band=bands[record["tram_preus"]])
+    bonds = deposits("incasol", "2024", population)
+    current = deposits("incasol25", "2025", population)
+    offers, snapshot = asking_prices(population)
+    (CACHE / "province-offers").write_text(json.dumps({k:v for k,v in offers.items() if len(k)==2}))
     features, ids = [], set()
     for f in json.loads((CACHE / "geo24").read_bytes())["features"]:
         p = f["properties"]
@@ -112,6 +152,10 @@ def main():
         row = rent.get(i, {})
         f["properties"] = dict(id=i, name=formatted(row.get("municipio", p["LAU_NAME"])),
                                province=names[i[:2]], pop=population[i], **price(row))
+        if i in offers:
+            f["properties"]["asking"] = offers[i]
+        if i in current:
+            f["properties"]["deposit25"] = current[i]
         if i in bonds:
             f["properties"]["deposit"] = bonds[i]
             if not f["properties"]["rent"] and bonds[i]["value"]:
@@ -131,6 +175,19 @@ def main():
                   additionalPrices=sum(f["properties"].get("incasol", False) for f in features),
                   additionalBands=sum("deposit" in f["properties"] and not f["properties"]["rent"] for f in features),
                   priced=sum(f["properties"]["rent"] is not None for f in features))
+    local_offers = {i for i in offers if len(i) == 5}
+    local_bonds = {i for i, v in current.items() if v["value"]}
+    historical = {f["properties"]["id"] for f in features if f["properties"]["rent"]}
+    report["rents2025"] = dict(
+        report="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/2025/",
+        historicalPages="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/{ruta}/historico/",
+        snapshot="scripts/oferta-2025.csv", sha256LF=snapshot,
+        provincialOffers=len(offers)-len(local_offers), municipalOffers=len(local_offers),
+        depositRecords=len(current), depositPrices=len(local_bonds), both=len(local_offers & local_bonds),
+        municipalSources=len(local_offers | local_bonds),
+        projected=len(historical - local_offers - local_bonds - {"51001"}),
+        historicalOnly=["51001"], localTotal=len(local_offers | local_bonds | historical),
+        localWithSize=len(local_offers | {i for i in historical if rent.get(i, {}).get("alquiler_mes","NA") != "NA"}))
     Path("public/coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     (CACHE / "es").write_text(json.dumps(dict(type="FeatureCollection", features=features)))
     print(f"{report['priced']} priced municipalities out of {len(ids)}")

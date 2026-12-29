@@ -31,6 +31,7 @@ function geometry(shape) {
   };
 }
 const towns = gs.map((g) => ({ ...g.properties, ...geometry(feature(t, g)) }));
+const offers = read("province-offers");
 const provinces = [...new Set(towns.map((v) => v.id.slice(0, 2)))].map((id) => {
   const group = gs.filter((g) => g.properties.id.startsWith(id)),
     name = group[0].properties.province;
@@ -44,6 +45,7 @@ const provinces = [...new Set(towns.map((v) => v.id.slice(0, 2)))].map((id) => {
     id,
     name,
     province: name,
+    asking: offers[id],
     pop: group.reduce((n, t) => n + t.properties.pop, 0),
     ...geometry(merge(t, group)),
     rent: n

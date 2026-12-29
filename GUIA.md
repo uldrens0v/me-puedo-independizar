@@ -49,17 +49,17 @@ Pulsa el icono de lista junto al buscador. El **Directorio** incluye las 50 prov
 
 También puedes usar el buscador principal. Por ejemplo, escribe `28` para la provincia de Madrid o `28079` para el municipio. Conserva los ceros iniciales de los códigos. Desde una ficha provincial, pulsa **Ver todos los municipios** o **Ver en mapa**.
 
-En **Ranking → Distancia y precio máximo** puedes elegir el municipio de origen, un radio de 5 a 150 km y un límite de alquiler. El filtro incluye el propio municipio. El CSV indica los kilómetros en línea recta. Para excluir las estimaciones provinciales, marca **Solo precios municipales publicados**.
+En **Ranking → Distancia y precio máximo** puedes elegir el municipio de origen, un radio de 5 a 150 km y un límite de alquiler. El filtro incluye el propio municipio. El CSV indica los kilómetros en línea recta. Para excluir las estimaciones provinciales, marca **Solo con base municipal**.
 
-El modo mensual tiene 2.555 precios de SERPAVI y 81 medias adicionales de alquiler registradas por INCASÒL. El cálculo por superficie solo incluye SERPAVI. Los municipios sin importe para el modo activo aparecen rayados. En ellos, la app usa como orientación la mediana de los municipios con datos de su provincia. La mediana provincial usa exclusivamente SERPAVI. Cuando hay al menos tres municipios próximos comparables se muestra su mediana por separado en la ficha. Para comprobarlo, busca **Usansolo** (`48916`) y abre el simulador de anuncios de la ficha para introducir un alquiler concreto.
+En **Ranking**, marca **Solo datos locales de 2025** para ver municipios con una referencia propia del año. La oferta de diciembre se calcula para 70 m². Puedes cambiar la superficie en la ficha. Si no fijas un tamaño, también se usan las medias de contratos de 2025 de INCASÒL donde falta la oferta. Las demás estimaciones parten de 2024 y aplican la variación provincial. En Ceuta se conserva el dato de 2024. El rayado indica que solo hay una referencia provincial.
 
-En el mapa de municipios puedes desmarcar **Usar mediana provincial si falta el precio**. Las zonas sin precio local se verán en gris. El recuento de municipios que encajan en el presupuesto y las sugerencias cercanas siempre usan precios locales.
+En el mapa de municipios puedes desmarcar **Usar referencia provincial si falta el precio**. Las zonas sin precio local se verán en gris. El recuento de municipios que encajan en el presupuesto y las sugerencias cercanas siempre usan precios locales.
 
 ## Una prueba de dos minutos
 
 1. En **Explorar** introduce 1.350 € netos, 450 € de gastos sin contar el alquiler y 150 € de ahorro mensual. El límite del 30 % da un máximo de 405 € de alquiler. El gráfico agrupa los municipios por alquiler mensual. Las barras más altas indican más municipios en ese tramo de precios. La línea marca el límite. Pulsa el recuento para consultar las localidades que entran en el presupuesto.
 2. Pulsa **Subida salarial** y prueba un aumento de 300 €. El nuevo máximo sería 495 €. Solo cambia el presupuesto principal si pulsas **Aplicar al mapa**.
-3. Pulsa **Alquiler de referencia** para estimar el precio de un piso de 70 m². Vuelve al mismo selector y elige **Alquiler de referencia** para recuperar el dato mensual publicado.
+3. Pulsa **Alquiler de referencia** para estimar el precio de un piso de 70 m². Vuelve al mismo selector y elige **Alquiler de referencia** para recuperar el modo automático.
 4. Busca Málaga sin tilde, prueba el coste de un anuncio y revisa los municipios cercanos que encajan. Las distancias siguen una línea recta y pueden cruzar el mar o una montaña.
 5. Pulsa el marcador de una ficha para guardarla. En **Ranking** puedes ordenar, limitar la población mínima, marcar solo asequibles y descargar las filas filtradas en CSV. Para conservar todos los ceros iniciales, importa la columna del código INE como texto y usa punto y coma como separador.
 6. Compara hasta tres territorios o municipios en **Comparar**. Pulsa el nombre de una ciudad para abrir su ficha y la flecha para regresar. El PNG recoge el resultado de la simulación.
@@ -69,11 +69,11 @@ En el mapa de municipios puedes desmarcar **Usar mediana provincial si falta el 
 
 - En móvil, pulsa el botón del importe mensual para abrir tu presupuesto. Usa dos dedos para ampliar o arrastra el mapa.
 - En escritorio, usa la rueda para acercarte al cursor. Con el mapa enfocado funcionan las flechas, +, − e Inicio. También puedes buscar por código INE o nombre y elegir con las flechas e Intro. Escape cierra el diálogo.
-- Pulsa una categoría en la leyenda para resaltarla y vuelve a pulsarla para quitar el filtro. En la vista provincial, cada etiqueta muestra la mediana redondeada al euro y abre la ficha de la provincia con el precio exacto. En la vista municipal, abre el municipio. Amplía el mapa para ver más nombres.
+- Pulsa una categoría en la leyenda para resaltarla y vuelve a pulsarla para quitar el filtro. En la vista provincial, cada etiqueta muestra la referencia redondeada al euro y abre la ficha de la provincia con el precio exacto. En la vista municipal, abre el municipio. Amplía el mapa para ver más nombres.
 - Si no ves opciones próximas, revisa el presupuesto, los gastos o los datos disponibles. El gris nunca indica un alquiler de cero euros.
 
 ## Alcance
 
-Los datos económicos son referencias de pisos de 2024. Las provincias resumen las localidades con datos y pueden infrarrepresentar mercados pequeños. Las estimaciones por superficie suponen proporcionalidad con los metros cuadrados. Las cifras no acreditan el precio disponible hoy ni garantizan que haya viviendas en alquiler. Los escenarios no incorporan impuestos, inflación o mudanza de forma automática.
+Los alquileres se basan en oferta y contratos de 2025 y estimaciones con datos de 2024. Las estimaciones por superficie suponen proporcionalidad con los metros cuadrados. Las cifras no acreditan el precio disponible hoy ni garantizan que haya viviendas en alquiler. Los escenarios no incorporan impuestos, inflación o mudanza de forma automática.
 
 Los ingresos y gastos se reinician al recargar la página. Los guardados y el tema dependen de que el navegador permita almacenamiento local. Al abrir un archivo local, esa disponibilidad varía según el navegador. Antes de compartir un PNG revisa si contiene información personal.

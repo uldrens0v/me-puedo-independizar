@@ -448,8 +448,9 @@ type Props = {
 function source(t: Place | undefined, size: number) {
   return t?.rent
     ? origin(t) +
-        " · 2024" +
-        (size ? " · " + size + " m²" : "") +
+        (size || t.reference?.kind === "offer"
+          ? " · " + (size || 70) + " m²"
+          : "") +
         " · " +
         euro(t.rent)
     : "Sin precio de referencia";
@@ -509,9 +510,9 @@ function Snapshot({
       <Line label="Gasto del primer año sin fianza" amount={m.year} />
       <Stress plan={plan} home={h} reference={t?.rent ?? null} m={m} />
       <p>
-        Simulación orientativa a precios constantes. Las referencias de SERPAVI
-        e INCASÒL corresponden a 2024. Confirma los importes del contrato antes
-        de firmar.
+        Simulación orientativa a precios constantes. Usamos ofertas y fianzas de
+        2025 o estimaciones con base de 2024. Ceuta conserva el dato de 2024.
+        Confirma los importes del contrato antes de firmar.
       </p>
     </article>
   );

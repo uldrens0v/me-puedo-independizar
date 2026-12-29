@@ -1,0 +1,328 @@
+ine,zona,eur_m2,variacion_provincial_pct,ruta
+01,Álava,12.3,4.6,euskadi/alava
+01059,Vitoria-Gasteiz,12.7,,euskadi/alava/vitoria-gasteiz
+02,Albacete provincia,8.1,7.1,castilla-la-mancha/albacete-provincia
+02003,Albacete,8.8,,castilla-la-mancha/albacete-provincia/albacete
+02009,Almansa,6.4,,castilla-la-mancha/albacete-provincia/almansa
+03,Alicante,12.1,9.8,comunitat-valenciana/alicante
+03009,Alcoy / Alcoi,7.7,,comunitat-valenciana/alicante/alcoy-alcoi
+03011,Alfaz del Pi,15.0,,comunitat-valenciana/alicante/alfaz-del-pi
+03014,Alicante / Alacant,13.1,,comunitat-valenciana/alicante/alicante-alacant
+03015,Almoradí,8.1,,comunitat-valenciana/alicante/almoradi
+03018,Altea,12.5,,comunitat-valenciana/alicante/altea
+03031,Benidorm,16.9,,comunitat-valenciana/alicante/benidorm
+03047,Calpe,13.9,,comunitat-valenciana/alicante/calpe
+03050,El Campello,13.3,,comunitat-valenciana/alicante/el-campello
+03063,Denia,12.6,,comunitat-valenciana/alicante/denia
+03065,Elche / Elx,9.5,,comunitat-valenciana/alicante/elche-elx
+03066,Elda,7.6,,comunitat-valenciana/alicante/elda
+03069,Finestrat,15.7,,comunitat-valenciana/alicante/finestrat
+03076,Guardamar del Segura,10.7,,comunitat-valenciana/alicante/guardamar-del-segura
+03082,Jávea/Xàbia,13.9,,comunitat-valenciana/alicante/javea-xabia
+03090,Mutxamel,10.5,,comunitat-valenciana/alicante/mutxamel
+03094,La Nucia,10.2,,comunitat-valenciana/alicante/la-nucia
+03099,Orihuela,11.5,,comunitat-valenciana/alicante/orihuela
+03119,San Juan de Alicante,13.7,,comunitat-valenciana/alicante/san-juan-de-alicante
+03121,Santa Pola,11.6,,comunitat-valenciana/alicante/santa-pola
+03122,San Vicente del Raspeig,10.1,,comunitat-valenciana/alicante/san-vicente-del-raspeig
+03133,Torrevieja,12.3,,comunitat-valenciana/alicante/torrevieja
+03139,La Villajoyosa / Vila Joiosa,13.5,,comunitat-valenciana/alicante/la-villajoyosa-vila-joiosa
+03902,Pilar de la Horadada,11.5,,comunitat-valenciana/alicante/pilar-de-la-horadada
+04,Almería provincia,8.7,7.9,andalucia/almeria-provincia
+04013,Almería,9.2,,andalucia/almeria-provincia/almeria
+04079,Roquetas de Mar,8.9,,andalucia/almeria-provincia/roquetas-de-mar
+04100,Vera,8.7,,andalucia/almeria-provincia/vera
+04102,Vícar,8.3,,andalucia/almeria-provincia/vicar
+04902,El Ejido,7.7,,andalucia/almeria-provincia/el-ejido
+05,Ávila provincia,7.9,6.3,castilla-y-leon/avila-provincia
+05019,Ávila,8.7,,castilla-y-leon/avila-provincia/avila
+06,Badajoz provincia,7.3,8.3,extremadura/badajoz-provincia
+06011,Almendralejo,6.0,,extremadura/badajoz-provincia/almendralejo
+06015,Badajoz,8.2,,extremadura/badajoz-provincia/badajoz
+06083,Mérida,7.5,,extremadura/badajoz-provincia/merida
+07,Balears (Illes),19.6,6.4,baleares/balears-illes
+07003,Alcúdia,17.9,,baleares/balears-illes/alcudia
+07005,Andratx,19.2,,baleares/balears-illes/andratx
+07011,Calvià,23.3,,baleares/balears-illes/calvia
+07022,Felanitx,12.1,,baleares/balears-illes/felanitx
+07026,Eivissa,27.9,,baleares/balears-illes/eivissa
+07031,Llucmajor,17.3,,baleares/balears-illes/llucmajor
+07033,Manacor,13.6,,baleares/balears-illes/manacor
+07036,Marratxi,15.5,,baleares/balears-illes/marratxi
+07040,Palma de Mallorca,18.4,,baleares/balears-illes/palma-de-mallorca
+07042,Pollença,16.4,,baleares/balears-illes/pollenca
+07046,Sant Antoni de Portmany,23.7,,baleares/balears-illes/sant-antoni-de-portmany
+07048,Sant Josep de Sa Talaia,27.2,,baleares/balears-illes/sant-josep-de-sa-talaia
+07054,Santa Eulalia del Río,26.5,,baleares/balears-illes/santa-eulalia-del-rio
+07055,Santa Margalida,13.9,,baleares/balears-illes/santa-margalida
+07057,Santanyí,15.7,,baleares/balears-illes/santanyi
+08,Barcelona provincia,16.8,-0.9,cataluna/barcelona-provincia
+08015,Badalona,16.3,,cataluna/barcelona-provincia/badalona
+08019,Barcelona,20.1,,cataluna/barcelona-provincia/barcelona
+08056,Castelldefels,18.4,,cataluna/barcelona-provincia/castelldefels
+08089,Gavà,20.9,,cataluna/barcelona-provincia/gava
+08101,Hospitalet de Llobregat,16.5,,cataluna/barcelona-provincia/hospitalet-de-llobregat
+08113,Manresa,8.9,,cataluna/barcelona-provincia/manresa
+08121,Mataró,13.7,,cataluna/barcelona-provincia/mataro
+08184,Rubí,12.4,,cataluna/barcelona-provincia/rubi
+08187,Sabadell,12.1,,cataluna/barcelona-provincia/sabadell
+08205,Sant Cugat del Vallès,16.6,,cataluna/barcelona-provincia/sant-cugat-del-valles
+08221,Sant Just Desvern,15.6,,cataluna/barcelona-provincia/sant-just-desvern
+08231,Sant Pere de Ribes,14.9,,cataluna/barcelona-provincia/sant-pere-de-ribes
+08270,Sitges,17.9,,cataluna/barcelona-provincia/sitges
+08279,Terrassa,12.8,,cataluna/barcelona-provincia/terrassa
+08301,Viladecans,15.5,,cataluna/barcelona-provincia/viladecans
+08305,Vilafranca del Penedès,10.2,,cataluna/barcelona-provincia/vilafranca-del-penedes
+08307,Vilanova i la Geltrú,13.6,,cataluna/barcelona-provincia/vilanova-i-la-geltru
+09,Burgos provincia,9.7,11.0,castilla-y-leon/burgos-provincia
+09059,Burgos,10.5,,castilla-y-leon/burgos-provincia/burgos
+09219,Miranda de Ebro,9.6,,castilla-y-leon/burgos-provincia/miranda-de-ebro
+10,Cáceres provincia,7.4,8.1,extremadura/caceres-provincia
+10037,Cáceres,8.1,,extremadura/caceres-provincia/caceres
+10148,Plasencia,7.1,,extremadura/caceres-provincia/plasencia
+11,Cádiz provincia,11.1,6.4,andalucia/cadiz-provincia
+11004,Algeciras,9.1,,andalucia/cadiz-provincia/algeciras
+11012,Cádiz,12.5,,andalucia/cadiz-provincia/cadiz
+11015,Chiclana de la Frontera,10.5,,andalucia/cadiz-provincia/chiclana-de-la-frontera
+11020,Jerez de la Frontera,9.9,,andalucia/cadiz-provincia/jerez-de-la-frontera
+11022,La Linea de la Concepcion,11.3,,andalucia/cadiz-provincia/la-linea-de-la-concepcion
+11027,El Puerto de Santa María,11.8,,andalucia/cadiz-provincia/el-puerto-de-santa-maria
+11030,Rota,12.1,,andalucia/cadiz-provincia/rota
+11031,San Fernando,10.0,,andalucia/cadiz-provincia/san-fernando
+11032,Sanlúcar de Barrameda,9.3,,andalucia/cadiz-provincia/sanlucar-de-barrameda
+12,Castellón,8.7,9.6,comunitat-valenciana/castellon
+12028,Benicasim/Benicàssim,10.6,,comunitat-valenciana/castellon/benicasim-benicassim
+12032,Burriana,7.6,,comunitat-valenciana/castellon/burriana
+12040,Castellón de la Plana / Castello de la Plana,9.1,,comunitat-valenciana/castellon/castellon-de-la-plana-castello-de-la-plana
+12077,Moncofa,9.4,,comunitat-valenciana/castellon/moncofa
+12085,Oropesa del Mar,9.3,,comunitat-valenciana/castellon/oropesa-del-mar
+12135,Villarreal/Vila-Real,8.1,,comunitat-valenciana/castellon/villarreal-vila-real
+13,Ciudad Real provincia,7.2,12.9,castilla-la-mancha/ciudad-real-provincia
+13005,Alcazar de San Juan,7.5,,castilla-la-mancha/ciudad-real-provincia/alcazar-de-san-juan
+13034,Ciudad Real,8.1,,castilla-la-mancha/ciudad-real-provincia/ciudad-real
+13071,Puertollano,6.3,,castilla-la-mancha/ciudad-real-provincia/puertollano
+13087,Valdepeñas,7.2,,castilla-la-mancha/ciudad-real-provincia/valdepenas
+14,Córdoba provincia,8.7,5.3,andalucia/cordoba-provincia
+14021,Córdoba,9.2,,andalucia/cordoba-provincia/cordoba
+14038,Lucena,6.8,,andalucia/cordoba-provincia/lucena
+15,A Coruña provincia,9.6,4.6,galicia/a-coruna-provincia
+15002,Ames,8.9,,galicia/a-coruna-provincia/ames
+15005,Arteixo,8.8,,galicia/a-coruna-provincia/arteixo
+15030,A Coruña,11.4,,galicia/a-coruna-provincia/a-coruna
+15031,Culleredo,9.4,,galicia/a-coruna-provincia/culleredo
+15036,Ferrol,8.1,,galicia/a-coruna-provincia/ferrol
+15054,Narón,7.3,,galicia/a-coruna-provincia/naron
+15058,Oleiros,10.6,,galicia/a-coruna-provincia/oleiros
+15075,Sada,9.3,,galicia/a-coruna-provincia/sada
+15078,Santiago de Compostela,10.3,,galicia/a-coruna-provincia/santiago-de-compostela
+16,Cuenca provincia,7.4,5.4,castilla-la-mancha/cuenca-provincia
+16078,Cuenca,8.3,,castilla-la-mancha/cuenca-provincia/cuenca
+17,Girona provincia,12.4,2.3,cataluna/girona-provincia
+17048,Castell-Platja d'Aro,15.6,,cataluna/girona-provincia/castell-platja-daro
+17079,Girona,12.1,,cataluna/girona-provincia/girona
+17095,Lloret de Mar,13.9,,cataluna/girona-provincia/lloret-de-mar
+18,Granada provincia,9.7,4.7,andalucia/granada-provincia
+18017,Almuñécar,10.4,,andalucia/granada-provincia/almunecar
+18021,Armilla,9.6,,andalucia/granada-provincia/armilla
+18087,Granada,10.4,,andalucia/granada-provincia/granada
+18140,Motril,8.3,,andalucia/granada-provincia/motril
+18905,Las Gabias,8.4,,andalucia/granada-provincia/las-gabias
+19,Guadalajara provincia,10.1,13.5,castilla-la-mancha/guadalajara-provincia
+19046,Azuqueca de Henares,11.3,,castilla-la-mancha/guadalajara-provincia/azuqueca-de-henares
+19130,Guadalajara,11.0,,castilla-la-mancha/guadalajara-provincia/guadalajara
+20,Guipúzcoa,15.9,0.2,euskadi/guipuzcoa
+20069,Donostia-San Sebastián,17.7,,euskadi/guipuzcoa/donostia-san-sebastian
+21,Huelva provincia,9.5,8.4,andalucia/huelva-provincia
+21010,Ayamonte,8.5,,andalucia/huelva-provincia/ayamonte
+21041,Huelva,10.1,,andalucia/huelva-provincia/huelva
+22,Huesca provincia,8.8,1.5,aragon/huesca-provincia
+22125,Huesca,8.9,,aragon/huesca-provincia/huesca
+23,Jaén provincia,6.9,13.0,andalucia/jaen-provincia
+23009,Baeza,5.0,,andalucia/jaen-provincia/baeza
+23050,Jaén,8.4,,andalucia/jaen-provincia/jaen
+23055,Linares,6.3,,andalucia/jaen-provincia/linares
+23092,Ubeda,6.4,,andalucia/jaen-provincia/ubeda
+24,León provincia,7.9,8.7,castilla-y-leon/leon-provincia
+24089,León,9.2,,castilla-y-leon/leon-provincia/leon
+24115,Ponferrada,6.6,,castilla-y-leon/leon-provincia/ponferrada
+24222,Villaquilambre,7.8,,castilla-y-leon/leon-provincia/villaquilambre
+25,Lleida provincia,8.9,6.8,cataluna/lleida-provincia
+25120,Lleida,9.3,,cataluna/lleida-provincia/lleida
+26,La Rioja,9.1,10.5,la-rioja/la-rioja
+26089,Logroño,9.5,,la-rioja/la-rioja/logrono
+27,Lugo provincia,7.5,10.1,galicia/lugo-provincia
+27028,Lugo,7.9,,galicia/lugo-provincia/lugo
+28,Madrid provincia,20.3,7.2,madrid-comunidad/madrid-provincia
+28005,Alcalá de Henares,13.5,,madrid-comunidad/madrid-provincia/alcala-de-henares
+28006,Alcobendas,17.0,,madrid-comunidad/madrid-provincia/alcobendas
+28007,Alcorcón,14.5,,madrid-comunidad/madrid-provincia/alcorcon
+28013,Aranjuez,11.6,,madrid-comunidad/madrid-provincia/aranjuez
+28014,Arganda,12.0,,madrid-comunidad/madrid-provincia/arganda
+28022,Boadilla del Monte,13.4,,madrid-comunidad/madrid-provincia/boadilla-del-monte
+28045,Colmenar Viejo,12.2,,madrid-comunidad/madrid-provincia/colmenar-viejo
+28047,Collado Villalba,13.8,,madrid-comunidad/madrid-provincia/collado-villalba
+28049,Coslada,14.3,,madrid-comunidad/madrid-provincia/coslada
+28058,Fuenlabrada,13.7,,madrid-comunidad/madrid-provincia/fuenlabrada
+28061,Galapagar,13.0,,madrid-comunidad/madrid-provincia/galapagar
+28065,Getafe,14.7,,madrid-comunidad/madrid-provincia/getafe
+28074,Leganés,14.4,,madrid-comunidad/madrid-provincia/leganes
+28079,Madrid,22.3,,madrid-comunidad/madrid-provincia/madrid
+28080,Majadahonda,16.3,,madrid-comunidad/madrid-provincia/majadahonda
+28092,Móstoles,13.5,,madrid-comunidad/madrid-provincia/mostoles
+28096,Navalcarnero,11.9,,madrid-comunidad/madrid-provincia/navalcarnero
+28106,Parla,13.7,,madrid-comunidad/madrid-provincia/parla
+28113,Pinto,13.5,,madrid-comunidad/madrid-provincia/pinto
+28115,Pozuelo de Alarcón,17.2,,madrid-comunidad/madrid-provincia/pozuelo-de-alarcon
+28123,Rivas-Vaciamadrid,12.6,,madrid-comunidad/madrid-provincia/rivas-vaciamadrid
+28127,Las Rozas de Madrid,15.5,,madrid-comunidad/madrid-provincia/las-rozas-de-madrid
+28131,San Lorenzo de El Escorial,12.8,,madrid-comunidad/madrid-provincia/san-lorenzo-de-el-escorial
+28134,San Sebastián de los Reyes,17.6,,madrid-comunidad/madrid-provincia/san-sebastian-de-los-reyes
+28148,Torrejón de Ardoz,14.4,,madrid-comunidad/madrid-provincia/torrejon-de-ardoz
+28161,Valdemoro,12.8,,madrid-comunidad/madrid-provincia/valdemoro
+28176,Villanueva de la Cañada,15.1,,madrid-comunidad/madrid-provincia/villanueva-de-la-canada
+28177,Villanueva del Pardillo,13.7,,madrid-comunidad/madrid-provincia/villanueva-del-pardillo
+28181,Villaviciosa de Odón,17.0,,madrid-comunidad/madrid-provincia/villaviciosa-de-odon
+28903,Tres Cantos,13.4,,madrid-comunidad/madrid-provincia/tres-cantos
+29,Málaga provincia,17.5,7.4,andalucia/malaga-provincia
+29007,Alhaurín de la Torre,12.7,,andalucia/malaga-provincia/alhaurin-de-la-torre
+29008,Alhaurín el Grande,10.6,,andalucia/malaga-provincia/alhaurin-el-grande
+29023,Benahavís,21.0,,andalucia/malaga-provincia/benahavis
+29025,Benalmádena,16.4,,andalucia/malaga-provincia/benalmadena
+29041,Casares,13.6,,andalucia/malaga-provincia/casares
+29042,Coin,10.7,,andalucia/malaga-provincia/coin
+29051,Estepona,19.1,,andalucia/malaga-provincia/estepona
+29054,Fuengirola,16.7,,andalucia/malaga-provincia/fuengirola
+29067,Málaga,15.9,,andalucia/malaga-provincia/malaga
+29068,Manilva,13.9,,andalucia/malaga-provincia/manilva
+29069,Marbella,21.2,,andalucia/malaga-provincia/marbella
+29070,Mijas,15.2,,andalucia/malaga-provincia/mijas
+29075,Nerja,15.4,,andalucia/malaga-provincia/nerja
+29076,Ojén,21.5,,andalucia/malaga-provincia/ojen
+29082,Rincón de la Victoria,12.5,,andalucia/malaga-provincia/rincon-de-la-victoria
+29084,Ronda,7.9,,andalucia/malaga-provincia/ronda
+29091,Torrox,12.3,,andalucia/malaga-provincia/torrox
+29094,Vélez-Malaga,10.4,,andalucia/malaga-provincia/velez-malaga
+29901,Torremolinos,17.4,,andalucia/malaga-provincia/torremolinos
+30,Murcia provincia,9.1,11.7,murcia-region/murcia-provincia
+30003,Águilas,7.6,,murcia-region/murcia-provincia/aguilas
+30005,Alcantarilla,7.2,,murcia-region/murcia-provincia/alcantarilla
+30016,Cartagena,8.8,,murcia-region/murcia-provincia/cartagena
+30026,Mazarrón,9.0,,murcia-region/murcia-provincia/mazarron
+30027,Molina de Segura,7.7,,murcia-region/murcia-provincia/molina-de-segura
+30030,Murcia,9.7,,murcia-region/murcia-provincia/murcia
+30035,San Javier,9.1,,murcia-region/murcia-provincia/san-javier
+30036,San Pedro del Pinatar,9.2,,murcia-region/murcia-provincia/san-pedro-del-pinatar
+30037,Torre-Pacheco,9.0,,murcia-region/murcia-provincia/torre-pacheco
+30902,Los Alcázares,9.5,,murcia-region/murcia-provincia/los-alcazares
+31,Navarra,10.8,3.9,navarra/navarra
+31201,Pamplona/Iruña,11.7,,navarra/navarra/pamplona-iruna
+31232,Tudela,9.3,,navarra/navarra/tudela
+32,Ourense provincia,7.8,10.6,galicia/ourense-provincia
+32054,Ourense,8.4,,galicia/ourense-provincia/ourense
+33,Asturias,10.4,9.6,asturias/asturias
+33004,Avilés,9.2,,asturias/asturias/aviles
+33024,Gijón,11.3,,asturias/asturias/gijon
+33044,Oviedo,11.0,,asturias/asturias/oviedo
+33066,Siero,8.8,,asturias/asturias/siero
+34,Palencia provincia,7.8,9.7,castilla-y-leon/palencia-provincia
+34120,Palencia,8.2,,castilla-y-leon/palencia-provincia/palencia
+35,Las Palmas,14.6,6.4,canarias/las-palmas
+35002,Agüimes,11.9,,canarias/las-palmas/aguimes
+35012,Mogán,22.6,,canarias/las-palmas/mogan
+35016,Las Palmas de Gran Canaria,14.2,,canarias/las-palmas/las-palmas-de-gran-canaria
+35017,Puerto del Rosario,12.7,,canarias/las-palmas/puerto-del-rosario
+35019,San Bartolomé de Tirajana,20.9,,canarias/las-palmas/san-bartolome-de-tirajana
+35022,Santa Lucía de Tirajana,11.5,,canarias/las-palmas/santa-lucia-de-tirajana
+35026,Telde,11.0,,canarias/las-palmas/telde
+36,Pontevedra provincia,10.4,8.7,galicia/pontevedra-provincia
+36035,Nigran,9.4,,galicia/pontevedra-provincia/nigran
+36038,Pontevedra,9.2,,galicia/pontevedra-provincia/pontevedra
+36057,Vigo,11.7,,galicia/pontevedra-provincia/vigo
+36060,Vilagarcía de Arousa,8.1,,galicia/pontevedra-provincia/vilagarcia-de-arousa
+37,Salamanca provincia,9.6,8.5,castilla-y-leon/salamanca-provincia
+37274,Salamanca,10.0,,castilla-y-leon/salamanca-provincia/salamanca
+38,Santa Cruz de Tenerife provincia,14.7,8.6,canarias/santa-cruz-de-tenerife-provincia
+38001,Adeje,19.2,,canarias/santa-cruz-de-tenerife-provincia/adeje
+38006,Arona,19.1,,canarias/santa-cruz-de-tenerife-provincia/arona
+38011,Candelaria,14.0,,canarias/santa-cruz-de-tenerife-provincia/candelaria
+38017,Granadilla de Abona,15.6,,canarias/santa-cruz-de-tenerife-provincia/granadilla-de-abona
+38019,Guia de Isora,14.7,,canarias/santa-cruz-de-tenerife-provincia/guia-de-isora
+38023,San Cristóbal de la Laguna,11.8,,canarias/santa-cruz-de-tenerife-provincia/san-cristobal-de-la-laguna
+38026,La Orotava,10.6,,canarias/santa-cruz-de-tenerife-provincia/la-orotava
+38028,Puerto de la Cruz,16.4,,canarias/santa-cruz-de-tenerife-provincia/puerto-de-la-cruz
+38031,Los Realejos,11.3,,canarias/santa-cruz-de-tenerife-provincia/los-realejos
+38032,El Rosario,13.2,,canarias/santa-cruz-de-tenerife-provincia/el-rosario
+38035,San Miguel de Abona,17.4,,canarias/santa-cruz-de-tenerife-provincia/san-miguel-de-abona
+38038,Santa Cruz de Tenerife,13.2,,canarias/santa-cruz-de-tenerife-provincia/santa-cruz-de-tenerife
+38040,Santiago del Teide,17.3,,canarias/santa-cruz-de-tenerife-provincia/santiago-del-teide
+39,Cantabria,11.0,6.3,cantabria/cantabria
+39020,Castro-Urdiales,11.5,,cantabria/cantabria/castro-urdiales
+39052,Piélagos,9.5,,cantabria/cantabria/pielagos
+39075,Santander,12.2,,cantabria/cantabria/santander
+39087,Torrelavega,9.7,,cantabria/cantabria/torrelavega
+40,Segovia provincia,11.7,8.5,castilla-y-leon/segovia-provincia
+40194,Segovia,13.2,,castilla-y-leon/segovia-provincia/segovia
+41,Sevilla provincia,11.6,7.8,andalucia/sevilla-provincia
+41004,Alcalá de Guadaira,8.7,,andalucia/sevilla-provincia/alcala-de-guadaira
+41017,Bormujos,9.9,,andalucia/sevilla-provincia/bormujos
+41021,Camas,10.0,,andalucia/sevilla-provincia/camas
+41038,Dos Hermanas,10.2,,andalucia/sevilla-provincia/dos-hermanas
+41059,Mairena del Aljarafe,10.7,,andalucia/sevilla-provincia/mairena-del-aljarafe
+41086,San Juan de Aznalfarache,9.6,,andalucia/sevilla-provincia/san-juan-de-aznalfarache
+41087,Sanlúcar la Mayor,9.9,,andalucia/sevilla-provincia/sanlucar-la-mayor
+41091,Sevilla,12.8,,andalucia/sevilla-provincia/sevilla
+41093,Tomares,9.5,,andalucia/sevilla-provincia/tomares
+41095,Utrera,8.8,,andalucia/sevilla-provincia/utrera
+42,Soria provincia,8.4,8.1,castilla-y-leon/soria-provincia
+42173,Soria,9.4,,castilla-y-leon/soria-provincia/soria
+43,Tarragona provincia,9.8,5.5,cataluna/tarragona-provincia
+43123,Reus,9.4,,cataluna/tarragona-provincia/reus
+43148,Tarragona,10.5,,cataluna/tarragona-provincia/tarragona
+43155,Tortosa,7.4,,cataluna/tarragona-provincia/tortosa
+43163,El Vendrell,10.1,,cataluna/tarragona-provincia/el-vendrell
+43905,Salou,11.3,,cataluna/tarragona-provincia/salou
+44,Teruel provincia,7.5,10.7,aragon/teruel-provincia
+44216,Teruel,9.2,,aragon/teruel-provincia/teruel
+45,Toledo provincia,8.7,8.4,castilla-la-mancha/toledo-provincia
+45121,Ocaña,9.8,,castilla-la-mancha/toledo-provincia/ocana
+45165,Talavera de la Reina,8.2,,castilla-la-mancha/toledo-provincia/talavera-de-la-reina
+45168,Toledo,10.4,,castilla-la-mancha/toledo-provincia/toledo
+46,València provincia,13.4,8.2,comunitat-valenciana/valencia-provincia
+46013,Alboraya,15.8,,comunitat-valenciana/valencia-provincia/alboraya
+46017,Alzira,7.6,,comunitat-valenciana/valencia-provincia/alzira
+46070,Bétera,12.9,,comunitat-valenciana/valencia-provincia/betera
+46078,Burjassot,11.8,,comunitat-valenciana/valencia-provincia/burjassot
+46082,Canet d'En Berenguer,12.1,,comunitat-valenciana/valencia-provincia/canet-den-berenguer
+46094,Catarroja,10.5,,comunitat-valenciana/valencia-provincia/catarroja
+46110,Xirivella,12.7,,comunitat-valenciana/valencia-provincia/xirivella
+46111,Chiva,10.6,,comunitat-valenciana/valencia-provincia/chiva
+46116,L'Eliana,11.2,,comunitat-valenciana/valencia-provincia/leliana
+46131,Gandia,9.3,,comunitat-valenciana/valencia-provincia/gandia
+46135,Godella,13.7,,comunitat-valenciana/valencia-provincia/godella
+46145,Xátiva,7.4,,comunitat-valenciana/valencia-provincia/xativa
+46169,Mislata,13.4,,comunitat-valenciana/valencia-provincia/mislata
+46171,Moncada,10.9,,comunitat-valenciana/valencia-provincia/moncada
+46181,Oliva,9.2,,comunitat-valenciana/valencia-provincia/oliva
+46184,Ontinyent,7.0,,comunitat-valenciana/valencia-provincia/ontinyent
+46186,Paiporta,10.5,,comunitat-valenciana/valencia-provincia/paiporta
+46190,Paterna,11.7,,comunitat-valenciana/valencia-provincia/paterna
+46202,La Pobla de Vallbona,10.7,,comunitat-valenciana/valencia-provincia/la-pobla-de-vallbona
+46205,Puçol,10.7,,comunitat-valenciana/valencia-provincia/pucol
+46216,Rocafort,13.7,,comunitat-valenciana/valencia-provincia/rocafort
+46220,Sagunto/Sagunt,10.6,,comunitat-valenciana/valencia-provincia/sagunto-sagunt
+46235,Sueca,9.1,,comunitat-valenciana/valencia-provincia/sueca
+46244,Torrent,11.1,,comunitat-valenciana/valencia-provincia/torrent
+46250,València,15.8,,comunitat-valenciana/valencia-provincia/valencia
+47,Valladolid provincia,9.3,11.5,castilla-y-leon/valladolid-provincia
+47010,Arroyo de la Encomienda,8.6,,castilla-y-leon/valladolid-provincia/arroyo-de-la-encomienda
+47186,Valladolid,9.7,,castilla-y-leon/valladolid-provincia/valladolid
+48,Vizcaya,15.1,3.8,euskadi/vizcaya
+48020,Bilbao,16.0,,euskadi/vizcaya/bilbao
+48044,Getxo,16.1,,euskadi/vizcaya/getxo
+49,Zamora provincia,7.2,7.6,castilla-y-leon/zamora-provincia
+49275,Zamora,7.7,,castilla-y-leon/zamora-provincia/zamora
+50,Zaragoza provincia,11.0,10.6,aragon/zaragoza-provincia
+50067,Calatayud,7.1,,aragon/zaragoza-provincia/calatayud
+50297,Zaragoza,11.6,,aragon/zaragoza-provincia/zaragoza
+52,Melilla provincia,10.6,5.2,melilla/melilla-provincia
+52001,Melilla,10.6,,melilla/melilla-provincia/melilla

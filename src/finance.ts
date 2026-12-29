@@ -1,4 +1,8 @@
+import type { Ask, Reference } from "./rents";
 export type Place = {
+  asking?: Ask;
+  reference?: Reference;
+  deposit25?: { value: number | null; count: number; band: string };
   id: string;
   name: string;
   province: string;
@@ -205,6 +209,9 @@ export function localSample(p: Place, towns: Place[]) {
         t.id.startsWith(p.id.slice(0, 2)) &&
         !t.proxy &&
         !t.incasol &&
+        (!t.reference ||
+          t.reference.kind === "projection" ||
+          t.reference.kind === "historical") &&
         t.rent !== null,
     )
     .map((t) => ({ t, km: distance(p, t) }))

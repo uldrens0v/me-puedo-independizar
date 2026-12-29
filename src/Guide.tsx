@@ -1,3 +1,4 @@
+import { RentNote } from "./RentNote";
 import { PortalLinks } from "./PortalLinks";
 import {
   useLayoutEffect,
@@ -38,7 +39,7 @@ import {
   type Place,
   type Plan,
 } from "./finance";
-import { matchesPlace, origin, territory } from "./territory";
+import { matchesPlace, territory } from "./territory";
 import { FamilyFields, jobsList, salaryEstimate, sectors } from "./Salary";
 import type { PayProfile } from "./payroll";
 import type { Finder } from "./ui";
@@ -89,6 +90,7 @@ type Props = {
     showDetails: boolean,
   ) => void;
   size: number;
+  resize: (area: number) => void;
 };
 
 function FinderField({
@@ -256,10 +258,14 @@ export function Guide({
   leave,
   apply,
   size,
+  resize,
 }: Props) {
   const [stage, setStage] = useState<Stage>("destinations");
   const [region, setRegion] = useState("");
-  const [place, select] = useState<Place>();
+  const [placeId, select] = useState<string>();
+  const place = placeId
+    ? (placeId.length === 2 ? provinces : towns).find((t) => t.id === placeId)
+    : undefined;
   const [query, search] = useState("");
   const [all, showAll] = useState(false);
   const [sector, filter] = useState("");
@@ -334,7 +340,7 @@ export function Guide({
     limit(12);
   }
   function choose(t: Place) {
-    select(t);
+    select(t.id);
     board(local);
     change("work");
   }
@@ -843,7 +849,7 @@ export function Guide({
                     ? "El alquiler encaja en tu presupuesto"
                     : "El alquiler supera tu límite"}
               </h2>
-              <div className="gAmounts">
+              <div className="gAmounts" aria-live="polite">
                 <div>
                   Tu alquiler máximo<strong>{euro(b.max)}</strong>
                 </div>
@@ -862,13 +868,7 @@ export function Guide({
                   )}
                 </p>
               )}
-              <small>
-                {origin(place)} · {size ? size + " m² · " : ""}Datos de 2024.
-                {place.proxy
-                  ? " Usamos el dato de la provincia porque falta el municipal."
-                  : ""}{" "}
-                Comprueba el precio de los anuncios actuales.
-              </small>
+              <RentNote place={place} size={size} resize={resize} />
             </section>
             <PortalLinks key={place.id} place={place} />
             <Block title="Balance mensual" icon={Wallet}>

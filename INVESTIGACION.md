@@ -1,6 +1,6 @@
 # ¿Me puedo independizar? · Datos y método
 
-Consulta realizada el 28 de diciembre de 2026. La app combina tres periodos distintos. Compara una nómina estimada de 2026 con alquileres de 2024. Las referencias profesionales figuran con fecha y fuente en [Salarios.csv](Salarios.csv). Ningún cálculo actualiza el alquiler por inflación.
+Actualización de alquileres del 29 de diciembre de 2026. La app compara la nómina de 2026 con precios de 2025 y estimaciones identificadas en cada ficha. Los salarios mantienen sus fechas y fuentes en [Salarios.csv](Salarios.csv).
 
 ## Salarios en España
 
@@ -28,32 +28,22 @@ El modelo de [src/payroll.ts](src/payroll.ts) sigue las reglas ordinarias del [a
 3. Se calcula la diferencia de cuotas, aplicando los umbrales, el límite del 43 % para rentas de hasta 35.200 €, el truncamiento del tipo a dos decimales y los mínimos aplicables. La reducción de Ceuta y Melilla requiere marcar que se cumplen los requisitos.
 4. El mapa usa el neto anual dividido entre 12. Con 14 pagas se muestran las ordinarias y extras suponiendo importes brutos iguales. El neto mensual manual evita todo el cálculo fiscal. Los gastos familiares se introducen aparte y solo reducen el presupuesto disponible.
 
-Ejemplo con un pagador, contrato indefinido, menor de 65 años y situación 3. Con 30.000 € brutos, 1.950 € de cotizaciones y 4.926 € de retención, quedan 1.927 € al mes de media. Con un hijo menor de tres años y mínimo compartido quedan 1.968,25 €. Si se añaden 215 € de gastos familiares a los 450 € de gastos generales y 150 € de ahorro, el límite del 30 % es 590,47 €. Tras pagar 550 € de alquiler en el ejemplo de Zaragoza, quedan 603,25 €.
+Ejemplo con un pagador, contrato indefinido, menor de 65 años y situación 3. Con 30.000 € brutos, 1.950 € de cotizaciones y 4.926 € de retención, quedan 1.927 € al mes de media. Con un hijo menor de tres años y mínimo compartido quedan 1.968,25 €. Si se añaden 215 € de gastos familiares a los 450 € de gastos generales y 150 € de ahorro, el límite del 30 % es 590,47 €. Tras descontar los 812 € de oferta estimada para 70 m² en Zaragoza, quedan 341,25 €.
 
 **Límites.** Se estima la nómina ordinaria de un asalariado de territorio común. La declaración final puede variar. Quedan fuera las haciendas forales, autónomos, MUFACE, clases pasivas, múltiples pagadores, regularizaciones, retribuciones irregulares o en especie y deducciones especiales. Los hijos se computan con una modalidad común y se presupone que cumplen los requisitos fiscales. No se modelan las discapacidades de descendientes ni los ascendientes. La opción de jornada parcial aproxima la base por el bruto y la de contrato corto presupone ingresos anualizados. En casos especiales conviene introducir el neto real.
 
 ## Alquiler municipal
 
-La prioridad es una cifra anual para el mismo código INE y el mismo año. Se mantienen los datos originales de [SERPAVI 2024, extracción secundaria](https://github.com/albaaa1998-ui/Mapa-alquiler-espana/tree/1a8baff9da3dd518236e4e11349eef537ffeb55b). Para Cataluña se incorporó el [registro de fianzas depositadas en INCASÒL](https://analisi.transparenciacatalunya.cat/d/qww9-bvhh) de la Generalitat, periodo enero–diciembre de 2024. El informe [coverage.json](public/coverage.json) conserva las direcciones y huellas de los ficheros.
+El cálculo usa el código INE y distingue las siguientes fuentes. Los anuncios son precios solicitados. Los contratos con fianza recogen importes pactados y abarcan superficies distintas.
 
-| Medida | Municipios |
-| --- | ---: |
-| Mapa y padrón del INE de 2024 | 8.132 |
-| Importe de SERPAVI | 2.555 |
-| Registros de INCASÒL, incluidos tramos | 854 |
-| Con media numérica en INCASÒL | 554 |
-| Con precio en ambas fuentes | 473 |
-| Incorporados por INCASÒL con importe mensual | 81 |
-| Total con importe mensual propio | 2.636 |
-| Sin importe mensual propio | 5.496 |
-| De los anteriores, con tramo local de INCASÒL | 276 |
-| Sin importe propio y con muestra de proximidad | 3.879 |
+1. **Oferta de diciembre de 2025.** El [informe de Idealista](https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/2025/) recoge los precios de cierre del año en las provincias y las capitales disponibles. En otras localidades se ha consultado la fila de diciembre de 2025 de las series históricas, por ejemplo [L’Hospitalet de Llobregat](https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/cataluna/barcelona-provincia/hospitalet-de-llobregat/historico/). El [extracto utilizado](scripts/oferta-2025.csv) contiene 51 territorios y 276 municipios. Se excluyeron los valores sin precio y las zonas sin correspondencia municipal inequívoca. El precio mostrado por m² se multiplica por 70 m² de partida o por los metros seleccionados.
+2. **Contratos de Cataluña.** El [registro de fianzas de INCASÒL](https://analisi.transparenciacatalunya.cat/d/qww9-bvhh) de enero a diciembre de 2025 recoge 844 municipios. Hay 547 medias numéricas y 297 tramos sin media exacta. En los 26 municipios que también tienen oferta local mostramos ambas cifras y usamos la de oferta. Las 521 medias restantes se aplican si no se ha fijado una superficie. Nunca se convierte un tramo en su punto medio.
+3. **Estimación en 1.863 municipios.** Se parte de la referencia mensual de [SERPAVI 2024, extracción secundaria](https://github.com/albaaa1998-ui/Mapa-alquiler-espana/tree/1a8baff9da3dd518236e4e11349eef537ffeb55b) o, en su defecto, de INCASÒL 2024. Se aplica una sola vez la variación interanual de la oferta provincial a diciembre de 2025. Por ejemplo, 763,33 € en Castellolí con una variación del −0,9 % en Barcelona dan 756,46 €. Es una aproximación. La oferta provincial y los contratos locales pueden evolucionar de manera diferente. Si se fija la superficie, se usa la referencia por m² de SERPAVI donde falta la de oferta. Ceuta conserva el dato de 2024 porque falta la serie provincial en el informe.
+4. **Referencia provincial.** El rayado identifica 5.471 municipios en el modo automático y 5.577 al fijar superficie. Usan la oferta provincial para ese tamaño, salvo que se desactive la sustitución. Se excluyen del recuento de asequibilidad. El ranking permite exigir datos locales del año 2025.
 
-Las dos últimas filas pueden solaparse. Se conserva SERPAVI cuando coinciden ambas fuentes. Las medias de depósitos miden contratos con fianza y pueden diferir en tipología de vivienda y composición de los contratos. La ficha muestra el dato complementario. Nunca se transforma un intervalo en su punto medio. Los 81 importes añadidos entran en la vista mensual y el recuento de asequibilidad. El precio por m² y las medianas provinciales siguen usando exclusivamente SERPAVI.
+El código [rents.ts](src/rents.ts) conserva la base de 2024 sin modificar y calcula las referencias activas. La versión histórica tenía 2.555 precios SERPAVI y 81 complementarios de INCASÒL. Las columnas de [coverage.json](public/coverage.json) de primer nivel describen esa base y el bloque `rents2025` recoge la actualización. Para reproducir los datos se ejecuta `npm run data`. El CSV de oferta está fijado en el repositorio y las huellas de las descargas se comprueban antes de procesarlas. Para renovar la serie hay que revisar precios, fechas, porcentajes y correspondencias con el INE. La app funciona sin consultar servicios externos durante el cálculo.
 
-También se revisaron las [fianzas del Observatorio de Vivienda de Galicia](https://www.observatoriodavivenda.gal/gl/fianzas-dos-alugueiros) y el [catálogo de la Comunidad de Madrid](https://datos.comunidad.madrid/catalogo/). En Galicia se localizó un visor integrado sin un fichero municipal comparable validado. En Madrid aparecieron series por código postal, por tamaño de población e índices de variación. No se equipararon esos índices con euros mensuales. Los anuncios comerciales pueden aportar precios solicitados, sujetos a cambios, duplicados y condiciones de reutilización. La app acepta el importe de un anuncio en la ficha sin extraer datos de portales.
-
-### Validación de referencias de proximidad
+### Validación histórica de proximidad con datos de 2024
 
 En cada municipio SERPAVI se ocultó su alquiler por turno. Se compararon dos estimadores con el precio retirado. El primero es la mediana de los restantes municipios de la provincia. El segundo toma hasta los cinco vecinos más cercanos con precio de SERPAVI de esa provincia, a 30 km o menos. Se exigen al menos tres. Se excluyen del cálculo tanto los datos de fianzas como los valores sustituidos. El presupuesto personal nunca filtra esta muestra.
 
@@ -64,7 +54,7 @@ En cada municipio SERPAVI se ocultó su alquiler por turno. Se compararon dos es
 | 1.176 municipios con menos de 5.000 habitantes | Provincia | 64,05 € | 50 € | 141,98 € |
 | 1.176 municipios con menos de 5.000 habitantes | Cercanos | 44,45 € | 35 € | 96,42 € |
 
-Reproducción con Node 24 mediante `node scripts/validate-rents.mjs`. Los importes son euros por mes. La prueba no mide el error en los municipios sin precio publicado, que pueden ser sistemáticamente distintos. La distancia usa centros geográficos aproximados y puede cruzar el mar o una montaña. La referencia cercana aparece en la ficha con sus componentes y su propio margen presupuestario. El mapa conserva la mediana provincial opcional y el rayado para las zonas sin importe.
+Reproducción con Node 24 mediante `node scripts/validate-rents.mjs`. Los importes son euros por mes. La prueba no mide el error en los municipios sin precio publicado, que pueden ser sistemáticamente distintos. La distancia usa centros geográficos aproximados y puede cruzar el mar o una montaña. Esta validación solo se refiere a 2024. La ficha actual limita la muestra cercana a estimaciones comparables con base SERPAVI. La muestra no cambia los precios del mapa.
 
 ### Privacidad y publicación
 

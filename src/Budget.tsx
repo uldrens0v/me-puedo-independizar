@@ -249,7 +249,7 @@ export function BudgetPanel({
             {fmt(affordable)} de {fmt(priced.length)} municipios
           </b>
           <small>
-            Con precio local asequible{size ? " · " + size + " m²" : ""}
+            Asequibles con base local{size ? " · " + size + " m²" : ""}
           </small>
         </span>
         <strong>{fmt((affordable * 100) / priced.length)} %</strong>
@@ -262,7 +262,7 @@ export function BudgetPanel({
       </button>
       <button className="source" onClick={methods}>
         <Info />
-        Alquileres 2024 · Fuentes y método
+        Alquileres 2025 · Fuentes y método
       </button>
     </aside>
   );

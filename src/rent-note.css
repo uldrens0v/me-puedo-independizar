@@ -1,0 +1,37 @@
+.rentNote small,
+.guide .rentNote small {
+  display: block;
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.rentNote a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.rentNote label,
+.gForm .rentNote label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 0;
+}
+.rentNote select,
+.gForm .rentNote select {
+  max-width: 100%;
+  width: auto;
+  color: var(--ink);
+  background-color: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  font: inherit;
+  min-height: 40px;
+  padding: 6px 10px;
+}
