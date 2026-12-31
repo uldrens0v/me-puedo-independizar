@@ -1,5 +1,6 @@
-import { folds } from "./mark";
+import { symbol } from "./mark";
 import { origin, territory } from "./territory";
+import { unitSource } from "./rents";
 import {
   money,
   distance,
@@ -34,6 +35,8 @@ export function csv(rows: Place[], size: number, center?: Place) {
     "Media INCASÒL 2025",
     "Tramo INCASÒL 2025",
     "Fianzas 2025",
+    "Alquiler mensual por m² (€)",
+    "Origen del alquiler por m²",
     "Base de la estimación 2024",
     "Variación provincial aplicada (%)",
     size ? "Estimación " + size + " m²" : "Referencia mensual (€)",
@@ -63,6 +66,8 @@ export function csv(rows: Place[], size: number, center?: Place) {
         num(t.deposit25?.value),
         quote(t.deposit25?.band ?? ""),
         t.deposit25?.count,
+        num(t.unitRent?.value),
+        quote(unitSource(t)),
         num(t.reference?.kind === "projection" ? t.reference.base : null),
         num(t.reference?.kind === "projection" ? t.reference.change : null),
         num(t.rent),
@@ -335,14 +340,18 @@ export function jobPoster(
   download(canvas.toDataURL(), "ofertas.png");
 }
 
-function drawWordmark(c: CanvasRenderingContext2D) {
+export function drawWordmark(c: CanvasRenderingContext2D) {
   c.save();
   c.translate(66, 42);
   c.scale(1.7, 1.7);
-  for (const [d, fill] of folds) {
-    c.fillStyle = fill;
-    c.fill(new Path2D(d));
-  }
+  c.save();
+  c.translate(2, 4);
+  c.scale(0.135, 0.135);
+  c.lineCap = c.lineJoin = "round";
+  c.lineWidth = 16;
+  c.strokeStyle = "#184cd5";
+  c.stroke(new Path2D(symbol));
+  c.restore();
   c.fillStyle = "#13243b";
   c.font = "760 24px DM,sans-serif";
   c.letterSpacing = "-1.45px";

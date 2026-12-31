@@ -1,6 +1,3 @@
-// A folded map and roof, shared by the masthead and downloadable charts.
-export const folds = [
-  ["M1 12 12 2 12 23 1 31Z", "#629bff"],
-  ["M12 2 23 11 23 31 12 23Z", "#103b9e"],
-  ["M23 11 35 2 35 23 23 31Z", "#1857dc"],
-] as const;
+// The same house-key strokes used for the closing signature in the video.
+export const symbol =
+  "M2 94 C28 70 71 30 96 10 Q101 6 106 11 Q144 47 192 82 M29 71 Q27 118 26 153 Q26 164 37 163 Q72 161 116 159 M72 86 C74 49 137 52 123 87 C117 102 98 99 97 117 M97 137L97 139 M167 66 Q169 97 168 121 C167 159 131 166 130 140 C129 116 165 114 168 139 L237 136 L237 160 M215 139L215 152";

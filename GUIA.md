@@ -2,6 +2,59 @@
 
 Abre **MePuedoIndependizar.html** en el navegador. Si has descargado el ZIP, extráelo primero. El archivo funciona sin conexión. Puedes ignorar las carpetas de desarrollo para usar la aplicación.
 
+## Probar el ejemplo del vídeo
+
+Pulsa **Ver ejemplo · 44 s**. Puedes elegir un capítulo o leer la transcripción sin activar el sonido. **Probar con estas cifras** abre una simulación con 1.800 € netos, 800 € de alquiler, 500 € de gastos, 200 € de ahorro mensual y 3.100 € ahorrados. Puedes editarla sin cambiar tu plan. La copia HTML contiene el vídeo y funciona sin red.
+
+## Comparar pisos y trayectos
+
+1. Pulsa **¿Cuántos m² puedes alquilar?** en la portada. Desde el resultado, la ficha del mapa o **Comparar**, usa **Comparar metros por presupuesto**. En estos tres casos se usa tu límite de alquiler como punto de partida.
+2. Escribe el alquiler máximo, elige la superficie que buscas y pulsa el nombre de una zona para cambiarla. El área de cada dibujo es proporcional a los metros cuadrados estimados. Se muestran metros enteros que caben en el presupuesto según el mismo cálculo que usa el mapa. El precio por m² visible puede estar redondeado. Los planos son orientativos y no indican disponibilidad.
+3. En **Alternativas** puedes sustituir una de las zonas. Para un municipio se muestran las tres opciones más próximas en un radio de 50 km en línea recta. Para una provincia se priorizan los tres municipios más poblados. Solo se incluyen lugares con datos de origen municipal que entren en tu límite para la superficie elegida. Una estimación puede partir de una referencia local de 2024.
+4. Abre **¿Compensa vivir más lejos?**. Indica los días presenciales, el coste y los minutos de ida y vuelta. Puedes usar el importe de un anuncio. Bórralo para recuperar la referencia de la zona. Un abono se suma una vez al mes incluso si teletrabajas todos los días. El coste diario se multiplica por los días presenciales. Los trayectos los introduces tú.
+5. **Ver 45 m²** abre la zona con esa superficie. El precio escrito en la comparación de trayectos solo se utiliza en ese apartado. **Guardar comparativa en PNG** incluye el presupuesto elegido, las zonas y sus referencias. El sueldo, los anuncios y los trayectos quedan fuera de la imagen.
+
+### Dos anuncios de ejemplo
+
+Supón que ir y volver del trabajo desde un piso de 900 € te lleva 30 minutos a pie. Desde otro de 750 € tardas 90 minutos y gastas 6 € por día presencial. Selecciona **Por día presencial** en ambas zonas e indica 0 € para la primera.
+
+| Días presenciales al mes | Piso de 900 € con transporte | Piso de 750 € con transporte | Ahorro del segundo | Tiempo extra al mes |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 900 € | 798 € | 102 € | 8 h |
+| 20 | 900 € | 870 € | 30 € | 20 h |
+| 25 | 900 € | 900 € | 0 € | 25 h |
+
+Con 20 días presenciales ahorras 1,50 € por cada hora extra de viaje. En el día 25 empatan. A partir del 26, el primero cuesta menos. Las cantidades son ficticias y suponen que las tarifas se mantienen.
+
+## Simuladores
+
+En la portada, baja hasta **Simuladores**. Si ya has completado la guía, elige **Simula otros escenarios** en el resultado para partir de tu presupuesto. En el móvil pulsa **Editar** para desplegarlo. Los cambios se comparten entre los simuladores de la misma ventana y se descartan al cerrar. Puedes deshacer los últimos 20 cambios de cifras y ocultar los campos de sueldos y ayudas. Los resultados siguen visibles.
+
+| Quiero saber… | Qué puedo probar |
+| --- | --- |
+| Dónde me alcanza | En el **Observatorio** elige la provincia, el mínimo de habitantes y la fuente. «Solo asequibles» filtra la lista visible. La mediana, la tarjeta y el CSV se refieren a toda la muestra seleccionada. |
+| Cuánto me queda al compartir piso | En **Vivir solo o compartir** elige entre dos y seis partes. Solo se divide el alquiler. Pulsa **Ver el primer año** para trasladar el reparto al calendario. |
+| Cuánto tendré disponible mes a mes | En **Calendario del primer año** indica el mes de entrada, el dinero disponible, la garantía y tu coste de mudanza. Añade gastos o ingresos puntuales y descarga la tabla si quieres conservarla. |
+| Cuánto aportamos cada uno | **Vivir en pareja** descuenta las ayudas comunes y reparte la suma del alquiler, los gastos y el ahorro. Prueba mitades, reparto proporcional o tu propio porcentaje. |
+| Si aguantaré una subida | **Alquiler a cinco años** combina cambios anuales de precios, sueldos y gastos. La tabla señala cuándo aparece un déficit. Es una simulación con tus hipótesis. |
+| Qué coste tendría comprar | Compara los gastos anuales, la cuota, la entrada y la deuda pendiente. La entrada cuenta como dinero necesario al principio. El capital devuelto aumenta tu patrimonio. Ajusta la revalorización y el coste de propiedad. No se incluyen costes de venta, fiscalidad futura ni rentabilidad alternativa de los ahorros. |
+| Cuánto falta para mudarme | **Fecha de mudanza** cuenta primer mes, una fianza, instalación y reserva. El ahorro anterior a la mudanza se puede ajustar por separado. La edad objetivo usa años completos. |
+| Si puedo afrontar una pérdida de empleo | Indica ahorros y prestación mensual neta, si procede, y su duración. Se elimina el primer sueldo y se pausa el ahorro. Las otras ayudas siguen contando. Evita duplicar el paro. |
+
+Para comparar dos empleos, abre **Comparar ofertas de trabajo**. En cada columna despliega **Mudanza y desplazamientos**. Escribe gastos no recuperables y el promedio mensual de días presenciales, con el tiempo total de ida y vuelta por día. La comparación anual supone doce meses con esas condiciones.
+
+## Del resultado a la mudanza
+
+Si has introducido el alquiler de todo el piso, abre **Compartir piso** y elige las partes. Si el alquiler ya corresponde a tu habitación, elige **Analizar un anuncio** directamente para evitar dividirlo otra vez. El plan reparte el alquiler, la fianza y las garantías. El resto de los gastos se introduce por tu parte. Si ya hay una vivienda en el plan, debes marcar que deseas sustituirla antes de transferir el reparto.
+
+El calendario calcula el importe adicional que habría hecho falta al inicio para cubrir tanto la firma como todos los cierres de mes. La primera mensualidad se descuenta al firmar. Si ya incluyes las pagas extra en el sueldo mensual o prorrateas el seguro, evita añadir esas cantidades de nuevo. Los movimientos puntuales se quedan en la vista actual y no se guardan en el JSON del plan. El CSV sí incluye su efecto mensual. La previsión no contempla el orden de los cargos dentro del mes ni la devolución de la fianza.
+
+## Compartir y guardar
+
+En la versión web, **Copiar enlace de la zona** comparte el municipio o la provincia. No incluye el sueldo, el alquiler personalizado ni los datos familiares. El directorio por provincia se consulta con conexión. Los enlaces a portales también requieren internet.
+
+Para conservar las cifras usa **Guardar plan** en el plan de mudanza. Desde la portada puedes pulsar **Abrir plan** y elegir un JSON de la app o de su extensión. Comprueba el resumen antes de sustituir tu presupuesto. El archivo contiene datos económicos sin cifrar.
+
 ## Primera visita
 
 El tutorial acompaña el cálculo con indicaciones breves. **Saltar tutorial** oculta los consejos y conserva lo que has escrito. **Ver tutorial** vuelve a mostrarlos en la pantalla de destino.
@@ -73,7 +126,14 @@ En **Ranking → Distancia y precio máximo** puedes elegir el municipio de orig
 
 En **Ranking**, marca **Solo datos locales de 2025** para ver municipios con una referencia propia del año. La oferta de diciembre se calcula para 70 m². Puedes cambiar la superficie en la ficha. Si no fijas un tamaño, también se usan las medias de contratos de 2025 de INCASÒL donde falta la oferta. Las demás estimaciones parten de 2024 y aplican la variación provincial. En Ceuta se conserva el dato de 2024. El rayado indica que solo hay una referencia provincial.
 
-En el mapa de municipios puedes desmarcar **Usar referencia provincial si falta el precio**. Las zonas sin precio local se verán en gris. El recuento de municipios que encajan en el presupuesto y las sugerencias cercanas siempre usan precios locales.
+En el mapa de municipios puedes desmarcar **Usar el precio provincial si falta el local**. En móvil aparece como **Ref. provincial**. Las zonas sin precio local se verán en gris. El recuento de municipios que encajan en el presupuesto y las sugerencias cercanas siempre usan precios locales.
+
+## Comparar alquileres por metro cuadrado
+
+1. En **Explorar**, pulsa **Municipios** y **€/m²**. El color representa el precio mensual por metro cuadrado. Pulsa un tramo de la leyenda para resaltar las zonas de ese precio. **Presupuesto** recupera los colores según tus ingresos y gastos.
+2. Amplía el mapa, busca un municipio o usa el directorio. La ficha indica la fuente y el año. **≈** indica una estimación con base municipal. **prov.** indica una referencia de la provincia. Una media mensual de contratos puede carecer de datos de superficie.
+3. En **Calcular con el alquiler de un anuncio**, introduce el precio y los metros. Por ejemplo, un piso de 40 m² a 920 € en Madrid sale a 23,00 €/m². La oferta local de diciembre de 2025 fue de 22,30 €/m². Para esos 40 m² la referencia es 892 €, así que el anuncio cuesta 28 € más al mes. **Planificar con este anuncio** conserva el precio y la superficie.
+4. En **Ranking**, ordena por **Menor €/m²** o **Mayor €/m²**. Al ordenar por superficie, **Solo con base municipal** excluye referencias provinciales y **Solo datos locales de 2025** limita la lista a ofertas publicadas por m².
 
 ## Una prueba de dos minutos
 

@@ -1,15 +1,16 @@
 {
   "name": "me-puedo-independizar",
-  "version": "1.9.0",
+  "version": "2.1.0",
   "description": "¿Me puedo independizar? · Mapa de accesibilidad del alquiler en España",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
-    "build": "tsc && vite build --base=./",
+    "build": "tsc && vite build --base=./ && node scripts/directory.mjs && node scripts/pwa.mjs",
+    "extension": "tsc && vite build extension --base=./ --outDir ../dist-extension --emptyOutDir",
     "data": "python3 scripts/data.py && node scripts/map.mjs",
-    "coverage": "vitest run --coverage --coverage.include=src/finance.ts --coverage.include=src/rents.ts --coverage.include=src/payroll.ts --coverage.include=src/moving.ts --coverage.include=src/planFile.ts --coverage.thresholds.lines=90",
+    "coverage": "vitest run --coverage --coverage.include=src/firstYear.ts --coverage.include=src/scenarios.ts --coverage.include=src/finance.ts --coverage.include=src/rents.ts --coverage.include=src/payroll.ts --coverage.include=src/moving.ts --coverage.include=src/planFile.ts --coverage.thresholds.lines=90",
     "offline": "npm run build && python3 scripts/offline.py",
-    "e2e": "AXE=1 python3 scripts/check-guide.py && AXE=1 python3 scripts/check-tutorial.py && AXE=1 python3 scripts/check.py && AXE=1 python3 scripts/check-moving.py && AXE=1 python3 scripts/check-advice.py"
+    "e2e": "AXE=1 python3 scripts/check-guide.py && AXE=1 python3 scripts/check-space.py && AXE=1 python3 scripts/check-tutorial.py && AXE=1 python3 scripts/check.py && AXE=1 python3 scripts/check-moving.py && AXE=1 python3 scripts/check-advice.py && AXE=1 python3 scripts/check-tools.py && python3 scripts/check-year.py && python3 scripts/check-pwa.py && npm run extension && python3 scripts/check-extension.py"
   },
   "license": "UNLICENSED",
   "type": "module",
@@ -21,6 +22,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.86.0",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^24",
     "@types/react": "^19.3.4",

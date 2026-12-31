@@ -14,6 +14,38 @@ En **Buscar vivienda** puedes consultar anuncios de alquiler o venta en la zona 
 
 El [resultado](docs/portales-movil.png) muestra cuánto te queda, qué sueldo necesitarías y cuánto pagarías compartiendo. Desde ahí puedes analizar un anuncio, consultar el [mapa de ayudas](docs/ayudas.png) y buscar municipios por presupuesto, distancia al trabajo, playa o capital. En **Accesibilidad** puedes configurar la lectura y el [mapa con tramas](docs/tramas.png).
 
+## ¿Qué piso te puedes permitir con 750 € al mes?
+
+Abre **¿Cuántos m² puedes alquilar?** en la portada. Con los precios de oferta de diciembre de 2025, el mismo presupuesto equivale a unos **33 m² en Madrid, 47 m² en Valencia o 71 m² en Burgos**. Cambia las zonas, fija una superficie y mira qué alternativas cercanas encajan. Los planos usan una escala común y son ilustrativos. La [imagen para compartir](docs/comparativa-metros.png) incluye el presupuesto de alquiler y omite la nómina.
+
+En **¿Compensa vivir más lejos?** puedes sustituir las referencias por alquileres reales y añadir tiempo y coste de transporte. La app muestra el ahorro mensual, las horas de viaje y, si depende de los días presenciales, cuándo dejas de ahorrar. [Ver el cálculo con dos anuncios de ejemplo](GUIA.md#comparar-pisos-y-trayectos).
+
+[Vídeo de 18 segundos con los planos](docs/Metros.mp4) · [Ejemplo en pantalla](docs/metros.png)
+
+Para generar el vídeo, ejecuta `npm run offline` y después `python3 scripts/demo-space.py` con Playwright, Chromium y FFmpeg. Se guarda en `.cache/space/Metros.mp4`.
+
+## Probar la versión 2.1
+
+Pulsa **Ver ejemplo · 44 s** en la portada. El vídeo incluye una transcripción, cinco capítulos y acceso directo a **Probar con estas cifras**. También puedes abrir [el vídeo](public/ejemplo-zaragoza.mp4) o [el carrusel](docs/Carrusel-Zaragoza.pdf).
+
+![Reproductor con acceso a los capítulos](docs/recorrido.png)
+
+Con un sueldo neto de 1.800 €, 500 € de gastos y 200 € de ahorro, pagar 800 € de alquiler deja 300 € al mes. Repartir el alquiler entre dos deja 700 €. Las cantidades son ficticias. En la guía, elige **Compartir piso** y después **Planificar la mudanza entre 2**. El reparto pasa al plan y a las garantías de entrada.
+
+El [calendario del primer año](docs/calendario.png) parte del dinero disponible al firmar y calcula doce saldos mensuales. Permite añadir hasta doce cobros o pagos puntuales y descargar la previsión en CSV. El primer mes se paga una sola vez. Las decisiones de redondeo y las pruebas se documentan en [Verificación](VERIFICACION.md).
+
+## Herramientas
+
+- **Observatorio** con filtros por provincia, población y tipo de fuente. Exporta una tarjeta vertical de 1.080 × 1.350 o la muestra completa en CSV. La tarjeta enseña el límite de alquiler, que puede dar pistas sobre los ingresos.
+- **Simuladores** para repartir gastos entre dos personas, proyectar cinco años, comparar hipoteca y alquiler, planificar la fecha de mudanza y estimar la duración de los ahorros al perder un sueldo.
+- **Ofertas de empleo** con coste inicial y horas de viaje. Permite distinguir qué trabajo deja más al mes y cuál deja más durante el primer año.
+- **Directorio web** en `/alquiler/` con 52 fichas territoriales y 8.132 enlaces a la calculadora. Un enlace como `/#zona=50297` selecciona Zaragoza sin codificar datos de la persona.
+- **Uso sin conexión** mediante la instalación web o un HTML autónomo. La [extensión opcional para Chromium](extension/LEEME.md) permite pasar el precio de un anuncio a la app mediante un archivo local.
+
+| [Filtrar la muestra](docs/observatorio.png) | [Ejemplo para compartir](docs/tarjeta.png) |
+| --- | --- |
+| ![Observatorio con límite de 540 euros](docs/observatorio.png) | ![Ejemplo de recuento en municipios con oferta de diciembre de 2025](docs/tarjeta.png) |
+
 ## Prueba una mudanza en Zaragoza
 
 Con **1.350 € netos** y un límite del 30 %, el alquiler máximo es de **405 €**. Imagina que pagas la mitad de un piso, tienes 500 € de gastos mensuales y quieres ahorrar otros 150 €.
@@ -52,6 +84,12 @@ El mapa incluye las 50 provincias, Ceuta, Melilla y los **8.132 municipios** del
 
 Los importes de oferta se obtienen multiplicando el precio por m² por la superficie elegida. En Barcelona capital, 20,10 €/m² × 70 m² dan 1.407 € al mes. El precio de un anuncio concreto puede variar. El contador de asequibilidad excluye el rayado y admite estimaciones con base local.
 
+### Mapa del alquiler por m²
+
+En **Explorar → Municipios → €/m²** se puede filtrar el mapa por tramos de precio mensual por metro cuadrado. El buscador, las fichas, el comparador y el CSV también incluyen esta medida. Al introducir la superficie de un anuncio, la ficha y el plan de mudanza calculan la diferencia con la referencia para esa misma superficie.
+
+Hay **2.555 municipios con base local por m²**. En 276 se usa la oferta de diciembre de 2025, en 2.278 se aplica la variación provincial al precio por m² de SERPAVI 2024 y en Ceuta se mantiene el dato histórico. Los otros 5.577 muestran la referencia provincial con rayado o quedan en gris al desactivar la sustitución. Hay 106 municipios con alquiler mensual local y sin referencia propia por superficie. Los contratos sin metros publicados solo aportan un precio mensual.
+
 [Fuentes, fechas y límites](INVESTIGACION.md) · [Catálogo salarial](Salarios.csv) · [Cobertura, URL y huellas de los ficheros](public/coverage.json) · [Atribuciones](public/NOTICE.txt)
 
 ## Desarrollo local
@@ -75,8 +113,9 @@ Abre la URL que imprime Vite. El repositorio incluye los datos procesados. Para 
 | Comando | Resultado |
 | --- | --- |
 | `npm test` | Pruebas unitarias de presupuesto, nómina, territorio, portales, mudanza y archivos |
-| `npm run coverage` | Cobertura de los cinco módulos de cálculo e importación con umbral del 90 % de líneas |
+| `npm run coverage` | Cobertura de los siete módulos de cálculo e importación con umbral del 90 % de líneas |
 | `npm run build` | Comprobación de tipos y web estática en `dist/` con rutas relativas |
+| `npm run extension` | Extensión Manifest V3 en `dist-extension/` |
 | `npm run offline` | Web estática y HTML autónomo con datos y fuentes integrados |
 | `npm run e2e` | Recorridos de navegador y comprobaciones de accesibilidad con axe-core |
 | `npm run data` | Regeneración opcional del mapa. Descarga y valida las fuentes fijadas |
@@ -117,6 +156,8 @@ flowchart LR
 | [rents.ts](src/rents.ts) y [oferta-2025.csv](scripts/oferta-2025.csv) | Precios de oferta, tamaño, fianzas y proyecciones por municipio |
 | [finance.ts](src/finance.ts) y [payroll.ts](src/payroll.ts) | Límites en céntimos, esfuerzo, ingresos mínimos y retención estimada |
 | [territory.ts](src/territory.ts) y [Atlas.tsx](src/Atlas.tsx) | Búsqueda por alias, cobertura y representación de polígonos |
+| [firstYear.ts](src/firstYear.ts) y [FirstYear.tsx](src/FirstYear.tsx) | Flujo de caja al firmar y durante los doce meses siguientes |
+| [Video.tsx](src/Video.tsx) y [recorrido.srt](src/recorrido.srt) | Reproductor, capítulos y transcripción |
 | [moving.ts](src/moving.ts) y [planFile.ts](src/planFile.ts) | Entrada, gastos, ahorro, escenarios y validación de planes |
 | [data.py](scripts/data.py) y [map.mjs](scripts/map.mjs) | Descargas verificadas, cruce de fuentes y simplificación geométrica |
 | [PortalLinks.tsx](src/PortalLinks.tsx) y [portals.ts](src/portals.ts) | Búsqueda de anuncios por municipio o provincia y tipo de operación |

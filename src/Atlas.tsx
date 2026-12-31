@@ -1,5 +1,6 @@
 import { usePatterns } from "./Access";
 import { origin } from "./territory";
+import { unitBand, unitPrice, unitSource, unitText } from "./rents";
 
 import {
   memo,
@@ -8,6 +9,7 @@ import {
   useRef,
   useState,
   useMemo,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import {
@@ -32,6 +34,15 @@ import {
 import { Badge } from "./ui";
 
 const center = { x: 0, y: 0, k: 1 };
+const unitColors = ["#c2e9dc", "#70c5c6", "#4385b9", "#3a3b85", "#cbd3dd"];
+const unitLabels = [
+  "Menos de 7",
+  "7 a 9,99",
+  "10 a 14,99",
+  "15 o más",
+  "Sin datos",
+];
+const patternedColors = ["#87cfed", "#ffe384", "#eea26d", "#ca92c9", "#d3d5d8"];
 type View = typeof center;
 type XY = { x: number; y: number };
 const clamp = (v: number, limit: number) =>
@@ -65,10 +76,12 @@ const Shapes = memo(function Shapes({
   list,
   b,
   filter,
+  byUnit,
 }: {
   list: Place[];
   b: Budget;
   filter: number;
+  byUnit: boolean;
 }) {
   const patterns = usePatterns();
   const layer = useRef<SVGGElement>(null);
@@ -82,22 +95,25 @@ const Shapes = memo(function Shapes({
     if (!elements.length)
       elements.push(...Array.from(layer.current!.querySelectorAll("path")));
     for (let i = 0; i < list.length; i++) {
-      const level = b.level(list[i].rent);
+      const place = list[i];
+      const level = byUnit ? unitBand(place) : b.level(place.rent);
       const dim = filter >= 0 && filter !== level;
-      const code = level + (dim ? 5 : 0) + (patterns ? 10 : 0);
+      const code =
+        level + (dim ? 5 : 0) + (patterns ? 10 : 0) + (byUnit ? 20 : 0);
       if (painted[i] === code) continue;
+      const proxy = byUnit ? place.unitRent?.kind === "province" : place.proxy;
       elements[i].setAttribute(
         "fill",
-        list[i].proxy
+        proxy
           ? `url(#ref-${level})`
           : patterns
             ? `url(#shade-${level})`
-            : colors[level],
+            : (byUnit ? unitColors : colors)[level],
       );
       elements[i].setAttribute("opacity", dim ? "0.18" : "1");
       painted[i] = code;
     }
-  }, [list, b, filter, elements, painted, patterns]);
+  }, [list, b, filter, elements, painted, patterns, byUnit]);
   const province = list[0].id.length === 2;
   return (
     <g
@@ -123,9 +139,15 @@ function visibleLabels(
   towns: Place[],
   v: View,
   labelSize: number,
+  showUnit: boolean,
   pin?: Place,
 ) {
   const font = labelSize / v.k;
+  const width = (p: Place) =>
+    Math.max(
+      p.name.length,
+      showUnit ? (p.unitRent?.kind === "offer" ? 11 : 16) : 7,
+    );
   const points: Place[] = [];
   for (const t of towns) {
     const province = t.id.length === 2;
@@ -146,9 +168,8 @@ function visibleLabels(
     if (
       points.some(
         (p) =>
-          Math.abs(p.y - t.y) < font * (province ? 3.2 : 2.15) &&
-          Math.abs(p.x - t.x) <
-            font * (1.3 + (p.name.length + t.name.length) * 0.31),
+          Math.abs(p.y - t.y) < font * 3.2 &&
+          Math.abs(p.x - t.x) < font * (1.3 + (width(p) + width(t)) * 0.31),
       )
     )
       continue;
@@ -188,11 +209,13 @@ export function Atlas({
   openSize,
 }: Props) {
   const patterns = usePatterns();
-  const palette = patterns
-    ? ["#87cfed", "#ffe384", "#eea26d", "#ca92c9", "#d3d5d8"]
-    : colors;
+  const [byUnit, setByUnit] = useState(false);
+  const palette = patterns ? patternedColors : byUnit ? unitColors : colors;
+  const bands = byUnit ? unitLabels : labels;
+  const band = (p: Place) => (byUnit ? unitBand(p) : b.level(p.rent));
   const [municipal, toggle] = useState(false),
     [filter, setFilter] = useState(-1);
+  const showUnit = municipal || byUnit;
   const [view, setView] = useState<View>(center),
     [tip, setTip] = useState<(XY & { p: Place }) | null>(null);
   const [labelSize, setLabelSize] = useState(18);
@@ -211,14 +234,15 @@ export function Atlas({
     [data, municipal],
   );
   const cities = useMemo(
-    () => visibleLabels(sorted, view, labelSize, focus),
-    [sorted, view, labelSize, focus],
+    () => visibleLabels(sorted, view, labelSize, showUnit, focus),
+    [sorted, view, labelSize, showUnit, focus],
   );
+  useEffect(() => setTip(null), [data, municipal, byUnit]);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const scale = Math.min(width / 1150, height / 1070);
-      if (scale > 0) setLabelSize(Math.max(18, Math.min(43, 11.8 / scale)));
+      if (scale > 0) setLabelSize(Math.max(18, Math.min(48, 12.2 / scale)));
     });
     observer.observe(ref.current!);
     return () => observer.disconnect();
@@ -273,6 +297,7 @@ export function Atlas({
     <div className="atlas">
       <svg
         ref={ref}
+        style={{ "--town-border": Math.min(0.35, 2 / view.k) } as CSSProperties}
         viewBox="-75 -113 1150 1070"
         tabIndex={0}
         role="group"
@@ -388,10 +413,10 @@ export function Atlas({
                 fill={patterns ? "url(#shade-" + i + ")" : color}
               />
               <rect
-                width={3 / view.k}
+                width={2.2 / view.k}
                 height={8 / view.k}
                 fill="#ffffff"
-                opacity=".8"
+                opacity=".68"
               />
             </pattern>
           ))}
@@ -443,6 +468,7 @@ export function Atlas({
             list={municipal ? data.towns : data.provinces}
             b={b}
             filter={filter}
+            byUnit={byUnit}
           />
           {municipal &&
             data.provinces.map((p) => (
@@ -462,7 +488,7 @@ export function Atlas({
               transform={`translate(${t.x} ${t.y}) scale(${1 / view.k})`}
               className={municipal ? "city" : "city provinceLabel"}
               style={{ fontSize: labelSize }}
-              opacity={filter >= 0 && b.level(t.rent) !== filter ? 0.25 : 1}
+              opacity={filter >= 0 && band(t) !== filter ? 0.25 : 1}
             >
               {municipal && (
                 <circle
@@ -472,12 +498,32 @@ export function Atlas({
                   strokeWidth="1.7"
                 />
               )}
-              <text y={municipal ? -10 : -3} data-id={t.id}>
+              <text
+                y={municipal ? -10 - labelSize * 1.15 : -3}
+                data-id={t.id}
+                aria-label={
+                  showUnit
+                    ? [
+                        t.name,
+                        t.unitRent && unitPrice(t.unitRent.value),
+                        unitSource(t),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : undefined
+                }
+              >
                 {t.name.split("/")[0]}
-                {!municipal && t.rent !== null && (
-                  <tspan x="0" dy="1.2em">
-                    {euro(Math.round(t.rent))}
+                {showUnit ? (
+                  <tspan className="mapUnit" x="0" dy="1.15em">
+                    {unitText(t)}
                   </tspan>
+                ) : (
+                  t.rent !== null && (
+                    <tspan x="0" dy="1.2em">
+                      {euro(Math.round(t.rent))}
+                    </tspan>
+                  )
                 )}
               </text>
             </g>
@@ -509,20 +555,44 @@ export function Atlas({
         </g>
       </svg>
 
-      {municipal && (
-        <label className="proxySwitch">
-          <input
-            type="checkbox"
-            checked={allAreas}
-            onChange={(e) => {
-              setFilter(-1);
-              setAllAreas(e.target.checked);
-            }}
-          />
-          <i />
-          Usar el precio provincial si falta el local
-        </label>
-      )}
+      <div className="mapLayers">
+        <div className="toggle" role="group" aria-label="Colorear mapa por">
+          {["Presupuesto", "€/m²"].map((name, i) => (
+            <button
+              key={name}
+              className={byUnit === !!i ? "selected" : ""}
+              aria-pressed={byUnit === !!i}
+              title={
+                i
+                  ? "Alquiler por metro cuadrado al mes"
+                  : "Alquiler según tu presupuesto"
+              }
+              onClick={() => {
+                setByUnit(!!i);
+                setFilter(-1);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        {municipal && (
+          <label className="proxySwitch">
+            <input
+              type="checkbox"
+              aria-label="Usar el precio provincial si falta el local"
+              checked={allAreas}
+              onChange={(e) => {
+                setFilter(-1);
+                setAllAreas(e.target.checked);
+              }}
+            />
+            <i />
+            <span>Usar el precio provincial si falta el local</span>
+            <span>Ref. provincial</span>
+          </label>
+        )}
+      </div>
       <div className="tools">
         {search}
         <button className="sizeTag" onClick={openSize}>
@@ -555,9 +625,13 @@ export function Atlas({
         <div className="pin">
           <button onClick={() => select(focus)}>
             <MapPin />
-            {focus.name}
-            {focus.proxy ? " · Ref. provincial" : ""} ·{" "}
-            {focus.rent ? euro(focus.rent) : "Sin precio"}
+            <span>
+              {focus.name}
+              <small>
+                {focus.rent ? euro(focus.rent) + "/mes" : "Sin precio"}
+                {focus.unitRent && " · " + unitText(focus)}
+              </small>
+            </span>
             <ChevronRight />
           </button>
           <button aria-label="Quitar marcador" onClick={reset}>
@@ -592,16 +666,26 @@ export function Atlas({
       {filter >= 0 && !focus && (
         <button className="pin" onClick={() => setFilter(-1)}>
           <i style={{ background: palette[filter] }} />
-          {labels[filter]} ·{" "}
+          {bands[filter]}
+          {byUnit && filter !== 4 ? " €/m²" : ""} ·{" "}
           {(municipal ? data.towns : data.provinces)
-            .filter((t) => b.level(t.rent) === filter)
+            .filter((t) => band(t) === filter)
             .length.toLocaleString("de-DE")}{" "}
           {municipal ? "municipios" : "provincias"}
           <X />
         </button>
       )}
-      <div className="legend" aria-label="Resaltar por accesibilidad">
-        {labels
+      <div
+        className="legend"
+        role="group"
+        aria-label={
+          byUnit
+            ? "Alquiler mensual por metro cuadrado"
+            : "Resaltar por accesibilidad"
+        }
+      >
+        {byUnit && <b>€/m²</b>}
+        {bands
           .filter((_, i) => (municipal && !allAreas) || i !== 4)
           .map((s, i) => (
             <button
@@ -637,16 +721,28 @@ export function Atlas({
         <div
           className="tip"
           style={{
-            left: Math.min(innerWidth - 235, tip.x + 16),
-            top: Math.min(innerHeight - 155, tip.y + 16),
+            left: tip.x > innerWidth - 300 ? tip.x - 280 : tip.x + 16,
+            top: tip.y > innerHeight / 2 ? undefined : tip.y + 16,
+            bottom:
+              tip.y > innerHeight / 2 ? innerHeight - tip.y + 16 : undefined,
           }}
         >
-          <small>{origin(tip.p)}</small>
           <b>{tip.p.name}</b>
+          <div className="tipUnit">
+            {tip.p.unitRent && unitPrice(tip.p.unitRent.value)}
+            <small>{unitSource(tip.p)}</small>
+          </div>
           <p>
             {tip.p.rent
-              ? euro(tip.p.rent) + " / mes · " + b.effort(tip.p.rent)
+              ? euro(tip.p.rent) + "/mes · " + b.effort(tip.p.rent)
               : "Sin precio"}
+            {tip.p.reference?.kind === "offer" && (
+              <small>Para un piso de {tip.p.reference.area} m²</small>
+            )}
+            {tip.p.rent &&
+              (tip.p.reference?.kind === "deposit" ||
+                (tip.p.unitRent?.kind === "province" && !tip.p.proxy) ||
+                !tip.p.unitRent) && <small>{origin(tip.p)}</small>}
           </p>
           <Badge place={tip.p} b={b} />
         </div>

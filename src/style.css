@@ -483,7 +483,9 @@ hr {
 .atlas > svg {
   display: block;
   width: 100%;
-  height: 100%;
+  --map-offset: clamp(0px, 166px - 12vh, 105px);
+  margin-top: var(--map-offset);
+  height: calc(100% - var(--map-offset));
   user-select: none;
   touch-action: none;
   cursor: grab;
@@ -510,7 +512,7 @@ hr {
   vector-effect: non-scaling-stroke;
 }
 .towns {
-  stroke-width: 0.35;
+  stroke-width: var(--town-border, 0.35);
 }
 [data-id] {
   cursor: pointer;
@@ -544,7 +546,7 @@ path[data-id]:hover {
 .city text {
   paint-order: stroke;
   stroke: #ffffffef;
-  stroke-width: 0.145em;
+  stroke-width: 0.23em;
   stroke-linejoin: round;
   pointer-events: auto;
 }
@@ -565,6 +567,12 @@ path[data-id]:hover {
   font-size: 1.08em;
   font-weight: 780;
   letter-spacing: -0.55px;
+}
+.city .mapUnit {
+  font-size: 1em;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .tools,
@@ -637,6 +645,15 @@ path[data-id]:hover {
 .results button > small {
   flex-shrink: 0;
 }
+.searchRent {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.searchRent b {
+  display: block;
+  color: var(--text);
+  margin-top: 3px;
+}
 .results button:hover,
 .results button[aria-selected="true"] {
   background: var(--tint);
@@ -707,6 +724,10 @@ path[data-id]:hover {
   padding: 8px 11px;
   gap: 7px;
 }
+.legend > b {
+  padding-inline: 5px;
+  font-size: 13px;
+}
 .legend button[aria-pressed="true"] {
   background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--accent);
@@ -737,6 +758,17 @@ i {
   min-height: 40px;
   padding: 0 4px;
 }
+.pin button > span {
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding-block: 4px;
+}
+.pin small {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  line-height: 1.4;
+}
 .pin button + button {
   min-width: 40px;
   border-left: 1px solid var(--line);
@@ -746,8 +778,16 @@ i {
   position: fixed;
   pointer-events: none;
   z-index: 5;
-  width: 220px;
+  width: 264px;
+  overflow-wrap: anywhere;
   padding: 16px;
+}
+.tipUnit {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 .tip b {
   font: 680 21px var(--display);
@@ -961,8 +1001,8 @@ i {
   }
 
   .atlas > svg {
-    margin-top: 106px;
-    height: calc(100% - 244px);
+    margin-top: 146px;
+    height: calc(100% - 284px);
   }
   .pin {
     bottom: 151px;
@@ -972,6 +1012,7 @@ i {
     font-size: 12px;
   }
   .wide .adjust,
+  .wide .mapLayers,
   .wide .tools {
     display: none;
   }
@@ -1024,7 +1065,8 @@ i {
     bottom: 6px;
   }
   .tools {
-    width: 46%;
+    width: 30%;
+    min-width: 180px;
     top: 6px;
   }
   .tools .search {
@@ -1179,7 +1221,7 @@ i {
 }
 @media (max-width: 850px) {
   .city text {
-    stroke-width: 4px;
+    stroke-width: 0.22em;
   }
 }
 

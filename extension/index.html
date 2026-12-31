@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./icon.png" />
+    <title>¿Me puedo independizar?</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>
+      <img alt="" src="./icon.png" width="36" height="36" /> ¿Me puedo
+      independizar?
+    </h1>
+    <button id="detect">Leer alquiler de esta pestaña</button>
+    <p role="status" id="notice">
+      Abre una ficha de alquiler o escribe el precio a mano.
+    </p>
+    <form autocomplete="off">
+      <label
+        >Alquiler total (€)<input
+          id="price"
+          type="number"
+          step=".01"
+          min="0.01"
+          max="999999"
+          required
+          placeholder="Ej. 850"
+      /></label>
+      <label
+        >Personas que pagan<input
+          id="parts"
+          type="number"
+          min="1"
+          max="6"
+          required
+          value="1"
+      /></label>
+      <label
+        >Neto al mes (€)<input
+          id="net"
+          type="number"
+          step=".01"
+          min="0"
+          max="999999"
+          required
+          placeholder="Tu sueldo"
+      /></label>
+      <label
+        >Otros gastos (€)<input
+          id="expenses"
+          type="number"
+          step=".01"
+          min="0"
+          max="999999"
+          required
+          value="450"
+      /></label>
+      <label
+        >Ahorro al mes (€)<input
+          id="saving"
+          type="number"
+          step=".01"
+          min="0"
+          max="999999"
+          required
+          value="150"
+      /></label>
+      <label
+        >Límite de renta (%)<input
+          id="limit"
+          type="number"
+          min="10"
+          max="60"
+          required
+          value="30"
+      /></label>
+    </form>
+    <section role="status">
+      <h2 id="status">Indica alquiler e ingresos</h2>
+      <p id="details">
+        Ajusta los gastos y el ahorro de ejemplo a tu situación.
+      </p>
+    </section>
+    <button id="save" disabled>Descargar plan para la app</button>
+    <p>
+      Usa «Abrir plan» en la app. El JSON contiene importes sin cifrar. Sin
+      historial ni envío de datos.
+    </p>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

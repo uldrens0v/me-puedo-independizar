@@ -17,11 +17,12 @@ css = re.sub(r'url\((?:\./)?([^)]*woff2)\)',
 js = next(dist.glob('assets/*.js')).read_text()
 data = (dist/'map.json').read_text().replace('<', r'\u003c')
 notices = escape((dist / 'NOTICE.txt').read_text())
+video = uri(dist / "ejemplo-zaragoza.mp4","video/mp4")
 icon = re.search(r'<link\s+rel="icon"[^>]+>', (dist/'index.html').read_text()).group()
 page = f''' <!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {icon}<title>¿Me puedo independizar? · Mapa de alquiler en España</title><style>{css}</style>
 <body style="margin:0"><div id="root"></div>
 <div hidden><pre>{notices}</pre></div><script id="snapshot" type="application/json">{data}</script>
-<script type="module">''' + js.replace('</script', r'<\/script') + '</script></body></html>'
+<script type="application/octet-stream" id="videoData">{video}</script><script type="module">''' + js.replace('</script', r'<\/script') + '</script></body></html>'
 Path('MePuedoIndependizar.html').write_text(page)

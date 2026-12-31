@@ -1,4 +1,5 @@
 import { distance, money, type Place, type Plan } from "./finance";
+import { projectRent } from "./rents";
 import { defaultsPay, payroll, type PayProfile } from "./payroll";
 import beaches from "./beaches.json";
 
@@ -73,7 +74,14 @@ export function listingLink(value: string) {
 }
 
 export function referencePrice(p: Place | undefined, area: number) {
-  if (!p || p.rent == null) return null;
+  if (!p) return null;
+  if (area && p.unitRent) {
+    if (p.unitRent.kind === "projection" && p.m2)
+      return projectRent(area * p.m2, p.unitRent.change);
+    if (p.unitRent.kind === "historical" && p.m2) return money(area * p.m2);
+    return money(area * p.unitRent.value);
+  }
+  if (p.rent == null) return null;
   return area && p.reference?.kind === "offer"
     ? money(area * p.reference.unit)
     : p.rent;

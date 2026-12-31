@@ -1,0 +1,112 @@
+.rentSplit {
+  width: 100%;
+  margin: 12px auto;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.rentSplit fieldset {
+  margin: 0 0 17px;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+.rentSplit legend {
+  font-size: 15px;
+  font-weight: 650;
+  padding: 0;
+  margin-bottom: 9px;
+}
+.rentSplit fieldset div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.rentSplit fieldset button {
+  min-height: 44px;
+  background: var(--bg);
+  border: 1px solid var(--sub);
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 720;
+  color: var(--text);
+  justify-content: center;
+  padding: 0;
+}
+.rentSplit fieldset button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.rentSplit .splitChart h3,
+.labDialog .rentSplit .splitChart h3 {
+  margin: 10px 0;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  color: var(--sub);
+}
+.splitRow {
+  margin-top: 13px;
+}
+.splitRow div:first-child,
+.splitGain {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 650;
+}
+.splitRow b {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+.splitTrack {
+  border-radius: 5px;
+  height: 13px;
+  background: var(--bar);
+  margin: 7px 0;
+  overflow: hidden;
+}
+.splitTrack span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 5px;
+  transition: width 0.23s;
+}
+.splitTrack span.shared {
+  background: #08775f;
+}
+.splitTrack span.shortfall {
+  background: #b12f22;
+}
+.dark .splitTrack span.shared {
+  background: #68dbb6;
+}
+.dark .splitTrack span.shortfall {
+  background: #ffafa4;
+}
+.splitGain {
+  margin: 18px 0 11px;
+  background: var(--tint);
+  padding: 14px;
+  border-radius: 10px;
+  color: var(--accent);
+}
+.splitGain strong {
+  font-size: 19px;
+}
+.rentSplit small {
+  color: var(--sub);
+  display: block;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splitTrack span {
+    transition: none;
+  }
+}

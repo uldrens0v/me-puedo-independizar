@@ -4,6 +4,13 @@
 
 Este proyecto sirve una web estática. Vite compila con `--base=./` para resolver el JavaScript, las fuentes y `map.json` desde la carpeta que contiene `index.html`. La aplicación funciona en la raíz de Cloudflare Pages y también bajo el prefijo `/me-puedo-independizar/`. No necesita claves de API, base de datos ni cuentas de usuario.
 
+## Conectar un dominio propio a Cloudflare Pages
+
+1. Si tienes GitHub Student, consulta la [oferta de Name.com](https://www.name.com/partner/github-students). Comprueba el precio de la renovación y que el importe del primer año sea el esperado antes de registrar.
+2. Para usar un dominio raíz, por ejemplo `mepuedoindependizar.app`, añade el dominio como zona en la misma cuenta de Cloudflare que aloja el proyecto. Elige el plan gratuito. Si el dominio ya tiene web o correo, comprueba los registros DNS existentes antes de cambiar los servidores de nombres en el registrador por los que indica Cloudflare.
+3. En **Workers & Pages → me-puedo-independizar → Custom domains → Set up a custom domain**, introduce el dominio y comprueba que esté activo y abra con HTTPS. Consulta la [guía de Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+4. En **Settings → Variables and Secrets** del proyecto de Pages, crea la variable de producción `PUBLIC_SITE_URL` con la URL completa, por ejemplo `https://mepuedoindependizar.app/`. Vuelve a compilar. El valor se usa en los enlaces canónicos, la vista previa al compartir, el mapa del sitio y la tarjeta del observatorio. Si la dejas vacía se mantiene la dirección de Pages.
+
 ## Cloudflare Pages con GitHub
 
 1. Abre [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) y elige **Create application → Continue to Pages** (o **Get started**) → **Import an existing Git repository**.
@@ -56,3 +63,14 @@ Para volver a una versión anterior, crea una reversión del cambio problemátic
 ## Cambiar de propietario o de ruta
 
 Actualiza los enlaces absolutos en la documentación y la URL predeterminada de Cloudflare Pages en [vite.config.ts](../vite.config.ts). Antes de reutilizar el proyecto, revisa [las fuentes y sus condiciones](../INVESTIGACION.md).
+
+## Directorio, PWA y extensión
+
+El comando de compilación genera `dist/alquiler/`, `robots.txt`, `sitemap.xml`, el manifiesto y `sw.js`. Publica el contenido de `dist` completo y conserva las subcarpetas. Configura la URL canónica en Vite antes de compilar para otro dominio. El directorio genera páginas estáticas por código INE con barra final, por ejemplo `/alquiler/50/`.
+
+El trabajador de servicio se registra en la web compilada en HTTPS o localhost. Almacena el HTML principal, la base municipal, los recursos de Vite, el manifiesto, los iconos y avisos. Nunca incluye los archivos del usuario, parámetros personales, la respuesta de red de Cloudflare ni páginas de anuncios. El directorio estático requiere conexión. Una revisión nueva se activa al cerrar las pestañas de la anterior. Para comprobarla, abre la web, espera la confirmación en **Usar sin conexión**, cierra las pestañas y vuelve a entrar.
+
+La extensión se distribuye por separado. El ZIP de la web no contiene la extensión. Consulta [las instrucciones de instalación manual](../extension/LEEME.md).
+
+
+El vídeo de 44 segundos se sirve desde `ejemplo-zaragoza.mp4`. La web lo pide al abrir el reproductor. El trabajador de servicio guarda una copia después de la descarga si el navegador lo permite. El HTML autónomo lo incluye en sus propios datos. El lector de la transcripción y la simulación siguen disponibles ante un fallo de reproducción.

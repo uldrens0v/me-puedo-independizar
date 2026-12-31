@@ -1,7 +1,8 @@
-import type { Ask, Reference } from "./rents";
+import type { Ask, Reference, UnitRent } from "./rents";
 export type Place = {
   asking?: Ask;
   reference?: Reference;
+  unitRent?: UnitRent;
   deposit25?: { value: number | null; count: number; band: string };
   id: string;
   name: string;
@@ -186,6 +187,9 @@ export function validData(data: Data) {
 }
 
 export type Job = {
+  setup?: number;
+  days?: number;
+  minutes?: number;
   id: string;
   pay: number;
   travel: number;

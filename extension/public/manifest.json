@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "¿Me puedo independizar? · Alquiler",
+  "version": "1.0.0",
+  "description": "Calcula el coste de un alquiler y guarda un plan local a partir del anuncio abierto.",
+  "icons": { "128": "icon.png" },
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Analizar alquiler",
+    "default_popup": "index.html"
+  }
+}

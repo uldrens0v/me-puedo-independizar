@@ -1,3 +1,9 @@
+import { Video } from "./Video";
+import { SpaceCompare } from "./SpaceCompare";
+import { ShareZone } from "./ShareZone";
+import { Install } from "./Install";
+import { Modal } from "./ui";
+import { Tools, Shortcuts, type Tool } from "./Tools";
 import { Access } from "./Access";
 import { Actions, Verdict } from "./Result";
 import { Tutorial } from "./Tutorial";
@@ -11,6 +17,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Calculator,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -24,6 +31,7 @@ import {
   X,
   Pencil,
   Compass,
+  PlayCircle,
   BriefcaseBusiness,
   ShieldCheck,
   Wallet,
@@ -91,6 +99,8 @@ type Props = {
   dark: boolean;
   toggleTheme: () => void;
   leave: () => void;
+  offers: () => void;
+  files: ReactNode;
   tutorial: boolean;
   hasHome: boolean;
   setTutorial: (enabled: boolean) => void;
@@ -101,6 +111,7 @@ type Props = {
     target: "map" | "detail" | "near" | "moving",
     price: number | null,
     replaceHome: boolean,
+    parts?: number,
   ) => void;
   size: number;
   resize: (area: number) => void;
@@ -266,6 +277,8 @@ export function Guide({
   dark,
   toggleTheme,
   leave,
+  offers,
+  files,
   tutorial,
   hasHome,
   setTutorial,
@@ -273,19 +286,35 @@ export function Guide({
   size,
   resize,
 }: Props) {
-  const [stage, setStage] = useState<Stage>("destinations");
+  const [extra, panel] = useState<"file" | "install" | "video" | null>(null);
+  const [demo, showDemo] = useState(false);
+  function tryDemo() {
+    panel(null);
+    showDemo(true);
+    openTool("Vivir solo o compartir");
+  }
+  const [tool, openTool] = useState<Tool | null>(null);
+  const [entry] = useState(() => {
+    const id = /^#zona=(\d{2}|\d{5})$/.exec(location.hash)?.[1];
+    return id
+      ? (id.length === 2 ? provinces : towns).find((t) => t.id === id)
+      : undefined;
+  });
+  const [stage, setStage] = useState<Stage>(entry ? "rent" : "destinations");
   const [replaceHome, setReplaceHome] = useState(!hasHome);
   const [editing, setEditing] = useState<{
     price: string;
     custom: boolean;
     size: number;
+    placeId?: string;
+    fromBoard: boolean;
   } | null>(null);
-  const [custom, setCustom] = useState(false);
+  const [custom, setCustom] = useState(!!entry && entry.rent === null);
   const [price, setPrice] = useState("");
   const [unemployed, setUnemployed] = useState(false);
   const [tip, setTip] = useState(0);
   const [region, setRegion] = useState("");
-  const [placeId, select] = useState<string>();
+  const [placeId, select] = useState<string | undefined>(entry?.id);
   const place = placeId
     ? (placeId.length === 2 ? provinces : towns).find((t) => t.id === placeId)
     : undefined;
@@ -358,9 +387,22 @@ export function Guide({
     firstNew.current = -1;
   }, [count]);
   function change(next: Stage) {
+    if (
+      entry &&
+      location.hash === "#zona=" + entry.id &&
+      /^https?:$/.test(location.protocol)
+    ) {
+      window.history.replaceState(
+        null,
+        "",
+        location.pathname + location.search,
+      );
+    }
     setTip(0);
     setEditing(
-      stage === "result" && next === "rent" ? { price, custom, size } : null,
+      stage === "result" && next === "rent"
+        ? { price, custom, size, placeId, fromBoard }
+        : null,
     );
     setStage(next);
     search("");
@@ -374,15 +416,26 @@ export function Guide({
     select(t.id);
     board(local);
     change("rent");
+    if (t.id !== placeId) setEditing(null);
   }
   function browse(id: string) {
     setRegion(id);
     change("towns");
   }
+  function chooseSize(t: Place, target: number) {
+    resize(target);
+    setPrice("");
+    setCustom(!t.unitRent);
+    select(t.id);
+    board(false);
+    change("rent");
+  }
   function back() {
     if (editing) {
       setPrice(editing.price);
       setCustom(editing.custom);
+      select(editing.placeId);
+      board(editing.fromBoard);
       resize(editing.size);
       change("result");
       return;
@@ -418,7 +471,7 @@ export function Guide({
     return (
       <>
         {!local && !q ? (
-          <div className={all ? "gGrid compact" : "gGrid"}>
+          <div className={all ? "gGrid gAll" : "gGrid"}>
             {regions.map((id) => {
               const a = provinces.find((t) => t.id === id);
               const name =
@@ -431,7 +484,7 @@ export function Guide({
                 )[id] ?? a!.name;
               return (
                 <button key={id} onClick={() => browse(id)}>
-                  {!all && <Postcard id={id} />}
+                  <Postcard id={id} />
                   <span className="gCaption">
                     <span>
                       {name}
@@ -648,8 +701,8 @@ export function Guide({
       budget.limit +
       " % de tus ingresos para el alquiler, siempre que puedas cubrir los gastos y el ahorro.",
   };
-  function finish(target: "map" | "detail" | "near" | "moving") {
-    if (place) apply(p, budget, place, target, ownRent, replaceHome);
+  function finish(target: "map" | "detail" | "near" | "moving", parts = 1) {
+    if (place) apply(p, budget, place, target, ownRent, replaceHome, parts);
   }
   function coach(at: number) {
     if (!tutorial || at !== tip) return null;
@@ -766,17 +819,25 @@ export function Guide({
           {titles[stage]}
         </h1>
         {subtitle[stage] && <p className="gLead">{subtitle[stage]}</p>}
-        {!tutorial && stage === "destinations" && (
-          <button
-            className="tourStart"
-            onClick={() => {
-              setTutorial(true);
-              head.current?.focus();
-            }}
-          >
-            <Compass />
-            Ver tutorial
-          </button>
+        {stage === "destinations" && (
+          <div className="introLinks">
+            {!tutorial && (
+              <button
+                className="tourStart"
+                onClick={() => {
+                  setTutorial(true);
+                  head.current?.focus();
+                }}
+              >
+                <Compass />
+                Ver tutorial
+              </button>
+            )}
+            <button className="tourStart" onClick={() => panel("video")}>
+              <PlayCircle />
+              Ver ejemplo · 44 s
+            </button>
+          </div>
         )}
         {coach(0)}
         {index === 0 && (
@@ -794,7 +855,28 @@ export function Guide({
                 else if (q && matches[0]) choose(matches[0]);
               }}
             />
+            {!local && !q && !all && (
+              <SpaceCompare
+                launch="front"
+                find={find}
+                towns={towns}
+                size={size}
+                choose={chooseSize}
+              />
+            )}
             {options()}
+            {!local && !q && !all && (
+              <section className="labSection">
+                <h2>Simuladores</h2>
+                <Shortcuts
+                  open={openTool}
+                  offers={offers}
+                  demo={tryDemo}
+                  load={() => panel("file")}
+                  install={() => panel("install")}
+                />
+              </section>
+            )}
           </>
         )}
         {stage === "rent" && place && (
@@ -860,6 +942,7 @@ export function Guide({
                 </>
               )}
             </section>
+            <ShareZone key={place.id} id={place.id} />
             <div className="gNext rentNext">
               <button className="gPrimary">
                 {editing ? "Actualizar resultado" : "Continuar"} <ArrowRight />
@@ -1063,6 +1146,15 @@ export function Guide({
                 Cambiar alquiler
               </button>
             </section>
+            <SpaceCompare
+              launch="result"
+              find={find}
+              towns={towns}
+              initial={[place]}
+              limit={b.max}
+              size={size}
+              choose={chooseSize}
+            />
             <Actions
               plan={budget}
               place={place}
@@ -1075,6 +1167,9 @@ export function Guide({
             {coach(1)}
             <PortalLinks key={place.id} place={place} />
             {coach(2)}
+            <Block icon={Calculator} title="Simula otros escenarios">
+              <Shortcuts open={openTool} compact />
+            </Block>
             <Block title="Balance mensual" icon={Wallet}>
               <dl>
                 <div>
@@ -1141,11 +1236,68 @@ export function Guide({
             </div>
           </div>
         )}
+        {import.meta.env.PROD &&
+          !document.getElementById("snapshot") &&
+          stage === "destinations" && (
+            <a className="provinceIndex" href="./alquiler/">
+              Consultar los datos de alquiler por provincia
+            </a>
+          )}
         <footer>
           <ShieldCheck aria-hidden="true" />
           Tus datos se quedan en este dispositivo.
         </footer>
       </main>
+      {extra === "video" && (
+        <Video close={() => panel(null)} tryDemo={tryDemo} />
+      )}
+      {extra === "file" && (
+        <Modal title="Abrir plan" variant="labDialog" close={() => panel(null)}>
+          {files}
+        </Modal>
+      )}
+      {extra === "install" && <Install close={() => panel(null)} />}
+      {tool && (
+        <Tools
+          initial={tool}
+          plan={
+            demo
+              ? {
+                  salary: 1800,
+                  pair: false,
+                  other: 0,
+                  expenses: 500,
+                  save: 200,
+                  limit: 30,
+                }
+              : stage === "result"
+                ? budget
+                : plan
+          }
+          saved={demo ? 3100 : 0}
+          example={stage !== "result"}
+          place={
+            demo
+              ? towns.find((t) => t.id === "50297")
+              : stage === "result"
+                ? place
+                : undefined
+          }
+          towns={towns}
+          provinces={provinces}
+          size={size}
+          rent={demo ? 800 : stage === "result" ? rent : null}
+          close={() => {
+            openTool(null);
+            showDemo(false);
+          }}
+          choose={(t) => {
+            openTool(null);
+            showDemo(false);
+            choose(t);
+          }}
+        />
+      )}
     </div>
   );
 }

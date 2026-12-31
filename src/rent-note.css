@@ -12,6 +12,21 @@
   text-underline-offset: 3px;
   white-space: normal;
 }
+.unitLine {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.unitLine b {
+  font-size: 17px;
+}
+.rentNote .unitLine small,
+.guide .rentNote .unitLine small {
+  margin: 0;
+}
 .rentNote label,
 .gForm .rentNote label {
   display: flex;
@@ -39,10 +54,12 @@
 .rentNote small span {
   display: block;
 }
+.listingCompare small {
+  margin-top: 5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
 .rentNote .provenance {
-  background: none;
   color: inherit;
-  border: 0;
-  padding: 0;
   font-weight: 650;
 }

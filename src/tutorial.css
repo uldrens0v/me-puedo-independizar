@@ -3,7 +3,6 @@
   margin: 16px auto;
   padding: 8px 18px 16px;
   border: 1px solid var(--rule);
-  border-left: 4px solid var(--accent);
   background: var(--paper);
   color: var(--text);
   border-radius: 14px;

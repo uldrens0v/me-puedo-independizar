@@ -1,3 +1,4 @@
+import { Tools, type Tool } from "./Tools";
 import { Access, Preferences, settings } from "./Access";
 import { firstVisit, visitKey } from "./visit";
 import { MapTour, tourPages } from "./Tutorial";
@@ -102,6 +103,7 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
   const [tutorial, setTutorial] = useState(first);
   const [tourStep, setTourStep] = useState<number | null>(null);
   const [originalSize, setOriginalSize] = useState(0);
+  const [tool, openTool] = useState<Tool | null>(null);
   const [guided, setGuided] = useState(true);
   const [move, setMove] = useState<MoveState>(emptyMove);
   const [spending, setSpending] = useState<Spending | null>(null);
@@ -199,11 +201,11 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
     mark(t.id);
     go();
   }
-  function openMoving(place?: Place, price?: number) {
+  function openMoving(place?: Place, price?: number, sqm?: number) {
     if (place)
       setMove({
         ...move,
-        home: { ...emptyHome, code: place.id, price: price ?? null },
+        home: { ...emptyHome, code: place.id, price: price ?? null, sqm },
       });
     navigate([...history, "Plan de mudanza"]);
     showPanel(false);
@@ -242,21 +244,53 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
   };
   useEffect(() => {
     function esc(e: KeyboardEvent) {
-      if (e.key === "Escape" && !e.defaultPrevented && page === "Explorar") {
+      if (
+        e.key === "Escape" &&
+        !e.defaultPrevented &&
+        !document.querySelector("dialog[open]") &&
+        page === "Explorar" &&
+        !tool
+      ) {
         showPanel(false);
         expand(false);
       }
     }
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, [page]);
+  }, [page, tool]);
   function toggleTheme() {
     persist("theme", dark ? "light" : "dark");
     setDark(!dark);
   }
+  const files = (
+    <PlanFiles
+      current={{ move, plan, spending, allAreas, size }}
+      places={get}
+      restore={(snapshot) => {
+        setGuided(false);
+        setTutorial(false);
+        setSpending(snapshot.spending);
+        update(snapshot.plan);
+        setProfile({
+          ...defaultsPay,
+          mode: "net",
+          net: String(snapshot.plan.salary),
+          extra: snapshot.plan.familyCosts ?? 0,
+        });
+        setSize(snapshot.size);
+        setArea(snapshot.size || 70);
+        setAllAreas(snapshot.allAreas);
+        setMove(snapshot.move);
+        navigate(["Plan de mudanza"]);
+        show([]);
+        setDirectories([]);
+      }}
+    />
+  );
   if (guided)
     return (
       <Guide
+        files={files}
         data={data}
         resize={resize}
         find={find}
@@ -268,18 +302,26 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
         hasHome={move.home !== emptyHome}
         tutorial={tutorial}
         setTutorial={setTutorial}
+        offers={() => {
+          setTutorial(false);
+          setGuided(false);
+          go("Ofertas");
+        }}
         leave={() => {
           resize(originalSize);
           setTutorial(false);
           setGuided(false);
         }}
-        apply={(p, budget, place, target, price, replaceHome) => {
+        apply={(p, budget, place, target, price, replaceHome, parts = 1) => {
           setProfile(p);
           if (budget.expenses !== plan.expenses) setSpending(null);
           update(budget);
           mark(place.id);
           if (replaceHome)
-            setMove({ ...move, home: { ...emptyHome, code: place.id, price } });
+            setMove({
+              ...move,
+              home: { ...emptyHome, code: place.id, price, parts },
+            });
           if (tutorial && target === "map") advance(0);
           setTutorial(false);
           setGuided(false);
@@ -401,6 +443,7 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
             profile.payCount === 14 &&
             profile.ordinaryOnly
           }
+          tools={() => openTool("Observatorio")}
           moving={() => openMoving()}
           profession={jobsList.find((j) => j.id === profile.job)?.name}
           openSalary={() => go("Profesión y sueldo neto")}
@@ -439,6 +482,23 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
           openSize={() => go("Tipo de alquiler")}
         />
       </main>
+      {tool && (
+        <Tools
+          initial={tool}
+          plan={plan}
+          saved={move.fund.saved}
+          place={get[move.home.code || marker]}
+          rent={move.home.price ?? get[move.home.code || marker]?.rent}
+          towns={towns}
+          provinces={provinces}
+          size={size}
+          close={() => openTool(null)}
+          choose={(t) => {
+            openTool(null);
+            select(t);
+          }}
+        />
+      )}
       {page !== "Explorar" && (
         <Modal
           key={page + history.length}
@@ -472,29 +532,7 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
           )}
           {page === "Plan de mudanza" && (
             <Moving
-              files={
-                <PlanFiles
-                  current={{ move, plan, spending, allAreas, size }}
-                  places={get}
-                  restore={(snapshot) => {
-                    setSpending(snapshot.spending);
-                    update(snapshot.plan);
-                    setProfile({
-                      ...defaultsPay,
-                      mode: "net",
-                      net: String(snapshot.plan.salary),
-                      extra: snapshot.plan.familyCosts ?? 0,
-                    });
-                    setSize(snapshot.size);
-                    setArea(snapshot.size || 70);
-                    setAllAreas(snapshot.allAreas);
-                    setMove(snapshot.move);
-                    navigate(["Plan de mudanza"]);
-                    show([]);
-                    setDirectories([]);
-                  }}
-                />
-              }
+              files={files}
               state={move}
               update={setMove}
               plan={plan}
@@ -552,7 +590,9 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
               locate={locate}
             />
           )}
-          {page === "Detalle" && <Detail p={chosen} ctx={ctx} />}
+          {page === "Detalle" && (
+            <Detail key={chosen.id} p={chosen} ctx={ctx} />
+          )}
           {page === "Ofertas" && (
             <Jobs
               size={size}
@@ -674,6 +714,18 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
                 </a>
                 . Un tramo sin media exacta solo se muestra como información.
               </p>
+              <h3>Alquiler por metro cuadrado</h3>
+              <p>
+                Elige <b>€/m²</b> para comparar el alquiler mensual de zonas
+                distintas. Hay 276 municipios con oferta local, 2.278 con una
+                estimación marcada con ≈ y uno con datos de 2024. En los demás,
+                «prov.» y las rayas indican la referencia provincial.
+              </p>
+              <p>
+                Las fianzas de INCASÒL no indican los metros del piso. Por eso
+                un municipio puede tener una media mensual propia y usar una
+                referencia distinta por m².
+              </p>
               <h3>Si falta un precio local de 2025</h3>
               <p>
                 Si hay una cifra municipal de 2024, estimamos su evolución con
@@ -694,10 +746,10 @@ function App({ raw, first }: { raw: Data; first: boolean }) {
                 El cálculo actual incluye {fmt(priced.length)} de{" "}
                 {fmt(towns.length)} municipios con base local, incluidas las
                 estimaciones. El rayado indica que usamos el precio de oferta de
-                la provincia para la superficie indicada. Puedes desmarcar «Usar
-                referencia provincial» para dejar esas zonas en gris. El
-                recuento de asequibilidad y la simulación salarial excluyen esas
-                sustituciones.
+                la provincia para la superficie indicada. Puedes desmarcar la
+                casilla de referencia provincial para dejar esas zonas en gris.
+                El recuento de asequibilidad y la simulación salarial excluyen
+                esas sustituciones.
               </p>
               <p>
                 Población del{" "}
@@ -800,3 +852,16 @@ async function start() {
   }
 }
 start();
+
+if (
+  import.meta.env.PROD &&
+  !document.getElementById("snapshot") &&
+  "serviceWorker" in navigator &&
+  window.isSecureContext
+) {
+  navigator.serviceWorker
+    .register("./sw.js", { updateViaCache: "none" })
+    .catch(() => {
+      /* Private browsing may disable application caching. */
+    });
+}

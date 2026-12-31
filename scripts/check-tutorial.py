@@ -27,6 +27,10 @@ def click(name):
 
 def audit(name):
     expect(page.locator(".tutorial")).to_be_focused()
+    assert page.locator(".tutorial").evaluate("""el => {
+        const style = getComputedStyle(el);
+        return style.borderLeft === style.borderRight;
+    }"""), name
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
     page.screenshot(path=cache / f"{name}.png")
     if os.getenv("AXE"):
@@ -49,7 +53,7 @@ with sync_playwright() as s:
     click("Saltar tutorial")
     expect(tip).to_have_count(0)
     page.reload()
-    expect(page.locator(".tourStart")).to_be_visible()
+    expect(page.get_by_role("button", name="Ver tutorial",exact=True)).to_be_visible()
     network = "2001:db8::1"
     page.reload()
     expect(tip).to_be_visible()
@@ -58,7 +62,7 @@ with sync_playwright() as s:
     assert page.evaluate('JSON.parse(localStorage["viveaqui.tutorial"]).length') == 2
     for network in ["192.0.2.1", None]:
         page.reload()
-        expect(page.locator(".tourStart")).to_be_visible()
+        expect(page.get_by_role("button", name="Ver tutorial",exact=True)).to_be_visible()
     click("Ver tutorial")
     expect(tip).to_be_visible()
     if os.getenv("AXE"):
@@ -128,7 +132,7 @@ with sync_playwright() as s:
     expect(page.locator("dialog")).to_have_count(0)
     expect(page.locator(".adjust")).to_contain_text("285 €")
     page.reload()
-    expect(page.locator(".tourStart")).to_be_visible()
+    expect(page.get_by_role("button", name="Ver tutorial",exact=True)).to_be_visible()
     page.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw Error('disabled') } })")
     page.reload()
     expect(tip).to_be_visible()

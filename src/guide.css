@@ -952,3 +952,53 @@
     letter-spacing: -0.3px;
   }
 }
+.gGrid.gAll button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+.gAll .gCaption {
+  font-size: clamp(16px, 1.35vw, 19px);
+  flex: 1;
+}
+.gAll .gCaption svg {
+  flex: none;
+}
+@media (max-width: 570px) {
+  .gAll .gCaption {
+    padding: 10px;
+    letter-spacing: -0.3px;
+  }
+  .gAll .gCaption svg {
+    display: none;
+  }
+}
+.shareZone {
+  margin: 10px 0;
+}
+.shareZone button,
+.guide .provinceIndex {
+  font-weight: 640;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 15px;
+}
+.shareZone small {
+  display: block;
+}
+.shareZone input {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  padding: 12px;
+}
+.guide .provinceIndex {
+  margin: 18px auto 0;
+}

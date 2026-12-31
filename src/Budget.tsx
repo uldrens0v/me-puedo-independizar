@@ -22,6 +22,7 @@ import {
 } from "./finance";
 import { Slider } from "./ui";
 type Props = {
+  tools: () => void;
   moving: () => void;
   expenses: () => void;
   itemized: boolean;
@@ -75,6 +76,7 @@ function Money({
   );
 }
 export function BudgetPanel({
+  tools,
   moving,
   expenses,
   itemized,
@@ -224,6 +226,9 @@ export function BudgetPanel({
         <KeyRound />
         Plan de mudanza
         <ChevronRight />
+      </button>
+      <button className="labEntry" onClick={tools}>
+        <TrendingUp /> Observatorio y simuladores
       </button>
       <div
         className="rentChart"

@@ -1,5 +1,6 @@
 import { territory } from "./territory";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { unitText } from "./rents";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { List, Search, X, Bookmark, MapPin, ChevronLeft } from "lucide-react";
 import { type Place, type Budget, labels, colors, euro } from "./finance";
 
@@ -57,7 +58,11 @@ export function Modal({
       className={"dialog " + variant}
       aria-label={title}
       ref={ref}
-      onCancel={close}
+      onCancel={(event) => {
+        // A dialog in a portal can still have another React dialog as parent.
+        event.stopPropagation();
+        close();
+      }}
       onMouseDown={(e) => {
         if (e.target === ref.current) {
           const r = ref.current.getBoundingClientRect();
@@ -105,6 +110,7 @@ export function SearchBox({
   const [term, set] = useState(""),
     [active, highlight] = useState(0);
   const matches = find(term).filter((t) => !omit.includes(t.id));
+  const listId = useId();
   const input = useRef<HTMLInputElement>(null);
   const clear = () => {
     set("");
@@ -132,9 +138,9 @@ export function SearchBox({
         value={term}
         role="combobox"
         aria-expanded={!!term}
-        aria-controls="options"
+        aria-controls={listId}
         aria-activedescendant={
-          term && matches[active] ? "option-" + active : undefined
+          term && matches[active] ? listId + "-" + active : undefined
         }
         onChange={(e) => {
           set(e.target.value);
@@ -157,7 +163,7 @@ export function SearchBox({
               matches.length;
             highlight(n);
             document
-              .getElementById("option-" + n)
+              .getElementById(listId + "-" + n)
               ?.scrollIntoView({ block: "nearest" });
           }
         }}
@@ -185,7 +191,7 @@ export function SearchBox({
       )}
       <div
         className="results"
-        id="options"
+        id={listId}
         role="listbox"
         aria-label="Provincias y municipios"
         hidden={!term}
@@ -197,7 +203,7 @@ export function SearchBox({
               tabIndex={-1}
               role="option"
               aria-selected={i === active}
-              id={"option-" + i}
+              id={listId + "-" + i}
               key={t.id}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(t)}
@@ -210,7 +216,10 @@ export function SearchBox({
                   {t.proxy ? " · Ref. provincial" : ""}
                 </small>
               </span>
-              <small>{t.rent ? euro(t.rent) : "Sin precio"}</small>
+              <small className="searchRent">
+                {t.rent ? euro(t.rent) : "Sin precio"}
+                {t.unitRent && <b>{unitText(t)}</b>}
+              </small>
             </button>
           ))}
         {term && !matches.length && <p>No hay resultados disponibles</p>}

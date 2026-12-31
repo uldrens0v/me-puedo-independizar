@@ -1,9 +1,20 @@
-# Verificación local de ¿Me puedo independizar? 1.9
+# Verificación local de ¿Me puedo independizar? 2.1
+
+## Comprobaciones de la versión 2.1
+
+- `src/space.test.ts` comprueba en los 8.132 municipios con cobertura que el precio de 73 m² permite esos 73 m² y que, al quitar un céntimo, permite 72. Las alternativas excluyen las zonas cuyo único precio por m² procede de la provincia.
+- `src/commute.test.ts` comprueba el coste de abonos y viajes diarios, los empates, el cambio de ahorro al variar los días presenciales y las entradas con coma decimal.
+- `scripts/check-space.py` recorre el comparador sin red entre 320 y 1.440 px. Comprueba los planos, los precios personalizados, el cambio de zona, la exportación PNG y la vuelta al mapa. La guía también prueba el tema oscuro y la recuperación del resultado al cancelar.
+- `scripts/check-year.py` comprueba la reproducción en el HTML autónomo, el salto a un capítulo y el acceso al ejemplo, el reparto de 800 € entre tres, el calendario y su CSV. El reparto reserva para el usuario el céntimo sobrante cuando el alquiler no es divisible. Los gastos únicos y la firma se contabilizan en céntimos. La firma de un alquiler de 800 € entre tres, con un mes de fianza, exige 533,34 € por la parte simulada.
+- `scripts/check-tools.py` recorre los seis simuladores originales, comprueba los resultados, restaura valores, prueba la ocultación de sueldos y descarga los dos formatos del observatorio. Revisa las pantallas a 320, 390 y 1.400 píxeles y ejecuta axe-core con `AXE=1`.
+- `scripts/check-pwa.py` sirve únicamente la compilación, comprueba la navegación del directorio a Zaragoza, lee el enlace copiado y recarga sin red con el trabajador de servicio en dos rutas distintas.
+- `scripts/directory.mjs` verifica la cobertura contra el inventario existente. El informe de 52 territorios está en `dist/alquiler/cobertura.json`. Los datos siguen siendo los de la edición 2025.
+- `scripts/check-extension.py` prueba el panel compilado con una API de pestañas simulada, el lector de precios sobre HTML local y la apertura del JSON en la app. La política del Chromium de pruebas impide instalar extensiones descomprimidas. Quedan pendientes las pruebas de instalación y compatibilidad en anuncios reales.
 
 ## Resultado
 
 - Compilación con TypeScript en modo estricto y Vite. El ZIP incluye el archivo de bloqueo de dependencias.
-- 54 pruebas de Vitest superadas. Cobertura de V8 del 100 % de líneas y funciones de **src/finance.ts**, **src/rents.ts**, **src/payroll.ts**, **src/moving.ts** y **src/planFile.ts**. La métrica solo se refiere a esos archivos y no certifica el cumplimiento fiscal.
+- 125 pruebas de Vitest superadas. La tarea de cobertura se limita a **src/finance.ts**, **src/rents.ts**, **src/payroll.ts**, **src/moving.ts**, **src/scenarios.ts**, **src/firstYear.ts** y **src/planFile.ts**. La métrica no certifica el cumplimiento fiscal.
 - Para los 8.132 municipios y los 52 territorios se comprueba que cada operación genera cuatro o cinco enlaces HTTPS a los dominios previstos. Se distinguen la capital y su provincia, los homónimos y los nombres con artículos. [Ejemplos y límites de la comprobación externa](docs/PORTALES.md).
 - La prueba `scripts/check-guide.py` recorre la guía sin conexión, los 52 territorios, el selector de Gran Canaria, las profesiones, las ayudas, la navegación con teclado y la transferencia del presupuesto al mapa. axe-core comprueba ocho estados de la guía, incluido el tema oscuro.
 - `scripts/check-tutorial.py` simula direcciones IPv4 e IPv6, una red ya conocida, un fallo de consulta y almacenamiento bloqueado. Comprueba el alquiler personalizado, la opción sin trabajo, las ayudas, la edición del precio y el recorrido hasta la mudanza. Revisa el foco y el tamaño de los controles del mapa.

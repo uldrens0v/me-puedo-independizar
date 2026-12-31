@@ -1,0 +1,128 @@
+.commute {
+  margin: 16px 0;
+  padding: 0 14px;
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.commute summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 46px;
+  padding: 8px 0;
+  list-style: none;
+  color: var(--text);
+}
+.commute summary::-webkit-details-marker {
+  display: none;
+}
+.commute summary svg {
+  flex-shrink: 0;
+  color: var(--sub);
+}
+.commute summary svg:last-child {
+  margin-left: auto;
+}
+.commute[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.commute p {
+  margin: 0 0 14px;
+  color: var(--sub);
+}
+.commute small {
+  font-size: 13px;
+}
+.commute > small {
+  margin-top: 10px;
+}
+.tripSettings,
+.tripZones {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.tripZones {
+  margin: 16px 0;
+}
+.commute fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.commute legend {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 680;
+  border-top: 1px solid var(--line);
+  padding: 14px 0 4px;
+}
+.commute label {
+  min-width: 0;
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+.tripZones label {
+  margin-top: 11px;
+}
+.commute input,
+.commute select {
+  display: block;
+  margin: 5px 0;
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--sub);
+  background: var(--bg);
+  color: var(--text);
+}
+.commute input::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+.commute input:disabled {
+  color: var(--sub);
+  background: var(--tint);
+}
+.tripResult {
+  background: var(--tint);
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.tripResult strong {
+  font-size: 19px;
+}
+.tripResult span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+}
+.tripResult svg {
+  flex-shrink: 0;
+}
+.tripDelta {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.tripDelta b {
+  color: var(--accent);
+}
+.tripDelta small:not(:first-child) {
+  margin-top: 5px;
+}
+.tripDelta .tripChange {
+  font-weight: 650;
+  color: var(--text);
+}

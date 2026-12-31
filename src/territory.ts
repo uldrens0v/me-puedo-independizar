@@ -4,16 +4,22 @@ export function withCoverage(data: Data, include: boolean) {
   const provinces = new Map(data.provinces.map((p) => [p.id, p]));
   const towns = include
     ? data.towns.map((t) => {
-        if (t.rent !== null) return t;
+        if (t.rent !== null && t.unitRent) return t;
         const province = provinces.get(t.id.slice(0, 2));
-        return province?.rent == null
-          ? t
-          : {
-              ...t,
-              rent: province.rent,
-              reference: province.reference,
-              proxy: true,
-            };
+        const unitRent =
+          t.unitRent ??
+          (province?.unitRent
+            ? { kind: "province" as const, value: province.unitRent.value }
+            : undefined);
+        if (t.rent !== null || province?.rent == null)
+          return unitRent === t.unitRent ? t : { ...t, unitRent };
+        return {
+          ...t,
+          unitRent,
+          rent: province.rent,
+          reference: province.reference,
+          proxy: true,
+        };
       })
     : data.towns;
   return { ...data, towns };

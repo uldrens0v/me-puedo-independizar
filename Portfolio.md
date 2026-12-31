@@ -1,5 +1,25 @@
 # Material para el portfolio
 
+## Caso de Zaragoza · Versión 2.1
+
+Con 1.800 € netos, ¿te irías a vivir solo a un piso de 800 €?
+
+He probado este caso en Zaragoza con una aplicación que he creado, «¿Me puedo independizar?».
+
+Después de pagar el alquiler, gastar 500 € y apartar 200 € de ahorro, quedan 300 €. El piso se lleva el 44,4 % del sueldo. Si se comparte entre dos y se mantienen los demás gastos, quedan 700 € al mes.
+
+Lo que más me interesaba era ver qué pasa antes de cobrar la primera nómina. En este ejemplo, con un mes de fianza, necesitas 1.600 € solo para entrar. Por eso añadí un calendario que separa el día de la firma de los doce cierres de mes.
+
+La app funciona sin registro y hace los cálculos en el navegador. El mapa incluye 8.132 municipios y distingue los precios locales de 2025 de las estimaciones. También puedes usar el alquiler de un anuncio.
+
+https://me-puedo-independizar.pages.dev/
+
+¿Qué gasto te sorprendió más la primera vez que te mudaste?
+
+#DesarrolloWeb #React #TypeScript #DatosAbiertos
+
+[Vídeo breve](public/ejemplo-zaragoza.mp4) · [Carrusel](docs/Carrusel-Zaragoza.pdf)
+
 ## Demostración del plan de mudanza
 
 [Vídeo vertical de 34 segundos](Mudanza.mp4) · [Informe de ejemplo](docs/Plan-Zaragoza.pdf)

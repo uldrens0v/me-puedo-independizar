@@ -1,3 +1,4 @@
+import { career } from "./scenarios";
 import { origin } from "./territory";
 import { useState } from "react";
 import { jobPoster } from "./export";
@@ -22,6 +23,13 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
     update(jobs.map((j, i) => (i === n ? { ...j, ...value } : j)));
   }
   const balances = jobs.map((j) => netAfterCosts(j, lookup[j.id].rent));
+  const annual = jobs.map((job, i) =>
+    balances[i] === null
+      ? null
+      : career(balances[i]!, job.setup ?? 0, job.days ?? 0, job.minutes ?? 0),
+  );
+  const gap =
+    annual[0] && annual[1] ? money(annual[0].annual - annual[1].annual) : null;
   const [a, b] = balances;
   const diff = a === null || b === null ? null : money(Math.abs(a - b));
   const winner = a !== null && b !== null && a > b ? 0 : 1,
@@ -47,8 +55,17 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
             letter = n === 0 ? "A" : "B",
             rent = j.custom ?? t.rent;
           function field(
-            key: "pay" | "travel" | "custom" | "extra",
+            key:
+              | "pay"
+              | "travel"
+              | "custom"
+              | "extra"
+              | "setup"
+              | "days"
+              | "minutes",
             label: string,
+            unit = "€",
+            max = 999999,
           ) {
             return (
               <label>
@@ -57,9 +74,9 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
                   <input
                     aria-label={label + " " + letter}
                     type="number"
-                    step=".01"
+                    step={unit === "€" ? ".01" : "1"}
                     min="0"
-                    max="999999"
+                    max={max}
                     placeholder={
                       key === "custom"
                         ? t.rent === null
@@ -73,11 +90,19 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
                         [key]:
                           key === "custom" && !e.target.value
                             ? null
-                            : Math.min(999999, Math.max(0, +e.target.value)),
+                            : Math.min(
+                                max,
+                                Math.max(
+                                  0,
+                                  unit === "€"
+                                    ? money(+e.target.value)
+                                    : Math.trunc(+e.target.value),
+                                ),
+                              ),
                       })
                     }
                   />
-                  <span>€</span>
+                  <span>{unit}</span>
                 </div>
               </label>
             );
@@ -115,6 +140,16 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
                     ? "Introduce el alquiler para comparar"
                     : origin(t) + " · " + euro(rent)}
               </small>
+              <details className="workDetail">
+                <summary>Mudanza y desplazamientos</summary>
+                {field("setup", "Gastos iniciales")}
+                {field("days", "Días presenciales al mes", "días", 31)}
+                {field("minutes", "Ida y vuelta al trabajo", "min", 1440)}
+                <small>
+                  Incluye los gastos de instalación que no recuperarás. Excluye
+                  la fianza.
+                </small>
+              </details>
               {balances[n] !== null ? (
                 <>
                   <div className="costBar" aria-hidden="true">
@@ -131,6 +166,16 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
                     <small>Saldo mensual</small>
                     <b>{euro(balances[n]!)}</b>
                   </div>
+                  <div className="between">
+                    <small>Saldo del primer año</small>
+                    <b>{euro(annual[n]!.annual)}</b>
+                  </div>
+                  {!!annual[n]!.hours && (
+                    <small>
+                      {annual[n]!.hours.toLocaleString("es-ES")} h de viaje al
+                      año
+                    </small>
+                  )}
                 </>
               ) : (
                 <p>Falta el salario o el alquiler.</p>
@@ -161,7 +206,7 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
                 Mayor saldo mensual · Oferta {winner === 0 ? "A" : "B"} en{" "}
                 {lookup[jobs[winner].id].name}
               </small>
-              <strong>+{euro(diff * 12)} al año</strong>
+              <strong>+{euro(diff * 12)} al año sin mudanza</strong>
               <div>
                 {euro(diff)} más cada mes. Para igualarla, la oferta{" "}
                 {other === 0 ? "A" : "B"} tendría que pagar{" "}
@@ -170,6 +215,28 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
             </>
           ) : (
             <b>Ambas ofertas dejan el mismo saldo.</b>
+          )}
+          {gap !== null && jobs.some((j) => j.setup) && (
+            <p>
+              Con los gastos iniciales,{" "}
+              {gap === 0 ? (
+                "las dos ofertas empatan el primer año."
+              ) : (
+                <>
+                  la oferta <b>{gap > 0 ? "A" : "B"}</b> deja{" "}
+                  {euro(Math.abs(gap))} más el primer año.
+                </>
+              )}
+            </p>
+          )}
+          {annual[0] && annual[1] && annual[0].hours !== annual[1].hours && (
+            <p>
+              La oferta {annual[0].hours < annual[1].hours ? "A" : "B"} ahorra{" "}
+              {money(
+                Math.abs(annual[0].hours - annual[1].hours),
+              ).toLocaleString("es-ES")}{" "}
+              horas de viaje al año con los días indicados.
+            </p>
           )}
         </div>
       )}
@@ -210,7 +277,8 @@ export function Jobs({ size, jobs, update, find, lookup }: Props) {
         </button>
       </div>
       <small>
-        La imagen incluye los sueldos y gastos. Revísala antes de compartirla.
+        La imagen incluye sueldos y gastos mensuales. Excluye la mudanza y las
+        horas de viaje. Revísala antes de compartirla.
       </small>
       <small>
         El alquiler usa el modo activo del mapa hasta que escribas otro importe.

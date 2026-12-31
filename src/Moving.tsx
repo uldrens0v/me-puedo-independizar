@@ -1,4 +1,6 @@
-import { listingLink, referencePrice } from "./advice";
+import { FirstYear } from "./FirstYear";
+import { listingLink } from "./advice";
+import { ListingComparison } from "./RentNote";
 import type { MoveState } from "./planFile";
 import { type ReactNode, useState } from "react";
 import {
@@ -452,10 +454,7 @@ function Listing({
   size: number;
 }) {
   const [invalid, setInvalid] = useState("");
-  const ref = referencePrice(t, h.sqm ?? 0);
-  const delta = h.price && ref ? money(h.price - ref) : null;
   const url = h.url && listingLink(h.url);
-  const scaled = h.sqm && t?.reference?.kind === "offer";
   return (
     <>
       <details className="listing">
@@ -542,34 +541,11 @@ function Listing({
         </div>
         <small>
           Si la comunidad está incluida, deja el importe a cero. La superficie
-          sirve para comparar un precio escrito con la oferta por m².
+          permite comparar el anuncio con el alquiler por m² de la zona.
         </small>
       </details>
-      {delta != null && ref != null && (
-        <div className="listingCompare" role="status">
-          <b>
-            {delta === 0
-              ? "Igual al precio de la zona"
-              : euro(Math.abs(delta)) +
-                " " +
-                (delta > 0 ? "por encima" : "por debajo") +
-                " del precio de la zona"}
-          </b>
-          <small>
-            {t?.proxy ? "Provincia" : "Zona"} · {euro(ref)}
-            {scaled
-              ? " para " + h.sqm + " m²"
-              : t?.reference?.kind === "offer"
-                ? " para " + t.reference.area + " m²"
-                : size
-                  ? " para " + size + " m²"
-                  : " de referencia, sin ajuste de superficie"}
-            .{" "}
-            {h.sqm && h.price
-              ? euro(h.price / h.sqm) + "/m² en el anuncio."
-              : ""}
-          </small>
-        </div>
+      {t && !!h.price && (
+        <ListingComparison place={t} price={h.price} area={h.sqm ?? 0} size={size} />
       )}
     </>
   );
@@ -959,6 +935,10 @@ export function Moving({
                 />
                 <Stress plan={plan} home={h} reference={ref} m={m} />
                 <ScenarioCosts m={m} />
+                <details className="workDetail cashSchedule">
+                  <summary>Calendario del primer año</summary>
+                  <FirstYear m={m} saved={f.saved} />
+                </details>
                 <div className="actions">
                   <button
                     className="primary"

@@ -1,3 +1,4 @@
+import { RentSplit } from "./RentSplit";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -239,7 +240,7 @@ type ResultProps = {
   profile: PayProfile;
   rent: number | null;
   provinces: Place[];
-  launch: (page: "moving" | "near") => void;
+  launch: (page: "moving" | "near", parts?: number) => void;
   protectedHome: boolean;
 };
 export function Actions({
@@ -256,7 +257,7 @@ export function Actions({
   const required = m ? personalTarget(m.needed, plan) : 0;
   const gross = grossEstimate(required, profile);
   const [parts, setParts] = useState(2);
-  const shared = simulate(plan, { ...emptyHome, parts }, rent);
+
   return (
     <section className="gBlock resultOptions">
       <h2>¿Qué puedes hacer?</h2>
@@ -268,29 +269,32 @@ export function Actions({
         <MapPinned />
         Buscar municipios que puedas pagar
       </button>
-      {m && shared && share && (
+      {m && rent != null && share && (
         <>
           <details>
             <summary>
               Compartir piso · {euro(share.ownRent)} por persona entre dos
             </summary>
-            <label>
-              ¿En cuántas partes dividís el alquiler?
-              <select value={parts} onChange={(e) => setParts(+e.target.value)}>
-                {[2, 3, 4, 5, 6].map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <p role="status">
-              Tu parte sería de <b>{euro(shared.ownRent)}</b>.{" "}
-              {shared.balance < 0 ? "Te faltarían" : "Te quedarían"}{" "}
-              {euro(Math.abs(shared.balance))} al mes.
-            </p>
-            <small>
-              Solo repartimos el alquiler.{" "}
-              {plan.pair && "El cálculo ya incluye los dos ingresos del hogar."}
-            </small>
+            <RentSplit
+              plan={plan}
+              rent={rent}
+              parts={parts}
+              change={setParts}
+            />
+            {protectedHome ? (
+              <small>
+                Para usar el reparto, marca «Sustituir la vivienda actual» en el
+                resultado.
+              </small>
+            ) : (
+              <button
+                className="outline"
+                type="button"
+                onClick={() => launch("moving", parts)}
+              >
+                Planificar la mudanza entre {parts}
+              </button>
+            )}
           </details>
           <details>
             <summary>¿Cuánto tendría que cobrar?</summary>

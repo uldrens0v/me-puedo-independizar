@@ -503,8 +503,173 @@ const scenes: Record<string, [string, string, number, number, React.FC]> = {
   gc: ["#ff997c", "#ffe2a1", 197, 56, Islands],
   "50": ["#f5a296", "#ffe1bf", 83, 50, Zaragoza],
 };
+// Provincial landscape variations, not depictions of individual monuments.
+function landscape(id: string): (typeof scenes)[string] {
+  const n = Number(id),
+    north = ["15", "27", "33", "36", "39", "20"].includes(id),
+    beach = [
+      "03",
+      "04",
+      "07",
+      "11",
+      "12",
+      "17",
+      "18",
+      "21",
+      "30",
+      "35",
+      "38",
+      "43",
+      "51",
+      "52",
+    ].includes(id),
+    peaks = [
+      "01",
+      "05",
+      "09",
+      "18",
+      "20",
+      "22",
+      "24",
+      "25",
+      "26",
+      "31",
+      "32",
+      "33",
+      "34",
+      "39",
+      "40",
+      "42",
+      "44",
+    ].includes(id),
+    plains = ["02", "13", "16", "19", "45"].includes(id);
+  const coast = north || beach;
+  const hill = north
+    ? "#4a937e"
+    : beach
+      ? "#6a9caa"
+      : peaks
+        ? "#707ba0"
+        : "#cf804e";
+  const x = 56 + ((n * 73) % 205);
+  function Scene() {
+    return (
+      <>
+        <Cloud
+          x={n % 2 ? 175 : 11}
+          y={22 + (n % 16)}
+          s={0.68 + (n % 4) * 0.11}
+        />
+        <Birds x={x > 140 ? 42 : 245} y={25 + (n % 24)} />
+        <g transform={n % 2 ? "translate(320 0) scale(-1 1)" : undefined}>
+          {peaks ? (
+            <>
+              <path
+                fill={hill}
+                d="M-5 80 46 41 72 56 119 14 178 65 211 44 260 77 296 58 322 80V144H0Z"
+              />
+              <path
+                fill="#fff1d2"
+                d="M84 45 119 14 152 43 123 31 117 38 107 34Z"
+              />
+            </>
+          ) : (
+            <path fill={hill} d="M0 75Q65 39 118 68T238 59T340 68V140H0Z" />
+          )}
+          <path
+            fill={north ? "#1e665f" : peaks ? "#485878" : "#984659"}
+            d="M0 83Q37 50 130 81T330 56V140H0Z"
+          />
+          <Town y={112} seed={n} />
+          <g transform={`translate(${x} ${5 + (n % 10)})`}>
+            {plains ? (
+              <>
+                <path d="M-21 100 -13 56 13 56 21 100Z" fill="#fff8d8" />
+                <path d="M-17 57 0 36 17 57Z" fill="#31556c" />
+                <path d="M-4 102V89a5 5 0 0 1 10 0v13" fill="#74373e" />
+                <g
+                  transform={`translate(0 60) rotate(${n * 7})`}
+                  stroke="#673840"
+                  strokeWidth="3"
+                >
+                  {repeat(4, (i) => (
+                    <path
+                      transform={`rotate(${i * 90})`}
+                      d="M0 0v-43h6v32H0"
+                      fill="#f3b974"
+                    />
+                  ))}
+                </g>
+              </>
+            ) : coast ? (
+              <>
+                <path fill="#fff2c7" d="M-13 100 -7 48H7L13 100Z" />
+                <path
+                  fill="#d55b40"
+                  d="M-8 56H8L10 69H-10ZM-11 84H11L13 98H-13ZM-13 38 0 29 13 38Z"
+                />
+                <path
+                  stroke="#273946"
+                  fill="#ffdd80"
+                  strokeWidth="3"
+                  d="M-13 48H13M-7 47V38H7V47"
+                />
+              </>
+            ) : (
+              <>
+                <path d="M-27 100V66H10V35H30V100Z" fill="#ffcc72" />
+                <path
+                  fill="#bd553b"
+                  d="M-33 68 -9 51 12 68ZM7 36 20 12 33 36ZM22 37H30V100H22Z"
+                />
+                <path
+                  fill="#523751"
+                  d="M-13 100V85a6 6 0 0 1 12 0v15M16 53V44a4 4 0 0 1 8 0v9Z"
+                />
+              </>
+            )}
+          </g>
+          {coast ? (
+            <>
+              <Water y={108} color={north ? "#247785" : "#128eb2"} />
+              <path d="M60 121h41l-6 7H66Z" fill="#254353" />
+              <path fill="#fff1bc" d="M79 119H62L79 95ZM82 119V99L98 119Z" />
+              {beach && <Palm x={294} y={62} s={0.9} />}
+            </>
+          ) : (
+            <>
+              <Trees y={127} color={peaks ? "#255456" : "#737e44"} />
+              <path
+                fill={peaks ? "#e1ab64" : "#f9b951"}
+                d="M0 119Q108 115 320 144H0Z"
+              />
+              <path fill="#143f46" d="M0 151Q200 105 320 119V147Z" />
+              {repeat(4, (i) => (
+                <ellipse
+                  cx={30 + i * 18}
+                  cy={99 + i * 5}
+                  rx={6}
+                  ry={31 - i * 3}
+                  fill="#17494a"
+                />
+              ))}
+            </>
+          )}
+        </g>
+      </>
+    );
+  }
+  return [
+    north ? "#83cbd3" : peaks ? "#94c1eb" : n % 2 ? "#f39777" : "#72cbda",
+    n % 2 ? "#ffde9a" : "#fee8c9",
+    318 - x,
+    33 + (n % 17),
+    Scene,
+  ];
+}
+
 export function Postcard({ id }: { id: string }) {
-  const [top, bottom, x, y, Scene] = scenes[id];
+  const [top, bottom, x, y, Scene] = scenes[id] ?? landscape(id);
   return (
     <svg
       className="postcard"

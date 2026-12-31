@@ -1,5 +1,8 @@
 import { capitalDistance, shore } from "./advice";
-import { RentNote } from "./RentNote";
+import { Commute } from "./Commute";
+import { SpaceCompare } from "./SpaceCompare";
+import { ListingComparison, RentNote } from "./RentNote";
+import { unitText, unitPrice, unitSource } from "./rents";
 import { PortalLinks } from "./PortalLinks";
 import { RentalEvidence } from "./RentalEvidence";
 import {
@@ -36,7 +39,7 @@ import { Badge, Favorite, SearchBox } from "./ui";
 import { poster, downloadCSV } from "./export";
 export type Context = {
   radius: (p: Place) => void;
-  openMoving: (p: Place, price?: number) => void;
+  openMoving: (p: Place, price?: number, sqm?: number) => void;
   provinces: Place[];
   directory: (id: string) => void;
   find: (s: string) => Place[];
@@ -77,6 +80,10 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
   const rent = p.rent,
     added = compared.includes(p);
   const [quote, setQuote] = useState("");
+  const [surface, setSurface] = useState("");
+  const sqm = Number(surface);
+  const validSurface =
+    !surface || (Number.isInteger(sqm) && sqm >= 1 && sqm <= 5000);
   const offer = Number(quote);
   const validOffer =
     Number.isFinite(offer) &&
@@ -137,6 +144,18 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
           </>
         )}
       </div>
+      <SpaceCompare
+        launch="detail"
+        initial={[p]}
+        size={size}
+        towns={towns}
+        find={ctx.find}
+        limit={b.max}
+        choose={(t, area) => {
+          ctx.resize(area);
+          if (t.id !== p.id) select(t);
+        }}
+      />
       <PortalLinks key={p.id} place={p} />
       {rent !== null ? (
         <>
@@ -227,22 +246,47 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
               />
             </div>
           </label>
+          <label>
+            Superficie del anuncio (m², opcional)
+            <div className="input">
+              <input
+                type="number"
+                min="1"
+                max="5000"
+                inputMode="numeric"
+                placeholder="Ej. 45"
+                value={surface}
+                aria-invalid={!validSurface}
+                onChange={(e) => setSurface(e.target.value)}
+              />
+            </div>
+          </label>
+          {!validSurface && (
+            <p role="alert">Indica entre 1 y 5.000 m², sin decimales.</p>
+          )}
+          {validOffer && validSurface && (
+            <ListingComparison place={p} price={offer} area={sqm} size={size} />
+          )}
           {validOffer ? (
             <p aria-live="polite">
-              Saldo tras gastos y ahorro: {euro(b.balance(offer))}. Ingresos
-              necesarios: {euro(b.needed(offer))}. El alquiler supone un{" "}
-              {b.effort(offer)} de tus ingresos .{" "}
+              {b.balance(offer) < 0
+                ? "Te faltan " +
+                  euro(-b.balance(offer)) +
+                  " para cubrir los gastos y el ahorro."
+                : "Tras los gastos y el ahorro te quedan " +
+                  euro(b.balance(offer)) +
+                  "."}{" "}
+              Necesitas {euro(b.needed(offer))} de ingresos.{" "}
+              {b.income > 0 &&
+                "El alquiler supone un " +
+                  b.effort(offer) +
+                  " de tus ingresos. "}
               {offer > b.max
                 ? "Supera tu presupuesto en " + euro(offer - b.max)
                 : "Dentro de tu presupuesto, con " +
                   euro(b.max - offer) +
                   " de margen"}
-              .{" "}
-              {rent &&
-                "El anuncio cuesta " +
-                  euro(Math.abs(offer - rent)) +
-                  (offer >= rent ? " más" : " menos") +
-                  " que la referencia seleccionada."}
+              .
             </p>
           ) : (
             quote && (
@@ -251,10 +295,16 @@ export function Detail({ p, ctx }: { p: Place; ctx: Context }) {
               </p>
             )
           )}
-          {validOffer && (
+          {validOffer && validSurface && (
             <button
               className="primary"
-              onClick={() => ctx.openMoving(p, Math.round(offer * 100) / 100)}
+              onClick={() =>
+                ctx.openMoving(
+                  p,
+                  Math.round(offer * 100) / 100,
+                  sqm || undefined,
+                )
+              }
             >
               Planificar con este anuncio <ChevronRight />
             </button>
@@ -310,6 +360,18 @@ export function Comparison({ ctx }: { ctx: Context }) {
           pick={(p) => compare([...places, p])}
         />
       )}
+      <SpaceCompare
+        launch="compare"
+        initial={places}
+        size={size}
+        towns={towns}
+        find={find}
+        limit={b.max}
+        choose={(t, area) => {
+          ctx.resize(area);
+          select(t);
+        }}
+      />
       {!places.length ? (
         <div className="empty">
           <ArrowLeftRight />
@@ -353,6 +415,10 @@ export function Comparison({ ctx }: { ctx: Context }) {
                   <strong>{p.rent ? euro(p.rent) : "Sin precio"}</strong>
                   <Badge place={p} b={b} />
                 </div>
+                <small>
+                  {p.unitRent && <b>{unitPrice(p.unitRent.value)} · </b>}
+                  {unitSource(p)}
+                </small>
                 <div className="bar">
                   <span
                     style={{
@@ -386,6 +452,7 @@ export function Comparison({ ctx }: { ctx: Context }) {
             ¹ Saldo tras alquiler, gastos y ahorro. La línea vertical representa
             tu límite.
           </small>
+          <Commute places={places} size={size} />
           {prices.length >= 2 && (
             <div className="summary">
               Diferencia anual entre el alquiler más bajo y el más alto con
@@ -426,6 +493,22 @@ export const defaults = {
   n: 30,
 };
 export type Filters = typeof defaults;
+function matchesSource(t: Place, f: Filters, byUnit: boolean) {
+  if (byUnit && !t.unitRent) return false;
+  if (!f.localOnly && !f.observedOnly) return true;
+  if (t.id.length !== 5) return false;
+  if (byUnit)
+    return f.observedOnly
+      ? t.unitRent?.kind === "offer"
+      : t.unitRent?.kind !== "province";
+  if (t.proxy || t.rent === null) return false;
+  return (
+    !f.observedOnly ||
+    t.reference?.kind === "offer" ||
+    t.reference?.kind === "deposit"
+  );
+}
+
 export function Ranking({
   ctx,
   saved,
@@ -451,6 +534,7 @@ export function Ranking({
     [center, towns],
   );
   const findTown = useMemo(() => territorialSearch(towns), [towns]);
+  const byUnit = f.order === "unit-low" || f.order === "unit-high";
   const rows = useMemo(() => {
     const q = norm(f.term);
     const filtered = (saved ? [...towns, ...provinces] : towns).filter(
@@ -460,12 +544,7 @@ export function Ranking({
         (!hubs || hubs.has(t.id)) &&
         (!km || (km.get(t.id) ?? Infinity) <= f.radius) &&
         (!f.ceiling || (t.rent !== null && t.rent <= Number(f.ceiling))) &&
-        (!f.localOnly || (t.id.length === 5 && t.rent !== null && !t.proxy)) &&
-        (!f.observedOnly ||
-          (!t.proxy &&
-            t.id.length === 5 &&
-            (t.reference?.kind === "offer" ||
-              t.reference?.kind === "deposit"))) &&
+        matchesSource(t, f, byUnit) &&
         (!f.province || t.province === f.province) &&
         t.pop >= f.minimum &&
         (!f.affordable || b.level(t.rent) === 0) &&
@@ -476,11 +555,15 @@ export function Ranking({
       if (f.order === "near" && km) return km.get(a.id)! - km.get(z.id)!;
       if (f.order === "name") return a.name.localeCompare(z.name, "es");
       if (f.order === "popular") return z.pop - a.pop;
+      if (byUnit && a.unitRent && z.unitRent) {
+        const diff = a.unitRent.value - z.unitRent.value;
+        return (f.order === "unit-low" ? diff : -diff) || z.pop - a.pop;
+      }
       if (a.rent === null || z.rent === null)
         return Number(a.rent === null) - Number(z.rent === null);
       return ascending ? a.rent - z.rent : z.rent - a.rent;
     });
-  }, [f, saved, ids, towns, provinces, b, km, hubs]);
+  }, [f, saved, ids, towns, provinces, b, km, hubs, byUnit]);
   const patch = (v: Partial<Filters>) => update({ ...f, n: 30, ...v });
   return (
     <>
@@ -577,6 +660,8 @@ export function Ranking({
               <option value="popular">Más poblados</option>
               <option value="low">Más baratos</option>
               <option value="high">Más caros</option>
+              <option value="unit-low">Menor €/m²</option>
+              <option value="unit-high">Mayor €/m²</option>
               <option value="name">Nombre (A–Z)</option>
             </select>
           </div>
@@ -729,14 +814,22 @@ export function Ranking({
                       " · " + fmt(Math.round(km.get(p.id)! * 10) / 10) + " km"}
                     {f.beach && " · Playa a " + fmt(shore[p.id]) + " km"}
                     {hubs && " · Capital a " + fmt(hubs.get(p.id)!) + " km"}
-                    {" · " + origin(p)}
+                    {" · " + (byUnit ? unitSource(p) : origin(p))}
+                    {byUnit && p.rent != null && " · " + euro(p.rent) + "/mes"}
+                    {!byUnit && p.unitRent && " · " + unitText(p)}
                     {f.affordable &&
                       p.rent != null &&
                       " · Te quedan " + euro(b.balance(p.rent)) + " al mes"}
                   </small>
                 </span>
                 <Badge place={p} b={b} />
-                <b>{p.rent ? euro(p.rent) : "—"}</b>
+                <b>
+                  {byUnit && p.unitRent
+                    ? unitPrice(p.unitRent.value)
+                    : p.rent
+                      ? euro(p.rent)
+                      : "—"}
+                </b>
               </button>
               <Favorite p={p} ids={ids} toggle={toggle} />
             </div>

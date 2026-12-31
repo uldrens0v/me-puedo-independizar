@@ -8,6 +8,7 @@ import {
 } from "./territory";
 import { type Data, type Place, type Budget, euro, fmt, norm } from "./finance";
 import { Badge } from "./ui";
+import { unitText } from "./rents";
 
 export type DirectoryState = { id: string; query: string; limit: number };
 type Props = {
@@ -65,6 +66,7 @@ export function Directory({ data, b, initial, select, locate }: Props) {
                 <small>
                   {territory(p)} · {groups.get(p.id)!.length}{" "}
                   {groups.get(p.id)!.length === 1 ? "municipio" : "municipios"}
+                  {" · " + unitText(p)}
                 </small>
               </span>
               <b>{euro(p.rent!)}</b>
@@ -114,6 +116,7 @@ export function Directory({ data, b, initial, select, locate }: Props) {
                 <small>
                   {t.id} · {origin(t)}
                 </small>
+                <small>{unitText(t)}</small>
               </span>
               <Badge place={t} b={b} />
               <b>{t.rent ? euro(t.rent) : "—"}</b>

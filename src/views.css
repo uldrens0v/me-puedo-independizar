@@ -687,18 +687,24 @@ summary {
 .directory .alternative .badge {
   width: 26%;
 }
-.provenance {
-  border-left: 3px solid var(--accent);
-  padding: 4px 12px;
-}
-.proxySwitch {
+.mapLayers {
   position: absolute;
-  display: flex;
-  gap: 8px;
-  align-items: center;
   top: 80px;
   left: 25px;
   z-index: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.mapLayers .toggle button {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+.proxySwitch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--rule);
@@ -715,13 +721,37 @@ summary {
 .proxySwitch i {
   background: repeating-linear-gradient(125deg, #90a7bf 0 3px, #fff 3px 6px);
 }
-@media (max-width: 850px) {
-  .proxySwitch {
+.proxySwitch span:last-child {
+  display: none;
+}
+@media (max-width: 1160px) {
+  .mapLayers {
     left: 12px;
+    gap: 6px;
+  }
+  .proxySwitch span:first-of-type {
+    display: none;
+  }
+  .proxySwitch span:last-child {
+    display: block;
+  }
+}
+@media (max-width: 850px) {
+  .mapLayers {
     top: 113px;
+    max-width: calc(100% - 24px);
+  }
+  .mapLayers .toggle button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .proxySwitch {
     font-size: 11px;
     padding: 6px;
     gap: 4px;
+  }
+  .proxySwitch input {
+    flex-shrink: 0;
   }
   .directory .alternative .badge {
     display: none;
@@ -736,10 +766,10 @@ summary {
   }
 }
 @media (max-height: 610px) and (max-width: 850px) {
-  .proxySwitch {
-    top: auto;
-    bottom: 55px;
-    max-width: 205px;
+  .mapLayers {
+    top: 96px;
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 .provStats {
@@ -751,8 +781,10 @@ summary {
   margin-top: 5px;
 }
 @media (min-width: 851px) and (max-height: 790px) {
+  .mapLayers {
+    top: 72px;
+  }
   .proxySwitch {
-    top: 68px;
     font-size: 11px;
     padding: 6px;
   }
