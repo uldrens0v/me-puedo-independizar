@@ -43,7 +43,10 @@ def audit(name):
 
 with sync_playwright() as s:
     browser = s.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    page = browser.new_page(viewport=dict(width=390, height=844), reduced_motion="reduce")
+    # Keep every reload on the simulated network. check-pwa.py exercises the
+    # actual service worker against an HTTP server in a separate context.
+    page = browser.new_page(viewport=dict(width=390, height=844), reduced_motion="reduce",
+                            service_workers="block")
     page.set_default_timeout(6500)
     page.route("**/*", respond)
     page.on("pageerror", lambda e: errors.append(str(e)))

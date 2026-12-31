@@ -58,7 +58,9 @@ def start(p):
 
 with sync_playwright() as s:
     browser = s.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    page = start(browser.new_page(viewport=dict(width=1440, height=900)))
+    # The mock origin and injected map error must go through page.route, even
+    # after reload. The real caching behaviour is covered by check-pwa.py.
+    page = start(browser.new_page(viewport=dict(width=1440, height=900), service_workers="block"))
     page.route("**/*", local)
     page.goto(URL)
     click("Ir al mapa")
