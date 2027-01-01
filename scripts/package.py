@@ -6,7 +6,7 @@ import json
 root = Path(__file__).resolve().parents[1]
 output = root.parent
 version = ".".join(json.loads((root / "package.json").read_text())["version"].split(".")[:2])
-portable = ["MePuedoIndependizar.html", "Ejemplo-Zaragoza.json", "localhost.py", "GUIA.md"]
+portable = ["MePuedoIndependizar.html", "localhost.py"]
 
 
 def files_in(folder):
@@ -35,16 +35,17 @@ if __name__ == "__main__":
     package("-local", {name: root / name for name in portable})
     extension = {str(f.relative_to(root / "dist-extension")): f for f in files_in("dist-extension")}
     assert {"index.html", "manifest.json", "icon.png"} <= extension.keys()
-    package("-extension", {**extension, "LEEME.md": root / "extension/LEEME.md"})
+    package("-extension", extension)
     web = {str(f.relative_to(root / "dist")): f for f in files_in("dist")}
     assert {"index.html", "sw.js", "map.json", "alquiler/index.html"} <= web.keys()
     package("-web", web)
-    project = {root / name for name in portable + [
+    project = {root / name for name in [
         ".gitignore", ".gitattributes", "package.json", "package-lock.json", "index.html",
-        "tsconfig.json", "vite.config.ts", ".node-version", "Salarios.csv", "Mudanza.mp4",
-        "MePuedoIndependizar.mp4", "preview.png", "Ofertas.png",
+        "tsconfig.json", "vite.config.ts", ".node-version", "README.md", "localhost.py",
+        "public/compartir.png", "public/NOTICE.txt", "scripts/oferta-2025.csv",
     ]}
-    project.update(root.glob("*.md"))
-    for folder in ("src", "scripts", "public", "docs", "extension", "dist", ".github/workflows"):
-        project.update(files_in(folder))
+    sources = {".tsx", ".ts", ".css", ".py", ".js", ".mjs", ".html",
+               ".json", ".webmanifest", ".yml", ".yaml"}
+    for folder in ("src", "scripts", "public", "extension", ".github/workflows"):
+        project.update(f for f in files_in(folder) if f.suffix in sources)
     package("", {str(p.relative_to(root)): p for p in project})

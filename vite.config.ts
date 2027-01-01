@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { icons } from "./scripts/icons";
 
 // Las URL de previsualización incluyen un prefijo con el identificador de la compilación.
 function siteUrl(deployment: string | undefined, custom?: string) {
@@ -23,6 +24,7 @@ function siteUrl(deployment: string | undefined, custom?: string) {
 }
 
 export default defineConfig({
+  plugins: [icons("site")],
   define: {
     "import.meta.env.SITE_URL": JSON.stringify(
       siteUrl(process.env.CF_PAGES_URL, process.env.PUBLIC_SITE_URL),

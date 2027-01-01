@@ -14,7 +14,6 @@ const files = [
 ];
 const hash = createHash("sha256");
 for (const f of files) hash.update(f).update(readFileSync("dist/" + f));
-hash.update(readFileSync("dist/ejemplo-zaragoza.mp4"));
 const template = readFileSync("scripts/worker.js", "utf8");
 const revision = hash.update(template).digest("hex").slice(0, 20);
 writeFileSync(

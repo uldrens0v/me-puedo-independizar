@@ -26,32 +26,6 @@ self.addEventListener("fetch", (event) => {
   // Never cache query strings, network diagnostics, external listings or user data.
   if (event.request.mode === "navigate") url.search = "";
   const key = url.href === root ? urls[0] : url.href;
-  // The optional clip is requested in full only when the viewer is opened.
-  if (
-    key === new URL("ejemplo-zaragoza.mp4", root).href &&
-    !event.request.headers.has("range")
-  ) {
-    event.respondWith(
-      (async () => {
-        const store = await caches.open(name);
-        const old = await store.match(key);
-        if (old) return old;
-        const response = await fetch(event.request);
-        if (
-          response.status === 200 &&
-          response.headers.get("content-type")?.startsWith("video/")
-        ) {
-          try {
-            await store.put(key, response.clone());
-          } catch {
-            /* Playback still works without storage space. */
-          }
-        }
-        return response;
-      })(),
-    );
-    return;
-  }
   if (!urls.includes(key)) return;
   event.respondWith(
     caches

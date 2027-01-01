@@ -37,15 +37,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Static,directory='dist')) as se
   expect(p.locator(".shareZone")).to_contain_text("Enlace copiado")
   assert p.evaluate("navigator.clipboard.readText()")==url+"#zona=50297"
   p.get_by_role("button",name="Atrás").click()
-  watch=p.get_by_role("button",name="Ver ejemplo · 44 s")
-  assert url+'ejemplo-zaragoza.mp4' not in urls
-  watch.click()
-  p.wait_for_function("document.querySelector('video').readyState>=1")
+  example=p.get_by_role("button",name="Ver ejemplo",exact=True)
+  example.click()
+  expect(p.get_by_role("dialog").get_by_role("status")).to_contain_text("300 €")
   p.get_by_role('button',name='Cerrar',exact=True).click()
   ctx.set_offline(True)
   assert p.reload().from_service_worker
-  watch.click()
-  p.wait_for_function("document.querySelector('video').readyState>=1")
+  example.click()
+  p.get_by_role("button",name="Compartir entre dos",exact=True).click()
+  expect(p.get_by_role("dialog").get_by_role("status")).to_contain_text("700 €")
   p.get_by_role('button',name='Cerrar',exact=True).click()
   p.get_by_role('button',name='Observatorio').click()
   expect(p.locator('.labHero')).to_contain_text('276 municipios')

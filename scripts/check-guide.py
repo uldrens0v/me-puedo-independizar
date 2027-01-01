@@ -20,7 +20,8 @@ def audit(name, widths=(1440, 320, 390)):
         if name == "resultado":
             assert page.locator(".portalSites").evaluate("""async list => {
                 const links = [...list.querySelectorAll("a")];
-                await Promise.all(links.map(a => a.querySelector("img").decode()));
+                await document.fonts.ready;
+                if (!links.every(a => a.querySelector(".portalPlain")?.getBoundingClientRect().width > 0)) return false;
                 const boxes = links.map(a => a.getBoundingClientRect());
                 return boxes.length === 5 && boxes.every((b,i) =>
                     Math.abs(b.width - list.getBoundingClientRect().width) <= 1 &&
@@ -121,7 +122,7 @@ with sync_playwright() as s:
         assert sites.nth(idx).evaluate("a => getComputedStyle(a).outlineStyle !== 'none'")
     page.emulate_media(forced_colors="active")
     expect(page.locator(".portalPlain:visible")).to_have_count(5)
-    expect(sites.first.locator("img")).not_to_be_visible()
+    expect(sites.locator("img")).to_have_count(0)
     page.emulate_media(forced_colors="none")
     click("Atrás")
     expect(page.get_by_label("Hijos a cargo")).to_have_value("1")
@@ -135,7 +136,7 @@ with sync_playwright() as s:
     page.keyboard.press("Tab")
     expect(page.get_by_role("button", name="Ver tutorial")).to_be_focused()
     page.keyboard.press("Tab")
-    expect(page.get_by_role("button", name="Ver ejemplo · 44 s")).to_be_focused()
+    expect(page.get_by_role("button", name="Ver ejemplo", exact=True)).to_be_focused()
     page.keyboard.press("Tab")
     expect(page.get_by_role("searchbox")).to_be_focused()
     page.keyboard.type("50297")

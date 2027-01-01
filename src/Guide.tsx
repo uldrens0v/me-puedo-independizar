@@ -1,4 +1,4 @@
-import { Video } from "./Video";
+import { BudgetExample } from "./BudgetExample";
 import { SpaceCompare } from "./SpaceCompare";
 import { ShareZone } from "./ShareZone";
 import { Install } from "./Install";
@@ -31,7 +31,6 @@ import {
   X,
   Pencil,
   Compass,
-  PlayCircle,
   BriefcaseBusiness,
   ShieldCheck,
   Wallet,
@@ -286,7 +285,7 @@ export function Guide({
   size,
   resize,
 }: Props) {
-  const [extra, panel] = useState<"file" | "install" | "video" | null>(null);
+  const [extra, panel] = useState<"file" | "install" | "example" | null>(null);
   const [demo, showDemo] = useState(false);
   function tryDemo() {
     panel(null);
@@ -833,9 +832,9 @@ export function Guide({
                 Ver tutorial
               </button>
             )}
-            <button className="tourStart" onClick={() => panel("video")}>
-              <PlayCircle />
-              Ver ejemplo · 44 s
+            <button className="tourStart" onClick={() => panel("example")}>
+              <Calculator />
+              Ver ejemplo
             </button>
           </div>
         )}
@@ -1248,8 +1247,8 @@ export function Guide({
           Tus datos se quedan en este dispositivo.
         </footer>
       </main>
-      {extra === "video" && (
-        <Video close={() => panel(null)} tryDemo={tryDemo} />
+      {extra === "example" && (
+        <BudgetExample close={() => panel(null)} tryDemo={tryDemo} />
       )}
       {extra === "file" && (
         <Modal title="Abrir plan" variant="labDialog" close={() => panel(null)}>

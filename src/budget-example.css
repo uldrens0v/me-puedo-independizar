@@ -1,0 +1,114 @@
+.guide .introLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: -12px auto 12px;
+}
+.guide .introLinks .tourStart {
+  margin: 0;
+  font-size: 15px;
+  gap: 7px;
+  min-height: 44px;
+}
+.introLinks svg {
+  width: 20px;
+  height: 20px;
+}
+.app .exampleDialog {
+  width: min(536px, 94vw);
+  max-height: 94dvh;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.exampleDialog .modalHead {
+  padding: 12px 0;
+  margin-bottom: 16px;
+}
+.exampleHome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.exampleHome .floorArt {
+  flex: none;
+  width: 28%;
+  height: auto;
+}
+.exampleHome h3 {
+  font-size: 21px;
+  margin: 0;
+}
+.exampleHome p {
+  margin: 5px 0 0;
+  font-size: 15px;
+  color: var(--sub);
+}
+.exampleChoice {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8px;
+  margin-top: 20px;
+}
+.exampleChoice button {
+  min-height: 46px;
+  padding: 8px;
+  border: 1px solid var(--sub);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.exampleChoice button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+  font-weight: 750;
+}
+.exampleBudget {
+  margin: 20px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+}
+.exampleBudget > div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.exampleBudget dd {
+  margin: 0;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.exampleBalance {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 18px;
+  text-align: center;
+}
+.exampleBalance strong {
+  font-size: 30px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.guide .exampleDialog .gPrimary {
+  width: 100%;
+  margin: 16px 0 0;
+}
+@media (max-width: 460px) {
+  .app .exampleDialog {
+    padding: 0 14px 16px;
+  }
+  .exampleHome {
+    gap: 10px;
+  }
+  .exampleHome h3 {
+    font-size: 18px;
+  }
+  .exampleChoice button {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

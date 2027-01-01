@@ -2,14 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { ArrowUpRight, House } from "lucide-react";
 import type { Place } from "./finance";
 import { housingLinks, type Operation } from "./portals";
-import idealista from "./brands/idealista.svg?inline";
-import fotocasa from "./brands/fotocasa.svg?inline";
-import pisos from "./brands/pisos.svg?inline";
-import habitaclia from "./brands/habitaclia.svg?inline";
-import yaencontre from "./brands/yaencontre.svg?inline";
 import "./portal-links.css";
-
-const logos = { idealista, fotocasa, pisos, habitaclia, yaencontre };
 
 const SearchOperation = createContext<
   [Operation, (type: Operation) => void] | null
@@ -65,7 +58,6 @@ export function PortalLinks({ place }: { place: Place }) {
             referrerPolicy="no-referrer"
             aria-label={`${brand} · ${action.toLowerCase()} en ${area} (nueva pestaña)`}
           >
-            <img src={logos[id]} alt={brand} />
             <span className="portalPlain">{brand}</span>
             <span className="portalCTA">{action}</span>
             <ArrowUpRight aria-hidden="true" />

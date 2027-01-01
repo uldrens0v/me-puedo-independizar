@@ -83,37 +83,54 @@
 .portalSites a[data-portal="idealista"] {
   --brand: #e1f56e;
   --label: #151709;
-  --logo: 116px;
 }
 .portalSites a[data-portal="fotocasa"] {
   --brand: #0e0d70;
-  --logo: 122px;
 }
 .portalSites a[data-portal="pisos"] {
   --brand: #006db6;
-  --logo: 124px;
 }
 .portalSites a[data-portal="habitaclia"] {
   --brand: #ff892e;
   --label: #231000;
-  --logo: 116px;
 }
 .portalSites a[data-portal="yaencontre"] {
   --brand: #d00051;
-  --logo: 145px;
-}
-.portalSites img {
-  display: block;
-  width: var(--logo);
-  max-width: 76%;
-  height: auto;
-  margin-right: auto;
-}
-.portalSites a[data-portal="yaencontre"] img {
-  filter: brightness(0) invert(1);
 }
 .portalSites .portalPlain {
-  display: none;
+  margin-right: auto;
+  flex: none;
+  max-width: calc(100% - 33px);
+  font: 800 clamp(1.25rem, 9cqi, 1.65rem) / 1.15 var(--display);
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+.portalSites [data-portal="idealista"] .portalPlain {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+}
+.portalSites [data-portal="fotocasa"] .portalPlain {
+  font-weight: 900;
+  letter-spacing: -0.055em;
+}
+.portalSites [data-portal="pisos"] .portalPlain {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 750;
+}
+.portalSites [data-portal="habitaclia"] .portalPlain {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+}
+.portalSites [data-portal="yaencontre"] .portalPlain {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.portalCTA {
+  text-align: right;
+  text-wrap: balance;
 }
 .portalSites svg {
   flex: none;
@@ -176,15 +193,14 @@
   }
 }
 @media (forced-colors: active), print {
-  .portalSites img {
-    display: none;
-  }
-  .portalSites .portalPlain {
-    display: block;
-    margin-right: auto;
-  }
   .portalSites a {
     border: 1px solid currentColor;
+  }
+}
+@media print {
+  .portalSites a {
+    background: transparent;
+    color: black;
   }
 }
 
