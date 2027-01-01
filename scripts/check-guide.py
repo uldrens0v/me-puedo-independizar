@@ -118,7 +118,7 @@ with sync_playwright() as s:
     for idx, brand in enumerate(["Idealista", "Fotocasa", "Pisos.com", "Habitaclia", "yaencontre"]):
         page.keyboard.press("Tab")
         expect(sites.nth(idx)).to_be_focused()
-        expect(sites.nth(idx)).to_have_accessible_name(f"{brand} · ver viviendas en venta en la provincia de Madrid (nueva pestaña)")
+        expect(sites.nth(idx)).to_have_accessible_name(f"{brand} Ver viviendas en venta en la provincia de Madrid (nueva pestaña)")
         assert sites.nth(idx).evaluate("a => getComputedStyle(a).outlineStyle !== 'none'")
     page.emulate_media(forced_colors="active")
     expect(page.locator(".portalPlain:visible")).to_have_count(5)

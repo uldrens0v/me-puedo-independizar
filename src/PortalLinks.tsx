@@ -56,9 +56,9 @@ export function PortalLinks({ place }: { place: Place }) {
             target="_blank"
             rel="noopener noreferrer"
             referrerPolicy="no-referrer"
-            aria-label={`${brand} · ${action.toLowerCase()} en ${area} (nueva pestaña)`}
+            aria-label={`${brand} ${action} en ${area} (nueva pestaña)`}
           >
-            <span className="portalPlain">{brand}</span>
+            <span className="portalPlain">{brand}</span>{" "}
             <span className="portalCTA">{action}</span>
             <ArrowUpRight aria-hidden="true" />
           </a>

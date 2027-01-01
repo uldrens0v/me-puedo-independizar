@@ -235,6 +235,9 @@ with sync_playwright() as s:
     click("Provincias")
     find("Malaga")
     expect(page.locator(".placeHead")).to_contain_text("Málaga")
+    for link in page.locator(".portalSites a").all():
+        visible = " ".join(link.inner_text().split()).lower()
+        assert visible and visible in link.get_attribute("aria-label").lower()
     shot("ficha")
     audit("details")
     page.locator("summary").click()
